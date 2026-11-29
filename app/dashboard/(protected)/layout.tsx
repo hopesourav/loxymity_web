@@ -22,6 +22,10 @@ import { IconMenu } from '../_components/Icons';
 const ROSTER_RELOAD_MS = 1000;
 /** How often the SOS banner drops alerts that passed their 24 h. */
 const SOS_REFILTER_MS = 60_000;
+/** C1 (Loxymity 0458): the server keeps the "I'm watching" lease 10 min; renewed every 4 while visible. */
+const LEASE_RENEW_MS = 4 * 60_000;
+/** Hidden longer than this, the lease may have lapsed and positions may have been missed: read again. */
+const LEASE_LAPSE_MS = 9 * 60_000;
 
 function getMemberStatus(
   sharesLocation: boolean,
@@ -45,6 +49,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const subSeq = useRef(0);
   /** The pending roster re-read (debounced); cleared on a circle switch and on unmount. */
   const rosterTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** C1: the "I'm watching" lease for the open circle's positions (see startLease). */
+  const leaseRef = useRef<{ timer: ReturnType<typeof setInterval> | null; onVis: (() => void) | null }>({ timer: null, onVis: null });
 
   const loadDashboard = useCallback(async () => {
     const { data: { session } } = await supabase.auth.getSession();
@@ -268,12 +274,47 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           .subscribe();
         channelsRef.current.push(ch);
       }
+      if (topics.l) startLease(circleId);
+    }
+
+    /**
+     * C1 (Loxymity migration 0458, free-plan capacity plan v6): tell the server this circle's positions
+     * are on screen (rt_watch), so that once its gate is on it keeps broadcasting them to us. The server
+     * keeps a lease 10 minutes; renewed every 4 while this tab is VISIBLE — a hidden tab lets it lapse,
+     * which is the point. Back in view: renew at once, and if the lease may have lapsed, read the members
+     * again (positions sent meanwhile were not broadcast here). A server without rt_watch: ignored.
+     */
+    function startLease(circleId: string) {
+      stopLease();
+      let lastRenew = 0;
+      const renew = () => {
+        if (document.visibilityState !== 'visible') return;
+        lastRenew = Date.now();
+        void Promise.resolve(supabase.rpc('rt_watch', { p_circle_ids: [circleId] })).catch(() => {});
+      };
+      const onVis = () => {
+        if (document.visibilityState !== 'visible') return;
+        const lapsed = Date.now() - lastRenew > LEASE_LAPSE_MS;
+        renew();
+        if (lapsed) scheduleRosterReload(circleId);
+      };
+      renew();
+      leaseRef.current = { timer: setInterval(renew, LEASE_RENEW_MS), onVis };
+      document.addEventListener('visibilitychange', onVis);
     }
   }, [router]);
 
   function leaveChannels() {
     for (const ch of channelsRef.current) supabase.removeChannel(ch);
     channelsRef.current = [];
+    stopLease();
+  }
+
+  function stopLease() {
+    const l = leaseRef.current;
+    if (l.timer) clearInterval(l.timer);
+    if (l.onVis) document.removeEventListener('visibilitychange', l.onVis);
+    leaseRef.current = { timer: null, onVis: null };
   }
 
   function cancelRosterReload() {
