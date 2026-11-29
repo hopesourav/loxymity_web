@@ -474,7 +474,7 @@ export default function PrivacyPolicy() {
             ['Call records, SOS alerts and responses, safety and place events, the viewing record, schedules you keep', 'While your account exists. Schedule checks: 30 days, or as long as the person’s plan keeps location history (up to 180 days). Flights: 30 days.'],
             ['Offline-relay sightings', '7 days (undelivered relay packets: 1 day).'],
             ['Notification records', '30 days.'],
-            ['Diagnostic log', 'About two weeks: one file per day of the week, each replaced by the next upload for that day; deleted with your account.'],
+            ['Diagnostic log', 'About three days: one file per day of the week, deleted three days after its last upload, and with your account.'],
             ['Your time zone', 'While your account exists; replaced when it changes.'],
             ['Place-name reports', 'Your account and any note: 180 days. The report: 24 months. A name we accepted stays in our place data, without your details.'],
             ['Business enquiries', '24 months after we last update the enquiry; spam 30 days.'],
