@@ -419,7 +419,7 @@ export default function PrivacyPolicy() {
           rows={[
             ['Supabase (Mumbai, India)', 'Database, sign-in, file storage, server functions', 'All account and service data'],
             ['Resend', 'Sending our emails: sign-in codes and account-deletion notices', 'Your email address and the content of the email'],
-            ['Cloudflare', 'R2 storage; hosting of loxymity.com; Turnstile checks on website forms', 'Encrypted Vault backups and call recordings made before recording was switched off; website visitors’ IP addresses and, for Turnstile, technical information about their browser'],
+            ['Cloudflare', 'R2 storage (location history in its Asia-Pacific region); hosting of loxymity.com; Turnstile checks on website forms', 'Your location history once it is more than three days old, encrypted with a key that stays in our database; encrypted Vault backups and call recordings made before recording was switched off; website visitors’ IP addresses and, for Turnstile, technical information about their browser'],
             ['Agora', 'Voice and video calls (and call recording, which is switched off)', 'Call audio and video, call participants'],
             ['Expo, Google Firebase Cloud Messaging, Apple Push Notification service', 'Delivering notifications', 'Push tokens and notification text — which can include names, place names, battery level and SOS messages'],
             ['Google Firebase Crashlytics', 'Crash reporting', 'Device and app details, an installation identifier, recent diagnostic messages and, once signed in, your account ID'],
@@ -448,7 +448,8 @@ export default function PrivacyPolicy() {
         <p>
           Our database is in Mumbai, India. Some providers above process data in other countries,
           including the United States, the European Union (among them Germany, where our database copy at Neon is
-          kept) and on global networks (Agora, Cloudflare).
+          kept) and on global networks (Agora, Cloudflare). Location history more than three days old is also
+          stored, encrypted, in Cloudflare R2&rsquo;s Asia-Pacific region; the key to read it stays in our database.
           Transfers out of India are permitted under section 16 of the DPDP Act except to countries the
           Government of India restricts. For people in the EEA, UK and Switzerland, we rely on the
           safeguards our providers offer, such as the European Commission&rsquo;s Standard Contractual
@@ -461,7 +462,7 @@ export default function PrivacyPolicy() {
           head={['Data', 'How long']}
           rows={[
             ['Your latest location', 'One record, replaced with each update. Stays visible to your circle while you are a member, even when paused.'],
-            ['Location history and drives on our servers', 'Up to 7 days on Free (you can open the last 2), 30 days with Gold, 90 with Platinum and 180 with Infinite — the longest window you benefit from, including through a covered circle. Moving to a shorter window does not delete points early. Points older than the window are deleted every night, so one can remain for up to a day longer. Infinite members can also auto-delete after 1, 3 or 7 days.'],
+            ['Location history and drives on our servers', 'Up to 7 days on Free (you can open the last 2), 30 days with Gold, 90 with Platinum and 180 with Infinite — the longest window you benefit from, including through a covered circle. Moving to a shorter window does not delete points early. Points older than the window are deleted every night, so one can remain for up to a day longer. Infinite members can also auto-delete after 1, 3 or 7 days. From the fourth day, location history is also kept encrypted in Cloudflare R2 and deleted on the same schedule.'],
             ['History on your phone', 'As long as you choose (Data & Storage).'],
             ['Circle messages', '90 days.'],
             ['Direct messages', 'Until the account of either person is deleted.'],
@@ -516,7 +517,8 @@ export default function PrivacyPolicy() {
             days, the record of what you agreed to for 3 years, the one-way fingerprint for 12 months,
             invoices for plans bought on loxymity.com as long as tax law requires, and reports as long as
             a safety or legal matter needs them. If a court or the police lawfully ask us to preserve an
-            account, we keep what they ask for as long as they require. Call recordings expire within 28
+            account, we keep what they ask for as long as they require. The encrypted copy of your location history
+            in Cloudflare R2 is deleted with your account. Call recordings expire within 28
             days and our own encrypted backups within 30 days. Our database copy at Neon is refreshed on
             the first day of every month, so what we delete leaves it within a month. Copies in our
             providers&rsquo; own backups are overwritten in their normal cycle.
