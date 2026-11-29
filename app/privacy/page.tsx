@@ -479,6 +479,7 @@ export default function PrivacyPolicy() {
             ['Place-name reports', 'Your account and any note: 180 days. The report: 24 months. A name we accepted stays in our place data, without your details.'],
             ['Business enquiries', '24 months after we last update the enquiry; spam 30 days.'],
             ['Our own encrypted database backups', '30 days, then deleted.'],
+            ['Our database copy at Neon (used for analysis and testing)', 'Refreshed on the first day of every month. Anything removed from our service — including a deleted account — leaves the copy at the next refresh, so within a month.'],
             ['Crash reports (Crashlytics)', 'Up to 90 days.'],
             ['Usage statistics; anonymous sign-up diagnostics', '90 days. The diagnostics are anonymous, so we cannot find one person’s on request.'],
             ['Vault backup', 'Until you replace it or delete your account.'],
@@ -516,8 +517,9 @@ export default function PrivacyPolicy() {
             invoices for plans bought on loxymity.com as long as tax law requires, and reports as long as
             a safety or legal matter needs them. If a court or the police lawfully ask us to preserve an
             account, we keep what they ask for as long as they require. Call recordings expire within 28
-            days, our own encrypted backups within 30 days, and copies in our providers&rsquo; backups and in
-            our database copy at Neon are overwritten or refreshed in their normal cycle.
+            days and our own encrypted backups within 30 days. Our database copy at Neon is refreshed on
+            the first day of every month, so what we delete leaves it within a month. Copies in our
+            providers&rsquo; own backups are overwritten in their normal cycle.
           </p>
           <p>
             You can create a new account at any time. Deleting your account does not cancel a store
