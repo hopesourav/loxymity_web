@@ -9,7 +9,7 @@
  * (owner-reviewed), `_lib/pricing.ts` (plan figures — the place counts below are COMPARE_ROWS'),
  * and app behaviour checked in the app repo on 2026-11-23:
  *  - crash check: 30 s countdown, then a "Possible crash" push, not an SOS (tracker.ts)
- *  - SOS: hold, confirm; alarm channel on Android; re-alert after 3 min (0268); exact location
+ *  - SOS: hold, confirm; alarm channel on Android; re-alert after 3 min (0268); exact location while open (0350)
  *    during an SOS for someone sharing an approximate one (0350); a button to dial the local
  *    emergency number; NEVER an automatic call (removed on purpose — never re-advertise one)
  *  - LIVE: owner or admin, about every 30 s for 15 min, members told and can opt out (map/_utils.ts
@@ -172,15 +172,15 @@ export const FEATURES: Feature[] = [
     summary: 'An SOS the whole circle hears — and a crash check that asks “Are you OK?” first.',
     metaTitle: 'SOS alert and crash check for your family — Loxymity',
     description:
-      'An SOS that alerts your whole circle with your exact location — on Android it rings through silent mode — plus a crash check that asks “Are you OK?” first. Free on every Loxymity plan.',
+      'An SOS that alerts your whole circle and shows them exactly where you are — on Android it rings through silent mode — plus a crash check that asks “Are you OK?” first. Free on every Loxymity plan.',
     eyebrow: 'Safety',
     h1: 'An SOS your whole circle hears',
     lead:
-      'Hold the SOS button and everyone in your circle gets an urgent alert with your exact location, even if their app is closed — on Android it rings through silent mode. You see who has seen it and who is on the way, and if nobody responds in three minutes the circle is alerted again. SOS and crash check are free on every plan.',
+      'Hold the SOS button and everyone in your circle gets an urgent alert, even if their app is closed, and sees exactly where you are while the SOS is open — on Android it rings through silent mode. You see who has seen it and who is on the way, and if nobody responds in three minutes the circle is alerted again. SOS and crash check are free on every plan.',
     plan: 'Free on every plan',
     steps: [
       { t: 'Hold SOS', d: 'Hold the SOS button on the map, then confirm.' },
-      { t: 'Your circle is alerted', d: 'Everyone gets an urgent alert with your exact location. Android uses an alarm channel that rings through silent mode; on iPhone it is a time-sensitive alert that breaks through Focus.' },
+      { t: 'Your circle is alerted', d: 'Everyone gets an urgent alert and sees where you are on the map. Android uses an alarm channel that rings through silent mode; on iPhone it is a time-sensitive alert that breaks through Focus.' },
       { t: 'They respond', d: 'Members tap “On my way”, call you or open the map, and you see who has seen it. If nobody responds in three minutes, everyone is alerted again.' },
     ],
     details: [

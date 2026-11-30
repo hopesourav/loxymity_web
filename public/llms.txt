@@ -6,7 +6,7 @@ Key facts:
 
 - Free plan: 2 circles of up to 5 people, 2 places with arrival and leave alerts, 2 days of history, SOS, crash check, chat and share links.
 - Paid plans: Gold, Platinum and Infinite. One person pays and everyone in the covered circle gets the plan; a plan covers 1 to 3 circles; never priced per person. Plans are bought in the app through the App Store or Google Play, not on the website. Current prices: https://loxymity.com/pricing/
-- Safety: an SOS alerts the whole circle with the sender's exact location (on Android it rings through silent mode); a crash check asks "Are you OK?" for 30 seconds and, with no answer, sends the circle an urgent "Possible crash" alert; nearby Loxymity phones can carry a location or an SOS over Bluetooth when there is no signal.
+- Safety: an SOS alerts the whole circle and shows the sender's location, exact while the SOS is open (on Android it rings through silent mode); a crash check asks "Are you OK?" for 30 seconds and, with no answer, sends the circle an urgent "Possible crash" alert; nearby Loxymity phones can carry a location or an SOS over Bluetooth when there is no signal.
 - Also: driving reports (Platinum and Infinite), circle chat, voice and video calls, trip sharing, share links for people without the app, a family schedule, and asking where someone is in WhatsApp.
 - Privacy: never sold, no ads. Data is encrypted in transit and on the phone, but Loxymity is not end-to-end encrypted. In-app calls are not recorded. Loxymity is not an emergency service.
 - Language: English.

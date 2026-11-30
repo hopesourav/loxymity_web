@@ -193,7 +193,7 @@ export default function Home() {
             <Tile className="md:col-span-2 lg:row-span-2" visualClass="min-h-[300px]" visual={<MapVisual />} href="/features/place-alerts/" title="A live map, and places that tell you"
               body="See everyone who shares with you, updated as they move. Save home, school or work and get an alert when someone arrives or leaves — 2 places free, up to 100 with a plan." />
             <Tile visual={<SosVisual />} href="/features/sos/" title="An SOS that gets heard"
-              body="One press alerts your whole circle with your exact location — on Android it rings through silent mode. See who has seen it and who is on the way; if nobody answers in 3 minutes, everyone is alerted again." />
+              body="One press alerts your whole circle and shows them exactly where you are while the SOS is open — on Android it rings through silent mode. See who has seen it and who is on the way; if nobody answers in 3 minutes, everyone is alerted again." />
             <Tile visual={<CrashVisual />} href="/features/sos/" title="Crash check"
               body="If your phone senses a crash while you’re moving, it asks “Are you OK?”. No answer in 30 seconds, and your circle gets an urgent “Possible crash” alert so they can check on you." />
             <Tile visual={<RelayVisual />} href="/features/offline-location-sharing/" title="Gets through with no signal"
@@ -588,7 +588,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: 'What happens when someone sends an SOS?',
-    a: 'Everyone in the circle gets an urgent alert with the sender’s exact location, even if the app is closed. On Android it uses an alarm channel that rings through silent mode; on iPhone it is a time-sensitive alert that breaks through Focus, but the ring/silent switch can still silence it. Members tap “On my way”, call, or open the map, and the sender sees who has seen it. If nobody responds within three minutes, the circle is alerted again. Loxymity is not an emergency service — always call your local emergency number too.',
+    a: 'Everyone in the circle gets an urgent alert, even if the app is closed, and sees the sender’s location on the map — exact while the SOS is open. On Android it uses an alarm channel that rings through silent mode; on iPhone it is a time-sensitive alert that breaks through Focus, but the ring/silent switch can still silence it. Members tap “On my way”, call, or open the map, and the sender sees who has seen it. If nobody responds within three minutes, the circle is alerted again. Loxymity is not an emergency service — always call your local emergency number too.',
   },
   {
     q: 'What is the crash check?',

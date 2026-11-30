@@ -11,7 +11,8 @@ import { APP_STORE_URL, DOWNLOAD_URL, PLAY_URL, playUrlWithReferrer } from '../_
 // seen. It is reached when the app is not installed (or links are not verified yet):
 //   • Android: the Play button carries `referrer=invite=<CODE>`; Play hands it to the first
 //     launch, so the app joins automatically after install.
-//   • iOS: there is no install referrer. "Copy code", then "I have an invite" in the app.
+//   • iOS: there is no install referrer. "Copy code", then "Have an invite? Paste it here" on the
+//     app's welcome screen (signed in with no circle yet: "I have an invite" on the map).
 // Copying is a TAP, not automatic — iOS Safari only allows clipboard writes from a gesture.
 // "Open in Loxymity" is a button, not an automatic redirect: a custom-scheme redirect with no
 // app installed shows Safari's "invalid address" error.
@@ -101,7 +102,8 @@ export default function JoinPage() {
           {noStore
             ? 'Loxymity isn’t in the app stores yet — ask the person who invited you how to get it. Then '
             : 'After installing, '}
-          open Loxymity, tap <strong className="text-dark-text">I have an invite</strong> and paste the code.
+          open Loxymity and tap <strong className="text-dark-text">Have an invite? Paste it here</strong> on the welcome
+          screen. Already signed in? Tap <strong className="text-dark-text">I have an invite</strong> on the map.
         </p>
       </div>
     </main>

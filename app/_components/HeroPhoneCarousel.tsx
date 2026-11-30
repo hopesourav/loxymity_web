@@ -98,7 +98,7 @@ function SceneSos() {
             <div className="flex-1 text-center text-[10px] font-semibold text-dark-text rounded-lg py-1.5 bg-dark-surface border border-dark-border">Call</div>
           </div>
         </div>
-        <p className="text-dark-muted text-[9px] text-center">The whole circle is alerted with Rohan’s exact location.</p>
+        <p className="text-dark-muted text-[9px] text-center">The whole circle is alerted and sees where Rohan is.</p>
       </div>
     </div>
   );
