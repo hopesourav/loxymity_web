@@ -17,7 +17,15 @@ import { useAdmin } from '../_lib/adminContext';
 type Status = 'open' | 'reviewing' | 'actioned' | 'dismissed';
 type Action = 'reviewing' | 'dismiss' | 'warn' | 'remove_from_circle' | 'block' | 'escalate';
 
-/** One row of admin_reports_list (0338) — exactly the keys the function builds. */
+/**
+ * What the server found when an end-to-end encrypted message was reported (0497): the reporter's
+ * phone sent the words it decrypted plus the message's franking key; `body` = they match the
+ * commitment the sender's phone made, `row` = the message was still stored (its commitment is the
+ * server's own copy), `stamp` = the server's stamp on the reporter's copy matched (a deleted message).
+ */
+type E2eeCheck = { verified: boolean; body: boolean; stamp: boolean; row: boolean; mode: 'e2ee' | 'dual' | null };
+
+/** One row of admin_reports_list (0338, + e2ee_check from 0497) — exactly the keys the function builds. */
 type Report = {
   id: number;
   created_at: string;
@@ -38,6 +46,8 @@ type Report = {
   assigned_to: string | null;
   reviewed_by: string | null;
   reviewed_at: string | null;
+  /** 0497: present only for an end-to-end encrypted message (older servers omit the key). */
+  e2ee_check?: E2eeCheck | null;
 };
 
 /** admin_reports_list caps a call at 500 rows (newest first). */
@@ -111,6 +121,32 @@ function Person({ label, name, id }: { label: string; name: string | null; id: s
   );
 }
 
+/**
+ * An end-to-end encrypted message: we never had its words — the reporter's phone sent them. Say
+ * whether they are provably what was sent. Plain text only.
+ */
+function E2eeBadge({ c }: { c: E2eeCheck }) {
+  const ok = c.verified === true;
+  return (
+    <div className="space-y-1">
+      <span className={`inline-block text-xs font-semibold px-2.5 py-1 rounded-full border ${ok
+        ? 'bg-brand-success/10 text-brand-success border-brand-success/25'
+        : 'bg-brand-warning/10 text-brand-warning border-brand-warning/25'}`}>
+        {ok ? 'Verified' : 'Not verified'} · end-to-end encrypted
+      </span>
+      <p className="text-xs text-dark-muted">
+        {ok
+          ? c.row
+            ? 'These are the words that were sent: they match the check the sender\'s phone stored with the message.'
+            : 'These are the words that were sent: the message was deleted, but the server\'s stamp on the reporter\'s copy matches.'
+          : !c.body
+            ? 'The reporter\'s phone sent this text, but it does not match what was sent. Treat it as the reporter\'s account, not as proof.'
+            : 'The text matches the reporter\'s copy, but the message was deleted and its stamp could not be checked. Treat it as unproven.'}
+      </p>
+    </div>
+  );
+}
+
 /** Everything a reviewer needs, as plain React text (never HTML, never linkified). */
 function ReportBody({ r, me }: { r: Report; me: string }) {
   const who = (id: string | null) => (id && id === me ? 'you' : shortId(id));
@@ -130,6 +166,7 @@ function ReportBody({ r, me }: { r: Report; me: string }) {
             ? 'About a direct message:'
             : 'About the person (no message attached).'}
       </p>
+      {r.message_kind && r.e2ee_check && <E2eeBadge c={r.e2ee_check} />}
       {r.message_kind && (
         r.content_snapshot
           ? <p className="text-sm text-dark-text whitespace-pre-wrap break-words bg-dark-bg border border-dark-border rounded-xl px-3 py-2">{r.content_snapshot}</p>
