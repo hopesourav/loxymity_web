@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { useAdmin } from '../_lib/adminContext';
-import type { AdminProfile, AdminLocation } from '../_lib/types';
+import type { AdminProfile, DeviceStatus } from '../_lib/types';
+import { fetchDeviceStatus } from '../_lib/fleet';
 import { hasDashboardAccess, effectiveTier, tierLabel } from '../../_lib/tiers';
 
 type UserRow = AdminProfile & {
@@ -20,17 +21,18 @@ export default function UsersPage() {
 
   useEffect(() => {
     async function load() {
-      const [{ data: profiles }, { data: locations }, { data: memberships }] = await Promise.all([
+      const [{ data: profiles }, locations, { data: memberships }] = await Promise.all([
         supabase
           .from('profiles')
           .select('id,display_name,avatar_url,google_avatar_url,subscription_tier,web_tier,is_admin')
           .order('display_name'),
-        supabase.from('latest_locations').select('user_id,reported_at,battery_level'),
+        // Last report + battery only (0490): never a position.
+        fetchDeviceStatus(supabase),
         supabase.from('circle_members').select('user_id').eq('status', 'active'),
       ]);
 
-      const locMap = new Map<string, Pick<AdminLocation, 'reported_at' | 'battery_level'>>(
-        (locations ?? []).map((l: any) => [l.user_id, l]),
+      const locMap = new Map<string, Pick<DeviceStatus, 'reported_at' | 'battery_level'>>(
+        locations.map((l) => [l.user_id, l]),
       );
       const circleCountMap = new Map<string, number>();
       for (const m of (memberships ?? []) as { user_id: string }[]) {

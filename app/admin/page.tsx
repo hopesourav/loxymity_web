@@ -1,50 +1,32 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAdmin } from './_lib/adminContext';
-import type { OverviewStats, SosAlert, AdminLocation } from './_lib/types';
-import { MAP_TILE_URL, mapTileOptions } from '../_lib/mapTiles';
-
-const ACTIVE_MS = 15 * 60 * 1000;
-const STALE_MS = 60 * 60 * 1000;
+import type { OverviewStats, SosAlert } from './_lib/types';
+import { fetchFleetCounts } from './_lib/fleet';
 
 export default function AdminOverviewPage() {
   const { supabase } = useAdmin();
   const [stats, setStats] = useState<OverviewStats | null>(null);
   const [recentSos, setRecentSos] = useState<SosAlert[]>([]);
-  const [locations, setLocations] = useState<AdminLocation[]>([]);
   const [loading, setLoading] = useState(true);
-  const mapRef = useRef<HTMLDivElement>(null);
-  const leafletMapRef = useRef<unknown>(null);
 
   useEffect(() => {
     async function load() {
-      const now = Date.now();
-      const activeThreshold = new Date(now - ACTIVE_MS).toISOString();
-      const staleThreshold = new Date(now - STALE_MS).toISOString();
-
       const [
         { count: totalUsers },
         { count: proUsers },
-        { count: activeDevices },
-        { count: staleDevices },
-        { count: offlineDevices },
+        fleet,
         { count: activeSos },
         { count: retryQueue },
         { data: sosData },
-        { data: locData },
       ] = await Promise.all([
         supabase.from('profiles').select('id', { count: 'exact', head: true }),
         supabase.from('profiles').select('id', { count: 'exact', head: true })
           // Any paid tier: gold/platinum/infinite from the app, legacy 'pro' from web checkout.
           .or('subscription_tier.neq.free,web_tier.neq.free'),
-        supabase.from('latest_locations').select('user_id', { count: 'exact', head: true })
-          .gte('reported_at', activeThreshold),
-        supabase.from('latest_locations').select('user_id', { count: 'exact', head: true })
-          .lt('reported_at', activeThreshold)
-          .gte('reported_at', staleThreshold),
-        supabase.from('latest_locations').select('user_id', { count: 'exact', head: true })
-          .lt('reported_at', staleThreshold),
+        // Counts only (0490): admin pages never see where anyone is.
+        fetchFleetCounts(supabase),
         supabase.from('sos_alerts').select('id', { count: 'exact', head: true })
           .eq('resolved', false),
         // Devices being woken right now. There is no 'resolved' status (0023/0032), so the old
@@ -55,75 +37,22 @@ export default function AdminOverviewPage() {
           .select('id,sender_id,circle_id,message,resolved,created_at,profiles!sender_id(display_name),circles(name)')
           .order('created_at', { ascending: false })
           .limit(6),
-        supabase.from('latest_locations')
-          .select('user_id,lat,lng,reported_at,battery_level,activity_type'),
       ]);
 
       setStats({
         totalUsers: totalUsers ?? 0,
         proUsers: proUsers ?? 0,
-        activeDevices: activeDevices ?? 0,
-        staleDevices: staleDevices ?? 0,
-        offlineDevices: offlineDevices ?? 0,
+        activeDevices: fleet.active,
+        staleDevices: fleet.stale,
+        offlineDevices: fleet.offline,
         activeSos: activeSos ?? 0,
         retryQueue: retryQueue ?? 0,
       });
       setRecentSos((sosData ?? []) as unknown as SosAlert[]);
-      setLocations((locData ?? []) as AdminLocation[]);
       setLoading(false);
     }
     load();
   }, [supabase]);
-
-  useEffect(() => {
-    if (!locations.length || !mapRef.current) return;
-    if (typeof window === 'undefined') return;
-
-    async function initMap() {
-      if (!document.getElementById('leaflet-css')) {
-        const link = document.createElement('link');
-        link.id = 'leaflet-css';
-        link.rel = 'stylesheet';
-        link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-        document.head.appendChild(link);
-      }
-      const L = (await import('leaflet')).default;
-      if (!mapRef.current) return;
-      if (leafletMapRef.current) (leafletMapRef.current as { remove: () => void }).remove();
-
-      const map = L.map(mapRef.current).setView([20, 78], 4);
-      leafletMapRef.current = map;
-
-      L.tileLayer(MAP_TILE_URL, mapTileOptions()).addTo(map);
-
-      const now = Date.now();
-      for (const loc of locations) {
-        const age = now - new Date(loc.reported_at).getTime();
-        const color =
-          age < 5 * 60 * 1000 ? '#5C8F6B'
-          : age < 15 * 60 * 1000 ? '#C9A227'
-          : age < 60 * 60 * 1000 ? '#C08B3E'
-          : '#B5453F';
-
-        const icon = L.divIcon({
-          html: `<div style="background:${color};width:10px;height:10px;border-radius:50%;border:2px solid rgba(255,255,255,0.25)"></div>`,
-          iconSize: [10, 10],
-          className: '',
-        });
-
-        L.marker([loc.lat, loc.lng], { icon })
-          .addTo(map)
-          .bindPopup(`Last seen: ${new Date(loc.reported_at).toLocaleTimeString()}`);
-      }
-
-      if (locations.length > 0) {
-        const group = L.featureGroup(locations.map((l) => L.marker([l.lat, l.lng])));
-        try { map.fitBounds(group.getBounds().pad(0.2)); } catch { /* empty bounds */ }
-      }
-    }
-
-    initMap();
-  }, [locations]);
 
   if (loading) {
     return (
@@ -172,17 +101,12 @@ export default function AdminOverviewPage() {
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-        {/* Fleet map */}
+        {/* Fleet (0490: counts only — admin pages never show where anyone is) */}
         <div className="xl:col-span-2 bg-dark-surface border border-dark-border rounded-2xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-dark-border flex items-center justify-between">
-            <p className="font-semibold text-dark-text">Live Fleet Map</p>
-            <div className="flex items-center gap-4 text-xs text-dark-muted">
-              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-brand-success inline-block" /> Active</span>
-              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-primary inline-block" /> Stale</span>
-              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-brand-danger inline-block" /> Offline</span>
-            </div>
+          <div className="px-5 py-4 border-b border-dark-border">
+            <p className="font-semibold text-dark-text">Fleet</p>
           </div>
-          <div ref={mapRef} style={{ height: 360 }} />
+          <FleetBar stats={stats} />
         </div>
 
         {/* Recent SOS */}
@@ -227,6 +151,40 @@ export default function AdminOverviewPage() {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+function FleetBar({ stats }: { stats: OverviewStats | null }) {
+  const parts = stats
+    ? [
+        { label: 'Active', value: stats.activeDevices, bar: 'bg-brand-success' },
+        { label: 'Stale', value: stats.staleDevices, bar: 'bg-primary' },
+        { label: 'Offline', value: stats.offlineDevices, bar: 'bg-brand-danger' },
+      ]
+    : [];
+  const total = parts.reduce((n, p) => n + p.value, 0);
+  return (
+    <div className="px-5 py-5 space-y-4">
+      <div className="flex h-3 w-full overflow-hidden rounded-full bg-dark-bg" aria-hidden>
+        {total > 0 && parts.map((p) => (
+          <div key={p.label} className={p.bar} style={{ width: `${(p.value / total) * 100}%` }} />
+        ))}
+      </div>
+      <dl className="grid grid-cols-3 gap-3 text-sm">
+        {parts.map((p) => (
+          <div key={p.label}>
+            <dt className="text-dark-muted text-xs">{p.label}</dt>
+            <dd className="text-dark-text font-semibold">
+              {p.value}
+              {total > 0 && <span className="text-dark-muted font-normal"> · {Math.round((p.value / total) * 100)}%</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="text-dark-muted text-xs">
+        {total} devices have reported. Admin pages don&apos;t show anyone&apos;s location.
+      </p>
     </div>
   );
 }

@@ -10,14 +10,11 @@ export type AdminProfile = {
   is_admin: boolean;
 };
 
-export type AdminLocation = {
+/** One account's last report (admin_device_status, 0490): never a position. */
+export type DeviceStatus = {
   user_id: string;
-  lat: number;
-  lng: number;
   reported_at: string;
   battery_level: number | null;
-  activity_type: string | null;
-  accuracy_m: number | null;
 };
 
 export type SosAlert = {
@@ -50,25 +47,20 @@ export type RefreshAttempt = {
   profiles: { display_name: string | null } | null;
 };
 
-export type BeaconToken = {
+/** A tag as admin_network_summary (0490) returns it: whether its location is known, never where. */
+export type NetworkTag = {
   id: string;
   name: string;
-  owner_id: string;
-  beacon_uuid: string;
-  major: number;
   minor: number;
-  lat: number | null;
-  lng: number | null;
   last_seen_at: string | null;
-  created_at: string;
-  profiles?: { display_name: string | null };
+  has_location: boolean;
+  owner_name: string | null;
 };
 
-export type GeofenceRow = {
+/** A saved place as admin_network_summary (0490) returns it: no centre. */
+export type NetworkPlace = {
   id: string;
   name: string;
-  lat: number;
-  lng: number;
   radius_m: number;
   active: boolean;
   owner_id: string;
