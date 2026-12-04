@@ -20,6 +20,12 @@
   X-Robots-Tag: noindex
   Cache-Control: no-store
 
+# Alexa account linking: Amazon's request (state, redirect url) is in the query string.
+/alexa/*
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex
+  Cache-Control: no-store
+
 # The console shows people's data: never keep a copy in the browser or a shared cache.
 /admin/*
   X-Robots-Tag: noindex
