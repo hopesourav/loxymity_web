@@ -22,7 +22,13 @@ import { SUPPORT_EMAIL } from '../../_lib/seo';
 // Alexa app's browser is a phone-sized webview, and pop-ups are not allowed there.
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? 'https://szsipgfrxvvkgqtpwhso.supabase.co';
-const ENDPOINT = `${SUPABASE_URL}/functions/v1/alexa-oauth`;
+// The DEV skill (client_id loxymity-alexa-dev, Loxymity's alexa/environments.json) links against the
+// load-test copy, which holds no customer data; every other client goes to production, whose
+// alexa-oauth refuses a client it does not know. Either server checks the redirect url itself.
+const DEV_BACKENDS: Record<string, string> = {
+  'loxymity-alexa-dev': 'https://wfrskzsmihmwdcytbemm.supabase.co',
+};
+const endpointFor = (clientId: string) => `${DEV_BACKENDS[clientId] ?? SUPABASE_URL}/functions/v1/alexa-oauth`;
 // The Turnstile SITE key is public by design (BusinessEnquiryForm uses the same one).
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? '0x4AAAAAAFbZLcj7Q10tq87A';
 const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -122,7 +128,7 @@ export default function AlexaLinkPage() {
     if (!req) return;
     setStatus({ kind: 'sending' });
     try {
-      const res = await fetch(`${ENDPOINT}/${route}`, {
+      const res = await fetch(`${endpointFor(req.client_id)}/${route}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...req, ...extra }),
