@@ -2,3 +2,12 @@
 # https://loxymity.com/join/<CODE> is one static page that reads the code from the address bar.
 /join/:code/  /join/  200
 /join/:code   /join/  200
+
+# Social short links (2026-12-10): loxymity.com/ig, /fb, /yt → the /get/ page, which reads the short
+# path from the address bar and sends a phone to its store with a campaign attached (app/get/page.tsx).
+/ig   /get/  200
+/ig/  /get/  200
+/fb   /get/  200
+/fb/  /get/  200
+/yt   /get/  200
+/yt/  /get/  200

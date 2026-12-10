@@ -32,6 +32,32 @@ export const PLAY_URL: string | null = pick(process.env.NEXT_PUBLIC_PLAY_URL, DE
 export const APP_STORE_URL: string | null = pick(process.env.NEXT_PUBLIC_APP_STORE_URL, DEFAULT_APP_STORE_URL);
 export const DOWNLOAD_URL: string | null = process.env.NEXT_PUBLIC_DOWNLOAD_URL || null;
 
+/**
+ * App Store campaign tracking (App Store Connect → Analytics → Acquisition → Campaigns).
+ * `pt` is the provider token from a campaign link generated in App Store Connect. Without it Apple
+ * attributes nothing, so the link stays the plain listing until NEXT_PUBLIC_APP_STORE_PT is set.
+ */
+const APP_STORE_PT = (process.env.NEXT_PUBLIC_APP_STORE_PT ?? '').trim();
+
+/** App Store link carrying a campaign name (`ct`, cut to 30 characters as App Store Connect does). */
+export function appStoreCampaignUrl(campaign: string): string | null {
+  if (!APP_STORE_URL) return null;
+  if (!/^\d+$/.test(APP_STORE_PT)) return APP_STORE_URL;
+  const sep = APP_STORE_URL.includes('?') ? '&' : '?';
+  return `${APP_STORE_URL}${sep}pt=${APP_STORE_PT}&ct=${encodeURIComponent(campaign.slice(0, 30))}&mt=8`;
+}
+
+/**
+ * Play link carrying utm_* in `referrer` (Play Console → acquisition reports, "ads and referrals").
+ * The app's install-referrer parser (src/lib/invites.ts parseInstallReferrer) ignores utm_* keys.
+ */
+export function playUrlWithUtm(source: string, medium: string, campaign: string): string | null {
+  if (!PLAY_URL) return null;
+  const sep = PLAY_URL.includes('?') ? '&' : '?';
+  const ref = `utm_source=${source}&utm_medium=${medium}&utm_campaign=${campaign}`;
+  return `${PLAY_URL}${sep}referrer=${encodeURIComponent(ref)}`;
+}
+
 /** Play hands `referrer` back to the app on first launch (Android deferred deep link). */
 export function playUrlWithReferrer(kind: 'invite' | 'referral', code: string): string | null {
   if (!PLAY_URL) return null;
