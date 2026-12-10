@@ -6,6 +6,7 @@ import { historyRetentionDays, effectiveTier } from '../../../_lib/tiers';
 import type { LocationHistoryPoint } from '../../_lib/types';
 import { MAP_TILE_URL, mapTileOptions } from '../../../_lib/mapTiles';
 import { IconHistory, IconPlay, IconPause, IconSkipForward, IconUser } from '../../_components/Icons';
+import { isPrivateLocation } from '../../_lib/privateLocation';
 
 type Speed = 1 | 10 | 60;
 
@@ -232,7 +233,10 @@ export default function HistoryPage() {
               <IconHistory size={28} className="text-dark-muted mx-auto mb-2" />
               <p className="text-dark-muted text-sm">
                 {loadedKey === `${selectedMemberId}|${date}`
-                  ? 'No points for this day.'
+                  ? (isPrivateLocation(members.find(m => m.user_id === selectedMemberId)?.location)
+                    // Private location (0527): the server keeps none of their trail since they turned it on.
+                    ? 'Private location is on for this member — their history is only in the Loxymity app.'
+                    : 'No points for this day.')
                   : 'Select a member and date, then tap Load.'}
               </p>
             </div>

@@ -3,6 +3,7 @@
 import { useDashboard } from '../_lib/context';
 import type { DashboardMember } from '../_lib/types';
 import { IconBattery } from './Icons';
+import { isPrivateLocation, PRIVATE_LOCATION_TEXT } from '../_lib/privateLocation';
 
 function formatAgo(iso: string): string {
   const secs = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
@@ -94,8 +95,9 @@ export default function MemberSidebar({ onMemberClick }: Props) {
                 ) : loc ? (
                   <>
                     <p className="text-xs text-dark-muted truncate">
-                      {activityLabel(loc.activity_type) || 'Active'}
-                      {' · '}{formatAgo(loc.reported_at)}
+                      {isPrivateLocation(loc)
+                        ? PRIVATE_LOCATION_TEXT
+                        : <>{activityLabel(loc.activity_type) || 'Active'}{' · '}{formatAgo(loc.reported_at)}</>}
                     </p>
                     {battery != null && (
                       <p className={`text-xs flex items-center gap-1 mt-0.5 ${batteryColor(battery)}`}>

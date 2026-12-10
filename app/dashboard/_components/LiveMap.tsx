@@ -5,6 +5,7 @@ import type { Map as LeafletMap, Marker } from 'leaflet';
 import type { DashboardMember } from '../_lib/types';
 import { MAP_TILE_URL, mapTileOptions } from '../../_lib/mapTiles';
 import { escapeHtml, httpsUrlOrNull } from '../../_lib/escapeHtml';
+import { hasPosition } from '../_lib/privateLocation';
 
 // Status → pin ring colour (matches Tailwind config brand colours)
 const STATUS_COLOR: Record<DashboardMember['status'], string> = {
@@ -92,13 +93,14 @@ export default function LiveMap({ members, focusMemberId, circleId }: Props) {
       pinsCircleRef.current = circleIdRef.current;
     }
 
+    // Only a reading with a position gets a pin: Private location (0527) arrives without one.
     const shown = new Map(
       membersRef.current
-        .filter(m => m.location && m.status !== 'sharing_off')
+        .filter(m => hasPosition(m.location) && m.status !== 'sharing_off')
         .map(m => [m.user_id, m] as const),
     );
 
-    // Someone who left the circle, stopped sharing or lost their position: no pin.
+    // Someone who left the circle, stopped sharing, lost their position or turned on Private location: no pin.
     markersRef.current.forEach((marker, userId) => {
       if (!shown.has(userId)) {
         marker.remove();
@@ -108,7 +110,7 @@ export default function LiveMap({ members, focusMemberId, circleId }: Props) {
     });
 
     shown.forEach(m => {
-      const pos: [number, number] = [m.location!.lat, m.location!.lng];
+      const pos: [number, number] = [m.location!.lat!, m.location!.lng!];
       const key = iconKey(m);
       const html = popupHtml(m);
       const existing = markersRef.current.get(m.user_id);
@@ -128,7 +130,7 @@ export default function LiveMap({ members, focusMemberId, circleId }: Props) {
 
     // A new circle (or the first draw): show everyone who has a position.
     if (switched && shown.size > 0) {
-      const bounds = L.latLngBounds(Array.from(shown.values()).map(m => [m.location!.lat, m.location!.lng] as [number, number]));
+      const bounds = L.latLngBounds(Array.from(shown.values()).map(m => [m.location!.lat!, m.location!.lng!] as [number, number]));
       map.fitBounds(bounds.pad(0.3));
     }
   }
@@ -181,7 +183,7 @@ export default function LiveMap({ members, focusMemberId, circleId }: Props) {
     const map = mapRef.current;
     if (!map || !focusMemberId) return;
     const member = members.find(m => m.user_id === focusMemberId);
-    if (member?.location) {
+    if (member && hasPosition(member.location)) {
       map.setView([member.location.lat, member.location.lng], 16, { animate: true });
       markersRef.current.get(focusMemberId)?.openPopup();
     }

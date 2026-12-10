@@ -20,8 +20,10 @@ export type Circle = {
 
 export type LatestLocation = {
   user_id: string;
-  lat: number;
-  lng: number;
+  /** NULL for a member with Private location on (0527): only their circle's phones can see where
+   *  they are. Check with hasPosition (_lib/privateLocation.ts) before drawing. */
+  lat: number | null;
+  lng: number | null;
   accuracy_m: number | null;
   speed_mps: number | null;
   activity_type: string | null;
