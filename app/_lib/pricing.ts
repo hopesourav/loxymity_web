@@ -80,7 +80,7 @@ export function annualSaving(tier: PlanId, circles: number, currency: Currency):
 
 const LOCALE: Record<Currency, string> = { USD: 'en-US', INR: 'en-IN', EUR: 'en-IE', GBP: 'en-GB' };
 
-/** "$95.99", "₹2,999", "€59.99", "£71.99"; whole amounts without decimals ("$4", "€3"). */
+/** "$95.99", "₹2,999", "€71.99", "£71.99"; whole amounts without decimals ("$4", "€4"). */
 export function formatPrice(amount: number, currency: Currency): string {
   const whole = currency === 'INR' || Number.isInteger(amount);
   return new Intl.NumberFormat(LOCALE[currency], {
