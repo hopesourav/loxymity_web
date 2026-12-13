@@ -1,6 +1,8 @@
 {
-  "latest_version": "0.8.926",
-  "mandatory_min_version": "0.8.840",
-  "release_notes": "Reliability and privacy improvements",
-  "download_url": "https://play.google.com/store/apps/details?id=com.amsekresearch.loxymity"
+  "latest_version": "0.9.002",
+  "mandatory_min_version": "0.9.001",
+  "android_min_version": "0.9.002",
+  "ios_min_version": "0.9.001",
+  "release_notes": "Private location and reliability improvements",
+  "download_url": "https://loxymity.com/get?c=update"
 }
