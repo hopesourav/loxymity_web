@@ -1,6 +1,6 @@
 {
   "latest_version": "0.9.002",
-  "mandatory_min_version": "0.9.001",
+  "mandatory_min_version": "0.9.002",
   "android_min_version": "0.9.002",
   "ios_min_version": "0.9.001",
   "release_notes": "Private location and reliability improvements",
