@@ -20,6 +20,11 @@
   X-Robots-Tag: noindex
   Cache-Control: no-store
 
+# Partner codes are in the path: no Referer, no indexing (the page is a landing page, not content).
+/p/*
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex
+
 # Alexa account linking: Amazon's request (state, redirect url) is in the query string.
 /alexa/*
   Referrer-Policy: no-referrer

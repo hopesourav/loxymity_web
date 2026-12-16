@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
       // Private or per-person pages: the dashboard and admin console, Alexa linking, invite and share links.
-      disallow: ['/admin/', '/alexa/', '/dashboard/', '/join/', '/pair/', '/share/'],
+      disallow: ['/admin/', '/alexa/', '/dashboard/', '/join/', '/p/', '/pair/', '/share/'],
     }],
     sitemap: 'https://loxymity.com/sitemap.xml',
   };

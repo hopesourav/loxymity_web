@@ -58,8 +58,11 @@ export function playUrlWithUtm(source: string, medium: string, campaign: string)
   return `${PLAY_URL}${sep}referrer=${encodeURIComponent(ref)}`;
 }
 
-/** Play hands `referrer` back to the app on first launch (Android deferred deep link). */
-export function playUrlWithReferrer(kind: 'invite' | 'referral', code: string): string | null {
+/**
+ * Play hands `referrer` back to the app on first launch (Android deferred deep link). `partner` =
+ * a partner code (/p/<CODE>; the app's parseInstallReferrer reads `partner=` since the 0542 build).
+ */
+export function playUrlWithReferrer(kind: 'invite' | 'referral' | 'partner', code: string): string | null {
   if (!PLAY_URL) return null;
   const sep = PLAY_URL.includes('?') ? '&' : '?';
   return `${PLAY_URL}${sep}referrer=${encodeURIComponent(`${kind}=${code}`)}`;
