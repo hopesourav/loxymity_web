@@ -176,7 +176,8 @@ export default function PrivacyPolicy() {
             </li>
             <li>
               <strong>Service records:</strong> notifications sent and why, monthly usage counters for
-              plan allowances, purchases and plan changes, and referral rewards.
+              plan allowances, purchases and plan changes, referral rewards, and a partner&rsquo;s code if you
+              signed up with one (section 2.12).
             </li>
           </List>
         </Sub>
@@ -281,6 +282,20 @@ export default function PrivacyPolicy() {
             it up. It is seen only by our team and never added to a mailing list.
           </p>
         </Sub>
+
+        <Sub title="2.12 Partner codes">
+          <p>
+            If you sign up with a partner&rsquo;s code or link, we record which code you used and how it reached
+            us (typed, a link, or the Google Play install). If you then buy a plan in the App Store or Google
+            Play, we keep the payment records the store sends us through RevenueCat: the plan, the amount and
+            currency, the country, the dates, the store&rsquo;s reference for each payment, and whether it was a
+            trial, a renewal, a refund or a cancellation. If your code gives you a free month, we also record when
+            we add it to your plan. We use these records to pay that partner their share and to check our
+            payments against the stores&rsquo; reports. Partners see counts and amounts only — never your name,
+            contact details or location. We keep the payment records as long as accounting and tax law
+            requires, which can be after you delete your account (section 8).
+          </p>
+        </Sub>
       </Section>
 
       <Section title="3. Why we use it, and our legal bases">
@@ -290,12 +305,12 @@ export default function PrivacyPolicy() {
             ['Running the Service you asked for', 'Sharing your location with your circles, history, places and alerts, driving reports, messages, calls, trips, flights, share links, backups, integrations you link', 'Your consent (DPDP Act s.6); performing our contract with you (GDPR Art. 6(1)(b))'],
             ['Safety and emergencies', 'SOS, crash and fall alerts, re-alerting a circle, emergency-hour calls', 'Consent; and, in an emergency, a legitimate use to respond to a threat to life or health (DPDP Act s.7); vital interests (GDPR Art. 6(1)(d))'],
             ['Keeping it working and secure', 'Diagnostics, crash reports, abuse prevention, fraud and plan-limit checks', 'Consent given when you accept this policy (DPDP Act); legitimate interests (GDPR Art. 6(1)(f))'],
-            ['Billing', 'Plans, trials, renewals, referral rewards', 'Contract; legal obligations (tax and accounting)'],
+            ['Billing', 'Plans, trials, renewals, referral rewards, partner codes and paying partners their share', 'Contract; legal obligations (tax and accounting); for paying partners, our legitimate interest in paying them correctly (GDPR Art. 6(1)(f))'],
             ['Improving sign-up', 'Optional usage statistics; anonymous sign-up diagnostics', 'Consent; the diagnostics are anonymous'],
             ['Place names', 'Place-name reports you send, and checking them', 'Consent (DPDP Act); legitimate interests in accurate place names (GDPR Art. 6(1)(f))'],
             ['Business enquiries', 'Replying to an organisation that contacts us', 'Consent (DPDP Act); legitimate interests and steps before a contract (GDPR Art. 6(1)(b) and (f))'],
             ['Legal compliance', 'Responding to lawful requests, enforcing our Terms, keeping records the law requires', 'Legal obligation; legitimate uses under DPDP Act s.7'],
-            ['After you delete your account', 'The registration record (180 days) and the record of what you agreed to (3 years) the law requires; a one-way fingerprint of your email and verified phone number (12 months) used only so a new account cannot claim a second free trial or referral reward', 'Legal obligation (Information Technology Rules, 2021; DPDP Act s.6(10)); for the fingerprint, the purpose you accept in this policy (DPDP Act) and our legitimate interest in preventing abuse of free offers (GDPR Art. 6(1)(f))'],
+            ['After you delete your account', 'The registration record (180 days) and the record of what you agreed to (3 years) the law requires; a one-way fingerprint of your email and verified phone number (12 months) used only so a new account cannot claim a second free trial or referral reward; the store payment records of a plan bought after signing up with a partner’s code (as long as accounting and tax law requires)', 'Legal obligation (Information Technology Rules, 2021; DPDP Act s.6(10)); for the fingerprint, the purpose you accept in this policy (DPDP Act) and our legitimate interest in preventing abuse of free offers (GDPR Art. 6(1)(f))'],
           ]}
         />
         <p>
@@ -386,6 +401,12 @@ export default function PrivacyPolicy() {
             Notifications, and Lock Screen cards for trips, Live mode and SOS, can show names, places, battery
             and SOS messages on a locked phone, where anyone holding it can read them. You can hide the details
             or turn them off in Settings → Notifications.
+          </p>
+        </Sub>
+        <Sub title="4.8 A partner whose code you used">
+          <p>
+            They see how many people used their code and bought a plan, and the amounts — never who you are,
+            your contact details or your location (section 2.12).
           </p>
         </Sub>
       </Section>
@@ -487,7 +508,7 @@ export default function PrivacyPolicy() {
             ['Consent and age records', 'While your account exists. After it is deleted, only the record of what you agreed to and when — 3 years, so we can show consent was given.'],
             ['After an account is deleted: name, email address, phone number, and the dates it was opened and deleted', '180 days, as the Information Technology Rules, 2021 require. Then erased.'],
             ['After an account is deleted: a one-way fingerprint of its email address and verified phone number', '12 months. Used only to stop a new account claiming a second free trial or referral reward; it cannot be turned back into the email or number.'],
-            ['Purchase and billing records', 'Invoices for plans bought on loxymity.com: as long as tax and accounting law requires. App Store and Google Play purchases are invoiced and kept by Apple or Google, and RevenueCat keeps the purchase record under your account ID — never your name or location.'],
+            ['Purchase and billing records', 'Invoices for plans bought on loxymity.com: as long as tax and accounting law requires. App Store and Google Play purchases are invoiced and kept by Apple or Google, and RevenueCat keeps the purchase record under your account ID — never your name or location. If you signed up with a partner’s code, we also keep the store’s payment records for your plan (section 2.12) as long as accounting and tax law requires, including after you delete your account; they carry your account’s random ID, never your name, contact details or location.'],
             ['Contacts', 'Never collected.'],
           ]}
         />
@@ -515,8 +536,9 @@ export default function PrivacyPolicy() {
           <p>
             We keep only what the table above lists for deleted accounts: the registration record for 180
             days, the record of what you agreed to for 3 years, the one-way fingerprint for 12 months,
-            invoices for plans bought on loxymity.com as long as tax law requires, and reports as long as
-            a safety or legal matter needs them. If a court or the police lawfully ask us to preserve an
+            invoices for plans bought on loxymity.com as long as tax law requires, the store payment records
+            of an account that signed up with a partner&rsquo;s code as long as accounting and tax law requires,
+            and reports as long as a safety or legal matter needs them. If a court or the police lawfully ask us to preserve an
             account, we keep what they ask for as long as they require. The encrypted copy of your location history
             in Cloudflare R2 is deleted with your account. Call recordings expire within 28
             days and our own encrypted backups within 30 days. Our database copy at Neon is refreshed on

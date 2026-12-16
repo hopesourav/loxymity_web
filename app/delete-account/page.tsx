@@ -61,6 +61,7 @@ export default function DeleteAccountPage() {
           <li><strong>A one-way fingerprint of your email address and verified phone number</strong> — 12 months, only so a new account can&rsquo;t claim a second free trial or referral reward. It can&rsquo;t be turned back into your email or number.</li>
           <li><strong>Call recordings</strong> — call recording is switched off; any recording made before 30 October 2026 is deleted 28 days after its call.</li>
           <li><strong>Invoices for plans bought on loxymity.com</strong> — as long as tax law requires.</li>
+          <li><strong>Store payment records, if you signed up with a partner&rsquo;s code</strong> — as long as accounting and tax law requires, so we can pay that partner their share. They carry your account&rsquo;s random ID, never your name, contact details or location.</li>
         </List>
         <p>
           If a court or the police lawfully ask us to preserve an account, we keep what they ask for as long
