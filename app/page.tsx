@@ -9,6 +9,10 @@ import { VideoShort } from './_components/VideoShort';
 import { JsonLd } from './_components/JsonLd';
 import { APP_STORE_ID, APP_STORE_URL } from './_lib/appLinks';
 import { USE_CASES } from './for/_data';
+import { formatPrice, planPrice } from './_lib/pricing';
+
+// The plain definition, said once on this page (in "Made for"): what it is, who for, from what price.
+const FROM_PRICE = `${formatPrice(planPrice('gold', 1, 'monthly', 'USD'), 'USD')} or ${formatPrice(planPrice('gold', 1, 'monthly', 'INR'), 'INR')}`;
 import { APP_NODE, ORG_ID, ORG_NODE, SITE_URL, SOCIAL_LINKS, WEBSITE_NODE } from './_lib/seo';
 
 /*
@@ -248,7 +252,7 @@ export default function Home() {
       {/* ── Made for (2026-12-20): one card per /for/ page — who Loxymity is for, said once. ── */}
       <section id="made-for" className="px-6 pb-24">
         <div className="mx-auto max-w-6xl">
-          <SectionHead eyebrow="Made for" title={<>Families like <Accent>yours</Accent></>} sub="What Loxymity does for each kind of family — and, just as plainly, who it is not for." />
+          <SectionHead eyebrow="Made for" title={<>Families like <Accent>yours</Accent></>} sub={`Loxymity is a private location-sharing app for families and close friends, on iPhone and Android — free to start, with one plan for the whole circle from ${FROM_PRICE} a month. Here is what it does for each kind of family, and who it is not for.`} />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {USE_CASES.map((u) => (
               <a key={u.slug} href={`/for/${u.slug}/`} className="reveal card-premium lift flex flex-col rounded-3xl p-5">

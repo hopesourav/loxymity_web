@@ -131,7 +131,7 @@ export const USE_CASES: UseCase[] = [
       },
     ],
     features: ['sos', 'place-alerts', 'live-location-sharing'],
-    compare: ['life360'],
+    compare: ['life360', 'apple-find-my'],
   },
   {
     slug: 'family-in-another-country',
@@ -203,7 +203,7 @@ export const USE_CASES: UseCase[] = [
       },
     ],
     features: ['live-location-sharing', 'place-alerts', 'trip-sharing'],
-    compare: ['life360', 'whatsapp-live-location'],
+    compare: ['life360', 'whatsapp-live-location', 'google-maps-location-sharing'],
   },
   {
     slug: 'teenagers',

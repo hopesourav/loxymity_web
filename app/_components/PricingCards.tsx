@@ -218,7 +218,7 @@ export default function PricingCards() {
                 {COMPARE_ROWS.map((row) => (
                   <tr key={row.label} className="border-b border-white/[0.05] last:border-0">
                     <th scope="row" className="px-3 py-3 text-left font-normal text-dark-muted">
-                      {row.label}{row.payer && <sup className="ml-0.5 text-dark-muted">1</sup>}
+                      {row.label}{row.payer && <sup className="ml-0.5 text-dark-muted" title="Comes with the plan for the person who pays">*</sup>}
                     </th>
                     {row.values.map((v, i) => (
                       <td key={i} className="px-3 py-3 text-center"><Cell value={v} /></td>
@@ -227,7 +227,7 @@ export default function PricingCards() {
                 ))}
               </tbody>
             </table>
-            <p className="px-3 pt-3 text-xs text-dark-muted"><sup>1</sup> Comes with the plan for the person who pays.</p>
+            <p className="px-3 pt-3 text-xs text-dark-muted"><sup>*</sup> Comes with the plan for the person who pays.</p>
           </div>
         </details>
 

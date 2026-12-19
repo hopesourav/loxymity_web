@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { APP_STORE_URL, PLAY_URL } from './appLinks';
 import { BUSINESS_EMAIL } from './business';
+import { formatPrice, planPrice } from './pricing';
 
 /**
  * Search and AI-answer metadata, in ONE place (SEO/AEO pass, 2026-11-23).
@@ -95,7 +96,12 @@ export const APP_NODE = {
   description: 'Private, real-time location sharing for families and close friends.',
   featureList: FEATURES,
   inLanguage: 'en',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Free to download and free to start' },
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+    description: `Free to download and free to start. Paid plans cover a whole circle, from ${formatPrice(planPrice('gold', 1, 'monthly', 'USD'), 'USD')} or ${formatPrice(planPrice('gold', 1, 'monthly', 'INR'), 'INR')} a month.`,
+  },
   publisher: { '@id': ORG_ID },
   sameAs: [APP_STORE_URL, PLAY_URL].filter(Boolean),
 };

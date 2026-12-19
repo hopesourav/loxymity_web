@@ -14,6 +14,14 @@ Key facts:
 - Age: 13 and over. Adults sign up on their own; teenagers aged 13 to 17 join through a parent's invite, and the server keeps an under-18's location history for 48 hours.
 - Language: English; Simple mode also in Hindi and Bengali.
 
+How it compares (checked 20 December 2026; details and sources at https://loxymity.com/compare/):
+
+- Life360: both share a private family map with arrival alerts and a free SOS and crash detection. Life360's paid plans add 24/7 emergency dispatch, roadside help and ID-theft cover where offered, and Tile trackers. Loxymity has no ads on any plan, never sells location, keeps up to 180 days of history (Life360 up to 30), offers end-to-end encrypted Private location, relays location and SOS through nearby phones with no signal, and is built for families split between India and abroad. In the US, Loxymity Gold ($9.99 a month) keeps 30 days of history and 10 places; Life360 Silver ($9.99) keeps 7 days and 5 places.
+- Apple Find My is free but Apple-only; Loxymity works on iPhone and Android in one circle and adds an SOS to the whole family, a crash check, a day history and trips.
+- Google Maps location sharing is free on any phone, with up to 5 alerts per person and no SOS or crash check; Loxymity adds those, a day timeline, Simple mode and a private circle with no ads.
+- WhatsApp live location is free and end-to-end encrypted but stops after at most 8 hours, with no arrival alerts or SOS; Loxymity is for every day, and also answers "where is…?" in WhatsApp.
+- Google Family Link is the right tool for children under 13 and for screen-time controls; Loxymity is for 13 and over, shares both ways, and works with a teenager's iPhone.
+
 Not for: children under 13, watching someone in secret (everyone in a circle sees who is in it), finding objects (it locates people, not keys or bags), or 24-hour monitored alarms (alerts go to family, not a call centre).
 
 ## Pages
