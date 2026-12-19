@@ -125,6 +125,11 @@ export default function PrivacyPolicy() {
               the phone is idle.
             </li>
             <li>
+              <strong>Location permission:</strong> whether Loxymity may use your location in the background
+              — always, only while the app is open, or not at all — and when that last changed. Your phone tells
+              us when it changes. Members of your circles can see it (section 4.1).
+            </li>
+            <li>
               <strong>Time zone:</strong> the time zone your phone is set to, so plans show at the right time for
               everyone. Members of your circles can see it.
             </li>
@@ -224,6 +229,11 @@ export default function PrivacyPolicy() {
               stops and drives for as long as you choose (Data &amp; Storage).
             </li>
             <li><strong>Backups</strong> — kept on your phone unless you choose Vault (section 8).</li>
+            <li>
+              <strong>Sharing reminders</strong> — if Loxymity may use your location only while the app is open,
+              your phone reminds you, at most once a day, that your circles can&rsquo;t see you while it is closed.
+              When they were shown is kept on your phone only. Turn them off in Settings → Notifications.
+            </li>
           </List>
         </Sub>
 
@@ -330,6 +340,10 @@ export default function PrivacyPolicy() {
             <li>
               your battery and charging, activity and steps, network type and (on Android, for adults)
               Wi-Fi network name, ringer mode, and when your phone was last active;
+            </li>
+            <li>
+              whether Loxymity may use your location in the background (always, only while the app is open, or
+              off), so they can tell why your location is not updating;
             </li>
             <li>your arrivals at and departures from places, and your schedule checks;</li>
             <li>
@@ -637,7 +651,8 @@ export default function PrivacyPolicy() {
             </li>
             <li>
               Turn off Drive Tracking, Share Drives With Circle, Crash detection, Fall detection, Findable
-              when offline, read receipts, Smart Routine Alerts and individual notification types.
+              when offline, read receipts, Smart Routine Alerts, sharing reminders and individual notification
+              types.
             </li>
             <li>Change or withdraw phone permissions (location, motion, contacts, calendar, Bluetooth, notifications) in your phone&rsquo;s settings.</li>
             <li>Edit your name, photo and phone number; shorten or delete the history kept on your phone.</li>
