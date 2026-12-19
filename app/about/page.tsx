@@ -31,7 +31,7 @@ const PRINCIPLES = [
   },
   {
     t: 'Straight about the limits',
-    d: 'Loxymity is not end-to-end encrypted and it is not an emergency service. We say so on the page, not in the fine print.',
+    d: 'Loxymity is not an emergency service. End-to-end encryption of your location is something you choose to turn on (Private location), and the app lists what changes before you do. We say so on the page, not in the fine print.',
   },
   {
     t: 'Gentle on your phone',
@@ -44,7 +44,7 @@ const FACTS: { k: string; v: React.ReactNode }[] = [
   { k: 'Based in', v: 'West Bengal, India' },
   { k: 'The app', v: 'Loxymity: Family & Friends Map — on the App Store and Google Play' },
   { k: 'Works on', v: 'iPhone (iOS 17 or later) and Android (7.0 or later)' },
-  { k: 'Language', v: 'English, with more on the way' },
+  { k: 'Language', v: 'English; Simple mode also in Hindi and Bengali' },
   { k: 'Support', v: <a href={`mailto:${SUPPORT_EMAIL}`} className="text-primary-soft hover:underline">{SUPPORT_EMAIL}</a> },
   { k: 'Organisations', v: <a href={`mailto:${BUSINESS_EMAIL}`} className="text-primary-soft hover:underline">{BUSINESS_EMAIL}</a> },
   { k: 'Personal data complaints', v: <a href="/privacy/#contact" className="text-primary-soft hover:underline">Grievance Officer</a> },

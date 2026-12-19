@@ -134,9 +134,9 @@ export default function Home() {
           <div className="absolute left-[16.67%] right-[16.67%] top-5 hidden h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent md:block" aria-hidden="true" />
           <ol className="relative grid gap-10 md:grid-cols-3 md:gap-8">
             {[
-              { n: '1', t: 'Create your account', d: 'Sign in with Apple, Google or your email. You must be 18 or older to sign up.' },
+              { n: '1', t: 'Create your account', d: 'Sign in with Apple, Google or your email. You must be 18 or older to sign up; teenagers aged 13 to 17 join through a parent’s invite.' },
               { n: '2', t: 'Invite your people', d: 'Send each person a single-use link or QR code. Everyone decides for themselves whether to share.' },
-              { n: '3', t: 'See each other, live', d: 'Everyone who shares appears on the map. SOS, “Arrived safely” and place alerts are one tap away.' },
+              { n: '3', t: 'See each other, live', d: 'Everyone who shares appears on the map. SOS, “Arrived safely” and place alerts are always within reach.' },
             ].map((s) => (
               <li key={s.n} className="reveal relative text-center">
                 <span className="relative mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-primary/40 bg-dark-bg text-sm font-semibold text-primary-soft">
@@ -193,15 +193,15 @@ export default function Home() {
             <Tile className="md:col-span-2 lg:row-span-2" visualClass="min-h-[300px]" visual={<MapVisual />} href="/features/place-alerts/" title="A live map, and places that tell you"
               body="See everyone who shares with you, updated as they move. Save home, school or work and get an alert when someone arrives or leaves — 2 places free, up to 100 with a plan." />
             <Tile visual={<SosVisual />} href="/features/sos/" title="An SOS that gets heard"
-              body="One press alerts your whole circle and shows them exactly where you are while the SOS is open — on Android it rings through silent mode. See who has seen it and who is on the way; if nobody answers in 3 minutes, everyone is alerted again." />
+              body="Hold the SOS button and your whole circle gets an urgent alert, even with their app closed, and sees exactly where you are while the SOS is open. See who has seen it and who is on the way; if nobody answers in 3 minutes, everyone is alerted again." />
             <Tile visual={<CrashVisual />} href="/features/sos/" title="Crash check"
               body="If your phone senses a crash while you’re moving, it asks “Are you OK?”. No answer in 30 seconds, and your circle gets an urgent “Possible crash” alert so they can check on you." />
             <Tile visual={<RelayVisual />} href="/features/offline-location-sharing/" title="Gets through with no signal"
               body="Out of coverage or data? Nearby Loxymity phones can carry your encrypted location — or your SOS — until one of them is online. They can’t read what they carry." />
             <Tile visual={<DriveVisual />} badge="Platinum" href="/features/driving-reports/" title="Honest driving reports"
-              body="Every drive scored, with time stuck in traffic kept apart from time moving — so a jam never costs the driver. Plus a road-smoothness reading." />
+              body="Each drive your phone records is scored, with time stuck in traffic kept apart from time moving — so a jam never costs the driver. Plus a road-smoothness reading." />
             <Tile visual={<ChatVisual />} title="Chat and calls, built in"
-              body="Circle chat, private messages, and “On my way” or “Arrived safely” in one tap. Call anyone in your circle by name — voice with any plan, video from Platinum." />
+              body="Circle chat, private messages, and “On my way” or “Arrived safely” in one tap. Call anyone in your circle by name — voice calls from Gold (answering is always free), video from Platinum." />
           </div>
 
           <p className="mt-8 text-center">
@@ -218,7 +218,7 @@ export default function Home() {
                 'Street View on any pin',
                 'Temporary circles that end on their own',
                 'Share links for people without the app',
-                'Low-battery & speeding alerts',
+                'Low-battery alerts',
                 'Loxy, the in-app assistant',
                 'Vault backup only you can open',
                 'App Lock with Face ID or fingerprint',
@@ -249,9 +249,9 @@ export default function Home() {
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { t: 'Never sold', d: 'Your location is never sold and never used for ads — and there are no ads in Loxymity.', p: 'M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z' },
-              { t: 'You decide who sees you', d: 'Only the circles you join, and anyone you send a share link to. Pause, leave or delete your account at any time. Infinite adds ghost mode.', p: 'M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z M15 12a3 3 0 11-6 0 3 3 0 016 0z' },
-              { t: 'Encrypted on your phone', d: 'What the app keeps on your phone is encrypted, App Lock adds Face ID or fingerprint, and Vault backups open only with your password.', p: 'M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z' },
-              { t: 'Straight about the limits', d: 'Everything is encrypted on the way and protected on our servers, but not end-to-end encrypted — that is how alerts and SOS work. Calls are not recorded.', p: 'M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z' },
+              { t: 'You decide who sees you', d: 'Only the circles you join, and anyone you send a share link to. Pause sharing, hide from one circle, leave, or delete your account at any time. Infinite adds ghost mode.', p: 'M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z M15 12a3 3 0 11-6 0 3 3 0 016 0z' },
+              { t: 'Private location', d: 'Turn it on and your location is end-to-end encrypted: only the phones in your circles can open it — not even Loxymity’s servers can see where you are. During your own SOS, your circle gets your exact position.', p: 'M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z' },
+              { t: 'Locked on your phone', d: 'What the app keeps on your phone is encrypted, App Lock adds Face ID or fingerprint, Vault backups open only with your password, and calls are never recorded.', p: 'M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z' },
             ].map((x) => (
               <div key={x.t} className="reveal card-premium rounded-3xl p-6">
                 <svg className="h-6 w-6 text-primary-soft" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -576,7 +576,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: 'Who can see where I am?',
-    a: 'The people in the circles you join. Circles are invite-only: each invite is a single-use code, and invites sent by ordinary members wait for an owner’s approval. A share link you create shows your live location to anyone who has it until it expires (at most 24 hours). If someone in your circle links WhatsApp, they — and anyone who can use that WhatsApp account — can ask where you are, unless you are in ghost mode, have paused sharing or have blocked them. Nobody else can.',
+    a: 'The people in the circles you join. Circles are invite-only: each invite is a single-use code, and invites sent by ordinary members wait for an owner’s or admin’s approval. A share link you create shows your live location to anyone who has it until it expires (at most 24 hours). If someone in your circle links WhatsApp, they — and anyone who can use that WhatsApp account — can ask where you are, unless you are in ghost mode, have paused sharing or have blocked them. Nobody else can.',
   },
   {
     q: 'Will Loxymity drain my battery?',
@@ -584,11 +584,11 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: 'Which phones does it work on?',
-    a: 'iPhone with iOS 17 or later, and Android phones with Android 7.0 or later. Everyone in a circle can use either. The app is in English for now; more languages are on the way.',
+    a: 'iPhone with iOS 17 or later, and Android phones with Android 7.0 or later. Everyone in a circle can use either, and an account is used on one phone at a time. The app is in English; Simple mode, the big-button screens for older family members, is also in Hindi and Bengali.',
   },
   {
     q: 'What happens when someone sends an SOS?',
-    a: 'Everyone in the circle gets an urgent alert, even if the app is closed, and sees the sender’s location on the map — exact while the SOS is open. On Android it uses an alarm channel that rings through silent mode; on iPhone it is a time-sensitive alert that breaks through Focus, but the ring/silent switch can still silence it. Members tap “On my way”, call, or open the map, and the sender sees who has seen it. If nobody responds within three minutes, the circle is alerted again. Loxymity is not an emergency service — always call your local emergency number too.',
+    a: 'Everyone in the circle gets an urgent alert, even if the app is closed, and sees the sender’s location on the map — exact while the SOS is open. On iPhone it is a time-sensitive alert that breaks through Focus, but the ring/silent switch can still silence it; on some newer Android phones Silent mode can mute it too. Members tap “On my way”, call, or open the map, and the sender sees who has seen it. If nobody responds within three minutes, the circle is alerted again. Loxymity is not an emergency service — always call your local emergency number too.',
   },
   {
     q: 'What is the crash check?',
@@ -608,7 +608,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: 'Are calls and messages private?',
-    a: 'In-app calls are not recorded. Calls, messages and locations are encrypted on the way and protected on our servers, but they are not end-to-end encrypted — that is how alerts, history and SOS can work. You can block anyone, and report any message to us; we keep a copy of a reported message so it can be looked into.',
+    a: 'In-app calls are not recorded, and calls, messages and locations are encrypted on the way and protected on our servers. You can block anyone, and report any message to us; we keep a copy of a reported message so it can be looked into.',
   },
   {
     q: 'Can I use Loxymity to track employees or a team?',

@@ -28,7 +28,7 @@ export const metadata = pageMeta({
   path: '/help/',
 });
 
-const UPDATED = '23 November 2026';
+const UPDATED = '20 December 2026';
 
 type Item = { id: string; q: string; text: string; more?: { href: string; label: string } };
 type Group = { id: string; title: string; items: Item[] };
@@ -47,12 +47,12 @@ const GROUPS: Group[] = [
       {
         id: 'get-started',
         q: 'How do I get started?',
-        text: 'Download Loxymity from the App Store or Google Play, sign in with Apple, Google or your email, then create a circle and invite your people. You must be 18 or older to sign up.',
+        text: 'Download Loxymity from the App Store or Google Play, sign in with Apple, Google or your email, then create a circle and invite your people. You must be 18 or older to sign up; teenagers aged 13 to 17 join through a parent’s invite.',
       },
       {
         id: 'phones',
         q: 'Which phones does Loxymity work on?',
-        text: 'iPhone with iOS 17 or later, and Android phones with Android 7.0 or later. Everyone in a circle can use either. The app is in English for now; more languages are on the way.',
+        text: 'iPhone with iOS 17 or later, and Android phones with Android 7.0 or later. Everyone in a circle can use either, and an account is used on one phone at a time. The app is in English; Simple mode, the big-button screens for older family members, is also in Hindi and Bengali.',
       },
       {
         id: 'is-it-free',
@@ -74,7 +74,7 @@ const GROUPS: Group[] = [
       {
         id: 'invite',
         q: 'How do I invite someone to my circle?',
-        text: 'Send each person a single-use invite link or QR code from the app. Invites sent by the circle’s owner or an admin join straight away; invites sent by an ordinary member wait for an owner’s approval. Each person decides for themselves whether to share their location.',
+        text: 'Send each person a single-use invite link or QR code from the app. Invites sent by the circle’s owner or an admin join straight away; invites sent by an ordinary member wait for an owner’s or admin’s approval. Each person decides for themselves whether to share their location.',
       },
       {
         // Same figures as COMPARE_ROWS in _lib/pricing.ts (5 at a time while temp_circle_rules_enabled
@@ -102,7 +102,7 @@ const GROUPS: Group[] = [
       {
         id: 'who-can-see',
         q: 'Who can see where I am?',
-        text: 'The people in the circles you join. Circles are invite-only: each invite is a single-use code, and invites sent by ordinary members wait for an owner’s approval. A share link you create shows your live location to anyone who has it until it expires (at most 24 hours). If someone in your circle links WhatsApp, they — and anyone who can use that WhatsApp account — can ask where you are, unless you are in ghost mode, have paused sharing or have blocked them. Nobody else can.',
+        text: 'The people in the circles you join. Circles are invite-only: each invite is a single-use code, and invites sent by ordinary members wait for an owner’s or admin’s approval. A share link you create shows your live location to anyone who has it until it expires (at most 24 hours). If someone in your circle links WhatsApp, they — and anyone who can use that WhatsApp account — can ask where you are, unless you are in ghost mode, have paused sharing or have blocked them. Nobody else can.',
       },
       {
         id: 'battery',
@@ -176,7 +176,7 @@ const GROUPS: Group[] = [
       {
         id: 'sos',
         q: 'What happens when someone sends an SOS?',
-        text: 'Everyone in the circle gets an urgent alert, even if the app is closed, and sees the sender’s location on the map — exact while the SOS is open. On Android it uses an alarm channel that rings through silent mode; on iPhone it is a time-sensitive alert that breaks through Focus, but the ring/silent switch can still silence it. Members tap “On my way”, call, or open the map, and the sender sees who has seen it. If nobody responds within three minutes, the circle is alerted again. Loxymity is not an emergency service — always call your local emergency number too.',
+        text: 'Everyone in the circle gets an urgent alert, even if the app is closed, and sees the sender’s location on the map — exact while the SOS is open. On iPhone it is a time-sensitive alert that breaks through Focus, but the ring/silent switch can still silence it; on some newer Android phones Silent mode can mute it too. Members tap “On my way”, call, or open the map, and the sender sees who has seen it. If nobody responds within three minutes, the circle is alerted again. Loxymity is not an emergency service — always call your local emergency number too.',
         more: { href: '/features/sos/', label: 'SOS and crash check' },
       },
       {
@@ -233,12 +233,12 @@ const GROUPS: Group[] = [
       {
         id: 'encryption',
         q: 'Is Loxymity end-to-end encrypted?',
-        text: 'No, and we say so plainly. Locations, messages and calls are encrypted on the way and protected on our servers, but they are not end-to-end encrypted — that is how alerts, history and SOS can work. What the app keeps on your phone is encrypted, App Lock adds Face ID or fingerprint, and Vault backups open only with your password.',
+        text: 'Your location can be. Turn on Private location (Settings → Private location, for adults) and your phone seals each location before it is sent: only the phones of the people in your circles can open it, and your history is stored sealed too — not even Loxymity’s servers can see where you are. During your own SOS your exact location is shared with your circle and with Loxymity, so help can find you. Some features need Loxymity to see your location, so with Private location on they stop or change — for example backup place alerts from our servers, live-location share links and answers in WhatsApp — and the app lists each one before you turn it on. People on an older version of Loxymity can’t see you until they update. Everything else is encrypted on the way and protected on our servers; what the app keeps on your phone is encrypted, App Lock adds Face ID or fingerprint, and Vault backups open only with your password.',
       },
       {
         id: 'calls-and-messages',
         q: 'Are calls and messages private?',
-        text: 'In-app calls are not recorded. Calls, messages and locations are encrypted on the way and protected on our servers, but they are not end-to-end encrypted — that is how alerts, history and SOS can work. You can block anyone, and report any message to us; we keep a copy of a reported message so it can be looked into.',
+        text: 'In-app calls are not recorded, and calls, messages and locations are encrypted on the way and protected on our servers. You can block anyone, and report any message to us; we keep a copy of a reported message so it can be looked into.',
       },
       {
         id: 'block',

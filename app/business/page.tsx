@@ -25,7 +25,7 @@ export const metadata: Metadata = pageMeta({
 const OFFERS = [
   {
     title: 'Lone-worker safety',
-    body: 'For people who work alone — in care, utilities, property or retail. An SOS that reaches the team at once (on Android it rings through silent mode), crash detection with an “Are you OK?” countdown, one-tap “Arrived safely” check-ins, and replies the worker can see: “Seen”, “On my way”.',
+    body: 'For people who work alone — in care, utilities, property or retail. An SOS that reaches the team at once, crash detection with an “Are you OK?” countdown, one-tap “Arrived safely” check-ins, and replies the worker can see: “Seen”, “On my way”.',
     note: 'Tell us whether you need 24/7 professional monitoring — it shapes what we propose.',
   },
   {

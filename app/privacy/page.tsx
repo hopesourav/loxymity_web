@@ -35,7 +35,8 @@ export default function PrivacyPolicy() {
               </li>
               <li>
                 Locations, messages and calls are encrypted in transit and protected on our servers, but
-                they are <strong>not end-to-end encrypted</strong>. Only Vault backups are.
+                they are <strong>not end-to-end encrypted</strong> — except your location while you have
+                Private location turned on (section 9), and Vault backups.
               </li>
               <li>
                 In-app calls are not recorded. If we ever switch recording on, we will update this policy first and
@@ -635,6 +636,13 @@ export default function PrivacyPolicy() {
             Locations, messages, call audio, recordings and relay packets are not end-to-end encrypted: they
             are protected in transit and on our servers, but our systems can process them, which is how
             features such as alerts, history and SOS work.
+          </li>
+          <li>
+            The exception is Private location, which adults can turn on. Your phone then seals each location
+            before it is sent, and only the phones of the people in your circles can open it; your history
+            is stored sealed too, and we cannot read where you are. During your own SOS your exact location is
+            shared with your circle and with us, so help can find you. Features that need us to see your
+            location stop or change while it is on, and the app lists them before you turn it on.
           </li>
         </List>
         <p>

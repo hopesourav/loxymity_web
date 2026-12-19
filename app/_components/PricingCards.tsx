@@ -186,7 +186,7 @@ export default function PricingCards() {
       </div>
 
       <div className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3">
-        {[`${TRIAL.days}-day free trial of Platinum`, 'Cancel any time in your store account', 'No ads, ever'].map((r) => (
+        {[`${TRIAL.days}-day free trial of Platinum`, 'Cancel any time in your store account', 'No ads'].map((r) => (
           <div key={r} className="flex items-center gap-2 text-sm text-dark-muted">
             <Check />
             {r}

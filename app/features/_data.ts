@@ -144,7 +144,7 @@ export const FEATURES: Feature[] = [
     limits: [
       'An alert depends on the phone reporting its location — a phone that is off, without signal or held back by its maker can make an alert late.',
       'Nobody gets an alert about someone in ghost mode or who has paused sharing in that circle.',
-      'A circle’s owner or an admin adds places; whoever created a place can edit or delete it. Places come with the plan of the person who pays.',
+      'A circle’s owner, an admin or the person who pays for the circle adds places; whoever created a place can edit or delete it. Places come with the plan of the person who pays.',
     ],
     faq: [
       {
@@ -172,15 +172,15 @@ export const FEATURES: Feature[] = [
     summary: 'An SOS the whole circle hears — and a crash check that asks “Are you OK?” first.',
     metaTitle: 'SOS alert and crash check for your family — Loxymity',
     description:
-      'An SOS that alerts your whole circle and shows them exactly where you are — on Android it rings through silent mode — plus a crash check that asks “Are you OK?” first. Free on every Loxymity plan.',
+      'An SOS that alerts your whole circle, even with their app closed, and shows them exactly where you are — plus a crash check that asks “Are you OK?” first. Free on every Loxymity plan.',
     eyebrow: 'Safety',
     h1: 'An SOS your whole circle hears',
     lead:
-      'Hold the SOS button and everyone in your circle gets an urgent alert, even if their app is closed, and sees exactly where you are while the SOS is open — on Android it rings through silent mode. You see who has seen it and who is on the way, and if nobody responds in three minutes the circle is alerted again. SOS and crash check are free on every plan.',
+      'Hold the SOS button and everyone in your circle gets an urgent alert, even if their app is closed, and sees exactly where you are while the SOS is open. You see who has seen it and who is on the way, and if nobody responds in three minutes the circle is alerted again. SOS and crash check are free on every plan.',
     plan: 'Free on every plan',
     steps: [
       { t: 'Hold SOS', d: 'Hold the SOS button on the map, then confirm.' },
-      { t: 'Your circle is alerted', d: 'Everyone gets an urgent alert and sees where you are on the map. Android uses an alarm channel that rings through silent mode; on iPhone it is a time-sensitive alert that breaks through Focus.' },
+      { t: 'Your circle is alerted', d: 'Everyone gets an urgent alert, even with their app closed, and sees where you are on the map. On iPhone it is a time-sensitive alert that breaks through Focus.' },
       { t: 'They respond', d: 'Members tap “On my way”, call you or open the map, and you see who has seen it. If nobody responds in three minutes, everyone is alerted again.' },
     ],
     details: [
@@ -194,7 +194,7 @@ export const FEATURES: Feature[] = [
     ],
     limits: [
       'Loxymity is not an emergency service: it alerts your circle, not the police, the fire service or an ambulance. In an emergency, always call your local emergency number.',
-      'On iPhone the ring/silent switch can still silence an SOS alert.',
+      'On iPhone the ring/silent switch can still silence an SOS alert, and on some newer Android phones Silent mode can too.',
       'Crash check relies on your phone’s motion sensors, so it can miss a crash or react to a hard knock. If notifications are off for Loxymity it cannot ask, so it sends straight away.',
       'Loxymity never calls anyone on its own — the people in your circle decide how to help.',
     ],
@@ -231,7 +231,7 @@ export const FEATURES: Feature[] = [
       'In a basement, on a trek or in a crowd where the network gives up, Loxymity can still get your location — or your SOS — out. Nearby Loxymity phones carry it over Bluetooth, encrypted, until one of them is back online. The phone carrying it cannot read it.',
     plan: 'Free on every plan',
     steps: [
-      { t: 'Turn on “Findable when offline”', d: 'In Settings, under Offline relay, and allow Bluetooth when the app asks.' },
+      { t: 'Keep “Findable when offline” on', d: 'It is on unless you turn it off (Settings → Offline relay). Allow Bluetooth when the app asks.' },
       { t: 'Your phone loses signal', d: 'It broadcasts your latest location over Bluetooth, sealed, for nearby Loxymity phones to pick up.' },
       { t: 'A nearby phone gets online', d: 'It hands the sealed packet to our server, which opens it and delivers it only to your circles.' },
     ],
@@ -410,7 +410,7 @@ export const FEATURES: Feature[] = [
     plan: 'Free on every plan',
     steps: [
       { t: 'An agency issues a warning', d: 'From the official alert feeds in India and the US.' },
-      { t: 'Matched to your circle', d: 'Loxymity checks the warning area against where your circle is, and the people inside it are alerted.' },
+      { t: 'Matched to your circle', d: 'Loxymity checks the warning area against where your circle is. The most serious warnings send an alert to the people inside it; the rest show on the map.' },
       { t: '“I’m safe” after a storm', d: 'For a thunderstorm warning, one tap tells your circle you are safe, and everyone’s answers show on the alert.' },
     ],
     details: [
