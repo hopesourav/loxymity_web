@@ -29,7 +29,7 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
   const onLink = () => { if (ref.current) ref.current.open = false; };
 
   return (
-    <details ref={ref} className="group relative md:hidden">
+    <details ref={ref} className="group relative lg:hidden">
       <summary
         className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-dark-text hover:bg-white/5"
         aria-label="Menu"

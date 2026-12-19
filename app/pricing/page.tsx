@@ -89,6 +89,17 @@ export default function PricingPage() {
                     name: `${TIER_NAME[tier]}, 1 circle, ${period === 'annual' ? 'yearly' : 'monthly'}`,
                     price: String(planPrice(tier, 1, period, code)),
                     priceCurrency: code,
+                    // The billing period, so an assistant reads "$9.99 a month", not a bare 9.99. INR and GBP
+                    // are the India and UK prices; EUR is the euro area's; USD is everywhere else.
+                    priceSpecification: {
+                      '@type': 'UnitPriceSpecification',
+                      price: String(planPrice(tier, 1, period, code)),
+                      priceCurrency: code,
+                      billingDuration: period === 'annual' ? 'P1Y' : 'P1M',
+                      unitText: period === 'annual' ? 'YEAR' : 'MONTH',
+                    },
+                    ...(code === 'INR' ? { eligibleRegion: { '@type': 'Country', name: 'IN' } } : {}),
+                    ...(code === 'GBP' ? { eligibleRegion: { '@type': 'Country', name: 'GB' } } : {}),
                   })),
                 ),
               ),

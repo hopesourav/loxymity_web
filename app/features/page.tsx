@@ -12,7 +12,7 @@ import { FEATURES } from './_data';
 export const metadata = pageMeta({
   title: 'Loxymity features — live map, place alerts, SOS, crash check and more',
   description:
-    'Everything Loxymity does: a private live map, arrival and leave alerts, an SOS that rings, crash check, a no-signal relay, driving reports, WhatsApp answers, trips, flights and official alerts.',
+    'Everything Loxymity does: a private live map, arrival and leave alerts, an SOS the whole circle gets, crash check, a no-signal relay, driving reports, WhatsApp answers, trips, flights, official alerts, Simple mode and end-to-end encrypted Private location.',
   path: '/features/',
 });
 
@@ -20,7 +20,12 @@ const ALSO = [
   'Day timeline & replay',
   'Family schedule: on time or late',
   'Temporary circles that end on their own',
-  'Low-battery & speeding alerts',
+  'Low-battery alerts',
+  'Private location: end-to-end encrypted, if you turn it on',
+  'Simple mode: big buttons, in English, Hindi or Bengali',
+  'Each area’s local time when family lives far apart',
+  'Hide your location from one circle',
+  'Trips and SOS on the lock screen',
   'Circle chat, messages and calls',
   'Loxy, the in-app assistant',
   'Vault backup only you can open',

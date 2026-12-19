@@ -16,7 +16,8 @@ import { BUSINESS_EMAIL } from './business';
  *    share as the home page.
  *
  * Claims rules are the landing page's (app/page.tsx header): only what a shipped build does today,
- * nothing about other apps, "Never sold. No ads." — never "never used to train AI".
+ * "Never sold. No ads." — never "never used to train AI". Facts about other apps live ONLY in
+ * app/compare/_data.ts, dated and sourced (2026-12-20).
  */
 
 export const SITE_URL = 'https://loxymity.com';
@@ -76,6 +77,11 @@ const FEATURES = [
   'Ask where someone is in WhatsApp',
   'Trip sharing and share links for people without the app',
   'Day timeline and replay',
+  'Private location: location end-to-end encrypted, if you turn it on',
+  'Simple mode: big buttons for older family members, in English, Hindi or Bengali',
+  'Each area’s local time when the family lives in more than one country',
+  'Hide your location from one circle',
+  'Trips, LIVE sharing and SOS on the lock screen',
 ];
 
 export const APP_NODE = {

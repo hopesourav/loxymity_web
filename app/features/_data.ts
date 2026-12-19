@@ -22,7 +22,7 @@
  *  - driving: Platinum and Infinite; smoothness never enters the score; the weekly score counts
  *    speeding and night driving
  * Claims rules: the home page's (app/page.tsx header) — only what a shipped build does today,
- * nothing about other apps, "Never sold. No ads.". Every FAQ question here is NOT on /help/ or
+ * nothing about other apps (dated facts about them live only in app/compare/_data.ts), "Never sold. No ads.". Every FAQ question here is NOT on /help/ or
  * /pricing/ (one marked-up copy per question).
  */
 

@@ -8,11 +8,12 @@ import { StoreButtons } from './_components/StoreButtons';
 import { VideoShort } from './_components/VideoShort';
 import { JsonLd } from './_components/JsonLd';
 import { APP_STORE_ID, APP_STORE_URL } from './_lib/appLinks';
+import { USE_CASES } from './for/_data';
 import { APP_NODE, ORG_ID, ORG_NODE, SITE_URL, SOCIAL_LINKS, WEBSITE_NODE } from './_lib/seo';
 
 /*
  * The landing page. One idea per section, each said ONCE:
- *   hero → how it works → video → features (bento) → more than a dot (carousel) → privacy → pricing
+ *   hero → how it works → video → features (bento) → more than a dot (carousel) → made for → privacy → pricing
  *   → FAQ → organisations → download.
  * 2026-11-19 (both stores live): the "Coming soon" roadmap section is gone — a visitor acts on what
  * the app does today, and one of its cards advertised a limitation (the iPhone silent switch, which
@@ -24,6 +25,8 @@ import { APP_NODE, ORG_ID, ORG_NODE, SITE_URL, SOCIAL_LINKS, WEBSITE_NODE } from
  *    paused; web checkout is switched off — and the published Terms say plans are not sold on the
  *    website; iPhone Critical Alerts need Apple's approval).
  *  - No claims about other apps ("they sell your data", "they kill your battery"): unprovable here.
+ *    Since 2026-12-20, dated facts about other apps (prices, features, checked on their own pages)
+ *    live ONLY on /compare/ (app/compare/_data.ts) — never on this page.
  *  - Never "we review every report" (there is no review screen yet), never "forever" about a price,
  *    never "never used to train AI" (owner, 2026-11-18 — the line is "Never sold. No ads.").
  *  - The #background-location block is Google Play's required website disclosure — keep its four
@@ -239,6 +242,26 @@ export default function Home() {
           <div className="mt-12">
             <DifferentiatorCarousel />
           </div>
+        </div>
+      </section>
+
+      {/* ── Made for (2026-12-20): one card per /for/ page — who Loxymity is for, said once. ── */}
+      <section id="made-for" className="px-6 pb-24">
+        <div className="mx-auto max-w-6xl">
+          <SectionHead eyebrow="Made for" title={<>Families like <Accent>yours</Accent></>} sub="What Loxymity does for each kind of family — and, just as plainly, who it is not for." />
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {USE_CASES.map((u) => (
+              <a key={u.slug} href={`/for/${u.slug}/`} className="reveal card-premium lift flex flex-col rounded-3xl p-5">
+                <h3 className="font-semibold text-dark-text">{u.name}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-dark-muted">{u.summary}</p>
+              </a>
+            ))}
+          </div>
+          <p className="mt-8 text-center text-sm">
+            <a href="/for/" className="font-semibold text-primary-soft hover:underline">Who it’s for, and who it isn’t →</a>
+            <span className="mx-3 text-dark-muted" aria-hidden="true">·</span>
+            <a href="/compare/" className="font-semibold text-primary-soft hover:underline">How it compares →</a>
+          </p>
         </div>
       </section>
 

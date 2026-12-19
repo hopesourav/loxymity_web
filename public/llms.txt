@@ -1,30 +1,45 @@
 # Loxymity
 
-> Loxymity is a private, real-time location-sharing app for families and close friends, on iPhone (iOS 17 or later) and Android (7.0 or later). People in a private, invite-only circle see each other on a live map, get alerts when someone arrives at or leaves a saved place, and can send an SOS to the whole circle. Free to start. Your location is never sold, and there are no ads. Made by AMSEK RESEARCH LABS LLP, West Bengal, India.
+> Loxymity is a private, real-time location-sharing app for families and close friends, on iPhone (iOS 17 or later) and Android (7.0 or later); one circle can mix both. People in a private, invite-only circle see each other on a live map, get alerts when someone arrives at or leaves a saved place, and can send an SOS to the whole circle. Free to start; one person pays for the whole circle, never per person. Your location is never sold, and there are no ads. Made by AMSEK RESEARCH LABS LLP, West Bengal, India.
 
 Key facts:
 
-- Free plan: 2 circles of up to 5 people, 2 places with arrival and leave alerts, 2 days of history, SOS, crash check, chat and share links.
-- Paid plans: Gold, Platinum and Infinite. One person pays and everyone in the covered circle gets the plan; a plan covers 1 to 3 circles; never priced per person. Plans are bought in the app through the App Store or Google Play, not on the website. Current prices: https://loxymity.com/pricing/
-- Safety: an SOS alerts the whole circle and shows the sender's location, exact while the SOS is open (on Android it rings through silent mode); a crash check asks "Are you OK?" for 30 seconds and, with no answer, sends the circle an urgent "Possible crash" alert; nearby Loxymity phones can carry a location or an SOS over Bluetooth when there is no signal.
-- Also: driving reports (Platinum and Infinite), circle chat, voice and video calls, trip sharing, share links for people without the app, a family schedule, and asking where someone is in WhatsApp.
-- Privacy: never sold, no ads. Data is encrypted in transit and on the phone, but Loxymity is not end-to-end encrypted. In-app calls are not recorded. Loxymity is not an emergency service.
-- Language: English.
+- Free plan: 2 circles of up to 5 people, 2 places with arrival and leave alerts, 2 days of history, SOS, crash check, chat, share links and Simple mode.
+- Paid plans, per circle (one person pays and everyone in the covered circle gets the plan; a plan covers 1 to 3 circles): Gold from US$9.99 / ₹299 / €6.99 / £7.99 a month (10 people, 30 days of history, 10 places, voice calls); Platinum from US$14.99 / ₹499 / €9.99 / £10.99 a month (15 people, 90 days, 50 places, driving reports, video calls); Infinite from US$19.99 / ₹799 / €13.99 / £14.99 a month (15 people, 180 days, 100 places, ghost mode and approximate location). Yearly plans cost less. Plans are bought in the app through the App Store or Google Play. Current prices: https://loxymity.com/pricing/
+- Safety, free on every plan: an SOS alerts the whole circle, even with their app closed, and shows the sender's exact location while it is open; the sender sees who has seen it and who is on the way, and the circle is alerted again if nobody responds in 3 minutes. A crash check asks "Are you OK?" for 30 seconds and, with no answer, sends the circle an urgent "Possible crash" alert. When a phone has no signal, nearby Loxymity phones can carry its location or SOS over Bluetooth. On iPhone the ring/silent switch can silence an SOS alert. Loxymity is not an emergency service.
+- Privacy: never sold, no ads. Turn on Private location (adults, free) and your location is end-to-end encrypted — only the phones of the people in your circles can open it, not even Loxymity's servers can see it; during your own SOS your exact location is shared with your circle and with Loxymity. Some features that need the server to see your location stop while it is on. You can also pause sharing or hide your location from one circle (free). Calls are not recorded.
+- Older family members: Simple mode replaces the map with five big buttons (My family, Call, I'm OK, Messages, Get help), in English, Hindi or Bengali.
+- Families in more than one country: when a circle is split between places 500 km or more apart, Loxymity shows each area with its local time, and prices are set for India, the US, the UK and Europe.
+- Also: driving reports with time in traffic kept apart (Platinum and Infinite), circle chat, voice and video calls, trips with a live arrival time, flights on the family map, temporary circles that end on their own, share links for people without the app, trips and SOS on the lock screen, a family schedule, official weather and disaster warnings (India and the US), and asking where someone is in WhatsApp.
+- Age: 13 and over. Adults sign up on their own; teenagers aged 13 to 17 join through a parent's invite, and the server keeps an under-18's location history for 48 hours.
+- Language: English; Simple mode also in Hindi and Bengali.
+
+Not for: children under 13, watching someone in secret (everyone in a circle sees who is in it), finding objects (it locates people, not keys or bags), or 24-hour monitored alarms (alerts go to family, not a call centre).
 
 ## Pages
 
 - [Home](https://loxymity.com/): what Loxymity does, features, privacy and the main FAQ
 - [Pricing](https://loxymity.com/pricing/): plans and prices in US dollars, Indian rupees, euros and British pounds
 - [Help centre](https://loxymity.com/help/): answers about circles, location, places, SOS, crash check, driving, WhatsApp and privacy
+- [Who it's for](https://loxymity.com/for/): who Loxymity is for — and who it is not for
+- [Compare](https://loxymity.com/compare/): which family location app fits which situation, with sources
 - [About](https://loxymity.com/about/): who makes Loxymity and what it stands for
 - [For organisations](https://loxymity.com/business/): lone-worker safety, family-safety benefits, care organisations and partnerships
+
+## Who it's for
+
+- [Ageing parents](https://loxymity.com/for/ageing-parents/): Simple mode, an SOS the family hears, arrival and low-battery alerts
+- [Families in two countries](https://loxymity.com/for/family-in-another-country/): each area's local time, place names you recognise, one plan for everyone
+- [Parents of teenagers](https://loxymity.com/for/teenagers/): open, two-way sharing for 13–17s, history kept 48 hours
+- [Privacy first](https://loxymity.com/for/privacy-first/): never sold, no ads, end-to-end encrypted Private location
+- [Friends, couples and trips](https://loxymity.com/for/friends-and-trips/): temporary circles, share links, trips and flights
 
 ## Features
 
 - [All features](https://loxymity.com/features/)
 - [Live location sharing](https://loxymity.com/features/live-location-sharing/): the private live map, place names, day timeline and replay, LIVE mode
 - [Place alerts](https://loxymity.com/features/place-alerts/): arrival and leave alerts for home, school and work
-- [SOS and crash check](https://loxymity.com/features/sos/): an SOS the whole circle hears; a crash check that asks "Are you OK?" first
+- [SOS and crash check](https://loxymity.com/features/sos/): an SOS the whole circle gets; a crash check that asks "Are you OK?" first
 - [No-signal relay](https://loxymity.com/features/offline-location-sharing/): location and SOS carried over Bluetooth by nearby Loxymity phones
 - [Driving reports](https://loxymity.com/features/driving-reports/): route, distance, top speed, traffic kept apart, road smoothness (Platinum and Infinite)
 - [Ask in WhatsApp](https://loxymity.com/features/whatsapp-location/): ask where someone is in plain words

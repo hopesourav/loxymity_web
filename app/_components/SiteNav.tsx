@@ -13,6 +13,7 @@ const LINKS = [
   { href: '/features/', label: 'Features' },
   { href: '/#privacy', label: 'Privacy' },
   { href: '/pricing/', label: 'Pricing' },
+  { href: '/compare/', label: 'Compare' },
   { href: '/help/', label: 'Help' },
   { href: '/business/', label: 'Business' },
 ];
@@ -26,7 +27,7 @@ export function SiteNav({ back = false }: { back?: boolean }) {
         </Link>
 
         {!back && (
-          <div className="hidden items-center gap-7 text-sm font-medium text-dark-muted md:flex">
+          <div className="hidden items-center gap-7 text-sm font-medium text-dark-muted lg:flex">
             {LINKS.map((l) => (
               <a key={l.href} href={l.href} className="transition-colors hover:text-dark-text">{l.label}</a>
             ))}
