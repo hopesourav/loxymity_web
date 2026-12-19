@@ -81,7 +81,7 @@ export const COMPARISONS: Comparison[] = [
       { label: 'History', us: '2 days free · 30 days Gold · 90 Platinum · 180 Infinite', them: '2 days free · 7 days Silver · 30 days Gold and Platinum' },
       { label: 'Places with alerts', us: '2 free · 10 Gold · 50 Platinum · 100 Infinite', them: '2 free · 5 Silver · unlimited Gold and Platinum' },
       { label: 'SOS', us: 'Free: the whole circle, your exact location while it is open, who has seen it and who is on the way, and a second alert after 3 minutes. No dispatch centre', them: 'Free SOS alert to your Circle and contacts; Gold and Platinum add 24/7 emergency dispatch where offered' },
-      { label: 'Crash detection', us: 'Free: “Are you OK?” for 30 seconds, then an urgent alert to the circle', them: 'Free above 25 mph; paid plans add emergency dispatch' },
+      { label: 'Crash detection', us: 'Free: “Are you OK?” for 30 seconds, then an urgent alert to the circle. On Android only while the app is open on screen', them: 'Free above 25 mph; paid plans add emergency dispatch' },
       { label: 'Driving reports', us: 'Platinum and Infinite, with time in traffic kept apart', them: 'Gold and Platinum' },
       { label: 'Roadside, ID theft and phone cover', us: 'Not offered', them: 'Gold and Platinum, in the US and some other countries — not in its euro-area plans' },
       { label: 'No signal', us: 'Nearby Loxymity phones can carry your location or SOS over Bluetooth', them: 'Its blog says location updates pause until connectivity returns' },
@@ -105,6 +105,7 @@ export const COMPARISONS: Comparison[] = [
       'You want 24/7 emergency dispatch, roadside help or ID-theft cover from your plan, where Life360 offers them.',
       'You want unlimited places with alerts.',
       'You use Tile trackers and want them on the same map.',
+      'You want crash detection that works in the background on Android — Loxymity’s needs the app open there.',
       'You want driving reports for a teenager — Loxymity records no drives for under-18s.',
       'You want the most established app, with millions of reviews.',
     ],
@@ -378,7 +379,7 @@ export const SITUATIONS: Situation[] = [
     href: '/compare/google-maps-location-sharing/',
   },
   {
-    situation: 'A mix of iPhone and Android, with arrival alerts, an SOS and a crash check every day',
+    situation: 'A mix of iPhone and Android, with arrival alerts and an SOS every day',
     pick: 'Loxymity',
     why: 'SOS, crash check and 2 places free; one plan covers the whole circle, never per person. No ads, never sold.',
     us: true,
@@ -457,7 +458,7 @@ export const SITUATIONS: Situation[] = [
 export const HUB_FAQ: FeatureFaq[] = [
   {
     q: 'What is the best family location-sharing app?',
-    text: 'It depends on the family. If everyone has an iPhone and you only need to see each other, Apple Find My is free and built in. For children under 13 and phone controls, Google Family Link or Apple Family Sharing. For a family that mixes iPhone and Android and wants arrival alerts, an SOS and a crash check every day — especially a family looking after older parents or split between India and another country — Loxymity is built for that, and it is free to start.',
+    text: 'It depends on the family. If everyone has an iPhone and you only need to see each other, Apple Find My is free and built in. For children under 13 and phone controls, Google Family Link or Apple Family Sharing. For a family that mixes iPhone and Android and wants arrival alerts and an SOS every day — especially a family looking after older parents or split between India and another country — Loxymity is built for that, and it is free to start.',
   },
   {
     q: 'Which family location apps work on both iPhone and Android?',

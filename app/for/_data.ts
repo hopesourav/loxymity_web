@@ -114,6 +114,7 @@ export const USE_CASES: UseCase[] = [
     limits: [
       'Loxymity is not an emergency service and has no monitoring centre: alerts go to the family. In an emergency, call the local emergency number — Simple mode’s help screen shows it.',
       'It works while their phone is on, carried, and allowed to use location in the background.',
+      'On Android, the crash check works only while Loxymity is open on the screen.',
       'On iPhone the ring/silent switch can silence an SOS alert, and on some newer Android phones Silent mode can too.',
     ],
     faq: [

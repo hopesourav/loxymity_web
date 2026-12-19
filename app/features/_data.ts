@@ -196,6 +196,7 @@ export const FEATURES: Feature[] = [
       'Loxymity is not an emergency service: it alerts your circle, not the police, the fire service or an ambulance. In an emergency, always call your local emergency number.',
       'On iPhone the ring/silent switch can still silence an SOS alert, and on some newer Android phones Silent mode can too.',
       'Crash check relies on your phone’s motion sensors, so it can miss a crash or react to a hard knock. If notifications are off for Loxymity it cannot ask, so it sends straight away.',
+      'On Android, crash check works only while Loxymity is open on the screen.',
       'Loxymity never calls anyone on its own — the people in your circle decide how to help.',
     ],
     faq: [
