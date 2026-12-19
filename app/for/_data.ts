@@ -11,7 +11,7 @@ import type { FeatureFaq } from '../features/_data';
  * that picks us for the wrong job leaves.
  *
  * Facts and their sources (checked in the app repo on 2026-12-20; keep them in step):
- *  - Simple mode: five big buttons (My family, Call, I'm OK, Messages, Get help), English / Hindi /
+ *  - Simple mode: big buttons (My family, Call, I'm OK, Messages, Get help; plus Settings), English / Hindi /
  *    Bengali, leaving needs the phone's PIN or Face ID, adults turn it on (0442, simple.json).
  *  - Far-apart circles: areas ≥ 500 km apart, area strip + local time, map opens on their area
  *    (0441, memberAreas.ts, areaTime.ts).
@@ -60,27 +60,27 @@ export const USE_CASES: UseCase[] = [
   {
     slug: 'ageing-parents',
     name: 'Ageing parents',
-    summary: 'Big buttons for them, peace of mind for you: Simple mode, an SOS the family hears, alerts when they get home.',
+    summary: 'Big buttons for them, peace of mind for you: Simple mode, an SOS the whole family gets, alerts when they get home.',
     metaTitle: 'An app to keep an eye on ageing parents, with big simple buttons — Loxymity',
     description:
-      'Look after older parents without asking them to learn a new app. Simple mode gives them five big buttons (also in Hindi and Bengali); you get arrival alerts, low-battery alerts and their SOS with their exact location. iPhone and Android, free to start.',
+      'Look after older parents without asking them to learn a new app. Simple mode gives them big, simple buttons (also in Hindi and Bengali); you get arrival alerts, low-battery alerts and their SOS with their exact location. iPhone and Android, free to start.',
     eyebrow: 'For families looking after older parents',
     h1: 'Keep an eye on ageing parents, gently',
     lead:
-      'Loxymity lets you know your parents are safe without making them learn a new app. On their phone, Simple mode replaces the map with five big buttons — My family, Call, I’m OK, Messages and Get help — in English, Hindi or Bengali. On yours, you see where they are, get an alert when they reach home, and get their SOS with their exact location. It works on iPhone and Android in the same family circle, and Simple mode, SOS and crash check are free on every plan.',
-    plan: 'Simple mode, SOS, crash check and low-battery alerts free on every plan',
+      'Loxymity lets you know your parents are safe without making them learn a new app. On their phone, Simple mode replaces the map with big buttons — My family, Call, I’m OK, Messages and Get help — in English, Hindi or Bengali. On yours, you see where they are, get an alert when they reach home, and get their SOS with their exact location. It works on iPhone and Android in the same family circle, and Simple mode and SOS are free on every plan.',
+    plan: 'Simple mode, SOS and low-battery alerts free on every plan',
     details: [
       {
-        t: 'Five big buttons',
-        d: 'Simple mode shows My family, Call, I’m OK, Messages and Get help in large type, with nothing to learn. Leaving it needs the phone’s own PIN or Face ID, so it is not left by accident.',
+        t: 'Big buttons, nothing to learn',
+        d: 'Simple mode shows My family, Call, I’m OK, Messages and Get help in large type. Leaving it asks for the phone’s PIN or Face ID (or a confirmation on a phone with no screen lock), so it is not left by accident.',
       },
       {
         t: 'In their language',
-        d: 'Simple mode’s screens are in English, Hindi or Bengali. They follow the phone’s language, or a choice in Simple mode’s settings.',
+        d: 'Simple mode’s screens are in English, Hindi or Bengali. They follow the phone’s language, or a choice in Simple mode’s settings. Place names and some messages stay in English.',
       },
       {
-        t: 'Help, in one press',
-        d: 'Get help sends an SOS to the whole family with their exact location while it is open, even if your app is closed. They see who has seen it and who is on the way. With no signal, nearby Loxymity phones can carry it.',
+        t: 'Help, two taps away',
+        d: 'Get help, then confirm, sends an SOS to the whole family with their exact location while it is open, even if your app is closed. They see who has seen it and who is on the way. With no signal, another Loxymity phone close by can carry it.',
       },
       {
         t: '“I’m OK”, without typing',
@@ -92,7 +92,7 @@ export const USE_CASES: UseCase[] = [
       },
       {
         t: 'Early signs to check on them',
-        d: 'A low-battery alert before their phone dies, and a crash check that asks “Are you OK?” when the phone senses a crash while moving and alerts the family if nobody answers.',
+        d: 'A low-battery alert before their phone dies. In a car, a crash check asks “Are you OK?” and alerts the family if nobody answers (on Android, only while Loxymity is open). It does not detect falls.',
       },
     ],
     steps: [
@@ -120,11 +120,11 @@ export const USE_CASES: UseCase[] = [
     faq: [
       {
         q: 'Can my parents use Loxymity if they are not comfortable with smartphones?',
-        text: 'Yes — that is what Simple mode is for. It replaces the map with five big buttons (My family, Call, I’m OK, Messages and Get help) in English, Hindi or Bengali. Someone in the family can turn it on for them in Settings → Simple mode; leaving it needs the phone’s own PIN or Face ID.',
+        text: 'Yes — that is what Simple mode is for. It replaces the map with big buttons (My family, Call, I’m OK, Messages and Get help) in English, Hindi or Bengali. Someone in the family can turn it on for them in Settings → Simple mode; leaving it asks for the phone’s PIN or Face ID, or a confirmation on a phone with no screen lock.',
       },
       {
         q: 'Do my parents need to pay for anything?',
-        text: 'No. The free plan covers 2 circles of up to 5 people, with Simple mode, SOS and crash check. If the family wants more places or history, one person pays for the whole circle — never per person.',
+        text: 'No. The free plan covers 2 circles of up to 5 people, with Simple mode and SOS. If the family wants more places or history, one person pays for the whole circle — never per person.',
       },
       {
         q: 'Will my parents know their location is shared?',
@@ -153,7 +153,7 @@ export const USE_CASES: UseCase[] = [
       },
       {
         t: 'Their local time',
-        d: 'Each area and each person’s card shows the time where they are, so a check-in call never lands at three in the morning.',
+        d: 'Each area and each person’s card shows the time where they are, once their phone has reported its time zone, so you can see whether it is a good moment to call.',
       },
       {
         t: 'Place names you recognise',
@@ -165,7 +165,7 @@ export const USE_CASES: UseCase[] = [
       },
       {
         t: 'Simple mode for parents',
-        d: 'Five big buttons in English, Hindi or Bengali, for a parent who does not want a map.',
+        d: 'Big buttons in English, Hindi or Bengali, for a parent who does not want a map.',
       },
       {
         t: 'Calls and flights, built in',
@@ -217,7 +217,7 @@ export const USE_CASES: UseCase[] = [
     h1: 'Location sharing teenagers can live with',
     lead:
       'Loxymity is built for families who share both ways, not for watching someone in secret. A teenager aged 13 to 17 joins your family circle through your invite, and everyone in the circle can see who is in it. You get an alert when they reach school or home, they can send “Arrived safely” in one tap, and their SOS reaches the whole family with their exact location. For anyone under 18, our servers keep location history for only 48 hours, whatever the family’s plan, and the app shows them no upgrade offers.',
-    plan: 'Free to start · SOS and crash check free on every plan',
+    plan: 'Free to start · SOS free on every plan',
     details: [
       {
         t: 'Joined, not installed in secret',
@@ -229,7 +229,7 @@ export const USE_CASES: UseCase[] = [
       },
       {
         t: 'A help button that gets through',
-        d: 'SOS alerts the whole family with their exact location and shows them who is on the way. With no signal, nearby Loxymity phones can carry it.',
+        d: 'SOS alerts the whole family with their exact location and shows them who is on the way. With no signal, another Loxymity phone close by can carry it.',
       },
       {
         t: 'Trips with an arrival time',
@@ -246,7 +246,7 @@ export const USE_CASES: UseCase[] = [
     ],
     steps: [
       { t: 'Create your family circle', d: 'You sign up as an adult and create the circle.' },
-      { t: 'Send your teenager an invite', d: 'Choose that you are inviting your child (13–17); they join from their own phone.' },
+      { t: 'Send your teenager an invite', d: 'Choose that you are inviting your child (13–17); they join from their own phone. To send it, you need to have confirmed you are an adult and verified your phone number in the app.' },
       { t: 'Save school and home', d: 'So arrivals come to you without anyone having to text.' },
       { t: 'Agree how you will use it', d: 'Location sharing works best as a family agreement — it is visible to everyone in the circle.' },
     ],
@@ -268,6 +268,7 @@ export const USE_CASES: UseCase[] = [
       'Loxymity is not a monitoring app: it shows the location people share, never their messages, apps or browsing.',
       'Because history is kept for 48 hours for under-18s, you cannot look back further than that, whatever the plan.',
       'It works while their phone is on and allowed to use location in the background.',
+      'Rules for under-18s are changing in some countries, including India; features for teenagers may change to follow them.',
     ],
     faq: [
       {
@@ -337,6 +338,8 @@ export const USE_CASES: UseCase[] = [
     ],
     limits: [
       'Private location is for adults. Some features that need us to see your location stop or change while it is on, such as backup place alerts from our servers, live-location share links and answers in WhatsApp.',
+      'It needs “One phone at a time” on your account and a recovery password or Recovery Key. If you lose every phone and that key, your encrypted locations can’t be recovered — by anyone, including us.',
+      'Loxymity still sees when your phone uploads, its battery level and that a place alert happened (not which place).',
       'People on an older version of Loxymity can’t see you while Private location is on, until they update.',
       'Without Private location, our servers can see your location — that is how backup alerts, history and SOS work. It is encrypted on the way and protected on our servers.',
     ],
@@ -347,14 +350,14 @@ export const USE_CASES: UseCase[] = [
       },
       {
         q: 'What stops working with Private location on?',
-        text: 'Things that need us to see your location: backup arrive-and-leave alerts from our servers (alerts then come only from your phone), place names in alerts on lock screens, live-location share links, answers about you in WhatsApp, planned trips that start by themselves and drives rebuilt from your trail. The app lists each one before you turn it on.',
+        text: 'Things that need us to see your location: backup arrive-and-leave alerts from our servers (alerts then come only from your phone), place names in alerts on lock screens, live-location share links, answers about you in WhatsApp, planned trips that start by themselves, drives rebuilt from your trail, and nearby phones carrying your everyday location over Bluetooth (an SOS still goes). The app lists each one before you turn it on.',
       },
       {
         q: 'Can I hide from one circle but not another?',
         text: 'Yes, free on every plan: turn off “Share my location with …” on that circle’s screen. That circle sees that your location is hidden; your other circles still see you.',
       },
     ],
-    features: ['live-location-sharing', 'offline-location-sharing'],
+    features: ['live-location-sharing', 'sos'],
     compare: ['life360', 'apple-find-my'],
   },
   {

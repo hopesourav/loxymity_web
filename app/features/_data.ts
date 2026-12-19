@@ -229,7 +229,7 @@ export const FEATURES: Feature[] = [
     eyebrow: 'No-signal relay',
     h1: 'Still findable when you have no signal',
     lead:
-      'In a basement, on a trek or in a crowd where the network gives up, Loxymity can still get your location — or your SOS — out. Nearby Loxymity phones carry it over Bluetooth, encrypted, until one of them is back online. The phone carrying it cannot read it.',
+      'In a basement, at a festival or on a hill road where the network gives up, Loxymity can still get your location — or your SOS — out, if another Loxymity phone is close by. It carries it over Bluetooth, encrypted, until one of them is back online. The phone carrying it cannot read it.',
     plan: 'Free on every plan',
     steps: [
       { t: 'Keep “Findable when offline” on', d: 'It is on unless you turn it off (Settings → Offline relay). Allow Bluetooth when the app asks.' },
@@ -245,6 +245,7 @@ export const FEATURES: Feature[] = [
       'It needs another Loxymity phone close by.',
       'It works best between Android phones. While in the background, an iPhone can only be found by other iPhones.',
       'Bluetooth has to be on — the relay cannot work with Bluetooth switched off, even with the permission granted.',
+      'With Private location on, nearby phones carry only your SOS, not your everyday location.',
       'It is encrypted on the way, not end to end: our server opens it to deliver it to your circle.',
     ],
     faq: [

@@ -66,7 +66,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
           <p className="eyebrow mt-8">{c.eyebrow}</p>
           <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-dark-text md:text-6xl">{c.h1}</h1>
           <p className="mt-6 text-lg leading-relaxed text-dark-muted">{c.lead}</p>
-          <p className="mt-6 text-xs text-dark-muted">Checked {c.checked} from {c.name}’s own pages — sources at the end.</p>
+          <p className="mt-6 text-xs text-dark-muted">Checked {c.checked} — sources at the end.</p>
         </div>
       </header>
 

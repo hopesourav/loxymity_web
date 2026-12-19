@@ -34,9 +34,9 @@ export default function PrivacyPolicy() {
                 status. Section 4 lists all of it.
               </li>
               <li>
-                Locations, messages and calls are encrypted in transit and protected on our servers, but
-                they are <strong>not end-to-end encrypted</strong> — except your location while you have
-                Private location turned on (section 9), and Vault backups.
+                Locations, messages and calls are encrypted in transit and protected on our servers. Your
+                location is end-to-end encrypted while you have Private location turned on (section 9), and
+                Vault backups are too.
               </li>
               <li>
                 In-app calls are not recorded. If we ever switch recording on, we will update this policy first and
@@ -633,16 +633,18 @@ export default function PrivacyPolicy() {
             In-app calls between up-to-date apps are encrypted in transit with a separate key for each call.
           </li>
           <li>
-            Locations, messages, call audio, recordings and relay packets are not end-to-end encrypted: they
-            are protected in transit and on our servers, but our systems can process them, which is how
-            features such as alerts, history and SOS work.
+            Locations and relay packets are protected in transit and on our servers, and our systems can
+            process them, which is how features such as alerts, history and SOS work.
           </li>
           <li>
             The exception is Private location, which adults can turn on. Your phone then seals each location
             before it is sent, and only the phones of the people in your circles can open it; your history
             is stored sealed too, and we cannot read where you are. During your own SOS your exact location is
             shared with your circle and with us, so help can find you. Features that need us to see your
-            location stop or change while it is on, and the app lists them before you turn it on.
+            location stop or change while it is on, and the app lists them before you turn it on. We still
+            see when your phone uploads, its battery level and that a place alert happened (not which place).
+            You need a recovery password or Recovery Key: if you lose every phone and that key, your sealed
+            locations cannot be recovered by anyone, including us.
           </li>
         </List>
         <p>
