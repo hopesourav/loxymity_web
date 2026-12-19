@@ -130,6 +130,11 @@ export default function PrivacyPolicy() {
               us when it changes. Members of your circles can see it (section 4.1).
             </li>
             <li>
+              <strong>Low Power Mode (iPhone) or Battery Saver (Android):</strong> whether it is on, and when that
+              last changed. Your phone tells us when it changes. Members of your circles can see it (section 4.1),
+              because it is the most common reason a phone reports late.
+            </li>
+            <li>
               <strong>Time zone:</strong> the time zone your phone is set to, so plans show at the right time for
               everyone. Members of your circles can see it.
             </li>
@@ -154,6 +159,16 @@ export default function PrivacyPolicy() {
             who shares with that circle then reports about every 30 seconds for about 15 minutes, unless that
             member opts out), an active trip, or an SOS.
           </p>
+          <p>
+            <strong>On iPhone, we can ask your phone where it is.</strong> An iPhone that is not moving may stay
+            quiet for hours. When a member of your circle opens your card and your location is more than 10
+            minutes old, or your iPhone has not reported for 30 minutes, we may ask it, through Apple, for one
+            fresh location — at most once every 5 minutes, and for the quiet checks at most every 30 minutes and 24
+            times a day — never while you have paused sharing or are in Ghost mode. Your iPhone answers with one
+            location, sent like any other update, together with its battery level; with Private location on it
+            sends no location, only that it is on and its battery level. This works only if you allow location
+            &ldquo;Always&rdquo;.
+          </p>
         </Sub>
 
         <Sub title="2.3 Created by the Service">
@@ -171,6 +186,17 @@ export default function PrivacyPolicy() {
               detection on), and SOS alerts and responses.
             </li>
             <li><strong>Schedule checks:</strong> whether someone arrived on time, late or not at all, and how far away they were.</li>
+            <li>
+              <strong>Phone-off record:</strong> when your phone last reported at 5% battery or less, not charging,
+              and then stopped reporting, we record that it seems to have switched off, so we can tell your circle
+              (section 4.1), and how it came back (charged, still low, or heard through a nearby phone), so we can
+              check how often we are right.
+            </li>
+            <li>
+              <strong>Location requests (iPhone):</strong> each time we ask your iPhone for its location — why (a
+              member opened your card, or your phone had been quiet), which member asked, and whether your phone
+              answered.
+            </li>
             <li>
               <strong>Calls:</strong> who called whom, when and for how long. Call recording is switched off
               (section 5).
@@ -345,6 +371,16 @@ export default function PrivacyPolicy() {
               whether Loxymity may use your location in the background (always, only while the app is open, or
               off), so they can tell why your location is not updating;
             </li>
+            <li>
+              whether Low Power Mode or Battery Saver is on, and, on iPhone, whether your phone answered a request
+              for its location (&ldquo;Not answering&rdquo;), for the same reason;
+            </li>
+            <li>
+              a notification if your phone seems to have switched off with a flat battery — its last report was at
+              5% or less, not charging, and nothing followed — giving that battery level and when it last reported,
+              and another when it reports again. Members who turned off battery alerts are not told, except the
+              members of a circle where you have an open SOS;
+            </li>
             <li>your arrivals at and departures from places, and your schedule checks;</li>
             <li>
               your drives and driving scores if the circle has Platinum or Infinite and &ldquo;Share Drives
@@ -353,6 +389,10 @@ export default function PrivacyPolicy() {
             <li>your SOS alerts, crash and other safety events, trips and live ETAs, and flights you track;</li>
             <li>your messages to the circle and, unless you hide them, your read receipts.</li>
           </List>
+          <p>
+            On iPhone, a member who opens your card may cause your phone to be asked for a fresh location (section
+            2.2); the location it sends is shared like any other update.
+          </p>
           <p>
             If you pause sharing, your phone stops sending new locations; members still see the last
             location you shared and when. Ghost mode (Infinite) hides your location, history, place arrivals
@@ -456,7 +496,7 @@ export default function PrivacyPolicy() {
             ['Resend', 'Sending our emails: sign-in codes and account-deletion notices', 'Your email address and the content of the email'],
             ['Cloudflare', 'R2 storage (location history in its Asia-Pacific region); hosting of loxymity.com; Turnstile checks on website forms', 'Your location history once it is more than three days old, encrypted with a key that stays in our database; encrypted Vault backups and call recordings made before recording was switched off; website visitors’ IP addresses and, for Turnstile, technical information about their browser'],
             ['Agora', 'Voice and video calls (and call recording, which is switched off)', 'Call audio and video, call participants'],
-            ['Expo, Google Firebase Cloud Messaging, Apple Push Notification service', 'Delivering notifications', 'Push tokens and notification text — which can include names, place names, battery level and SOS messages'],
+            ['Expo, Google Firebase Cloud Messaging, Apple Push Notification service', 'Delivering notifications', 'Push tokens and notification text — which can include names, place names, battery level and SOS messages; for a location request to an iPhone (section 2.2), Apple receives only the phone’s location-request token and a request number'],
             ['Google Firebase Crashlytics', 'Crash reporting', 'Device and app details, an installation identifier, recent diagnostic messages and, once signed in, your account ID'],
             ['Google Maps Platform', 'Maps on Android, Street View, directions, address and place search, place names', 'Map viewport; through our server, a trip’s start and end points, addresses or places you search for, and the coordinates for Street View'],
             ['Google (YouTube)', 'Playing our videos on loxymity.com — only when you press play', 'Your IP address and technical information about your browser; YouTube may set its own cookies'],
@@ -510,6 +550,9 @@ export default function PrivacyPolicy() {
             ['Call records, SOS alerts and responses, safety and place events, the viewing record, schedules you keep', 'While your account exists. Schedule checks: 30 days, or as long as the person’s plan keeps location history (up to 180 days). Flights: 30 days.'],
             ['Offline-relay sightings', '7 days (undelivered relay packets: 1 day).'],
             ['Notification records', '30 days.'],
+            ['Phone-off records (section 2.3)', '90 days.'],
+            ['Location requests to an iPhone (who asked, why, whether it answered)', '30 days.'],
+            ['Low Power Mode / Battery Saver state, and when your iPhone last answered a location request', 'One record each, replaced when it changes; deleted with your account.'],
             ['Diagnostic log', 'About three days: one file per day of the week, deleted three days after its last upload, and with your account.'],
             ['Your time zone', 'While your account exists; replaced when it changes.'],
             ['Place-name reports', 'Your account and any note: 180 days. The report: 24 months. A name we accepted stays in our place data, without your details.'],
