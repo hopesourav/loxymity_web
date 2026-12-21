@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { LogoFull, LogoMark } from '../../_components/Logo';
@@ -7,7 +8,7 @@ import { useDashboard } from '../_lib/context';
 import { effectiveTier, tierLabel } from '../../_lib/tiers';
 import {
   IconMap, IconActivity, IconHistory, IconFence,
-  IconCircle, IconShare, IconChevronDown, IconLogout, IconX, IconCard,
+  IconCircle, IconShare, IconChevronDown, IconLogout, IconX, IconCard, IconSpeaker,
 } from './Icons';
 
 const NAV = [
@@ -20,12 +21,35 @@ const NAV = [
   { href: '/dashboard/plan/',     label: 'Plan & billing', Icon: IconCard },
 ];
 
+const ALEXA_NAV = { href: '/dashboard/alexa/', label: 'Alexa', Icon: IconSpeaker };
+
 type Props = { open: boolean; onClose: () => void };
 
 export default function Sidebar({ open, onClose }: Props) {
   const path = usePathname();
-  const { circles, activeCircleId, setActiveCircleId, userEmail, supabase, profile } = useDashboard();
+  const { circles, activeCircleId, setActiveCircleId, userEmail, supabase, profile, userId } = useDashboard();
   const activeCircle = circles.find(c => c.id === activeCircleId);
+
+  // "Alexa" shows only for someone the server lets use it (an adult while it opens family by family, or
+  // anyone already connected) — one brief status read per browser session, remembered for that session.
+  const [alexaNav, setAlexaNav] = useState(false);
+  useEffect(() => {
+    if (!userId) return;
+    const key = `lox_alexa_nav_v1:${userId}`;
+    let cached: string | null = null;
+    try { cached = sessionStorage.getItem(key); } catch { /* private mode */ }
+    if (cached !== null) { setAlexaNav(cached === '1'); return; }
+    let live = true;
+    void supabase.rpc('alexa_status', { p_brief: true }).then(({ data, error }) => {
+      const b = data as { ok?: boolean; eligibility?: string; live_links?: number } | null;
+      const show = !error && !!b?.ok
+        && (b.eligibility === 'ok' || b.eligibility === 'needs_age' || (b.live_links ?? 0) > 0);
+      try { sessionStorage.setItem(key, show ? '1' : '0'); } catch { /* private mode */ }
+      if (live) setAlexaNav(show);
+    });
+    return () => { live = false; };
+  }, [supabase, userId]);
+  const nav = alexaNav ? [...NAV.slice(0, -1), ALEXA_NAV, NAV[NAV.length - 1]] : NAV;
 
   async function signOut() {
     await supabase.auth.signOut();
@@ -90,7 +114,7 @@ export default function Sidebar({ open, onClose }: Props) {
 
       {/* Navigation */}
       <nav className="flex-1 py-3 space-y-0.5 px-2 overflow-y-auto">
-        {NAV.map(({ href, label, Icon }) => {
+        {nav.map(({ href, label, Icon }) => {
           const active = path === href || (href !== '/dashboard/' && path.startsWith(href));
           return (
             <Link

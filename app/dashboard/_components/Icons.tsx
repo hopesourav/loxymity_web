@@ -129,3 +129,7 @@ export const IconMenu = (p: IconProps) =>
 
 export const IconCard = (p: IconProps) =>
   base('M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zM3 10h18M7 15h4', p);
+
+// A smart speaker (Settings → Alexa)
+export const IconSpeaker = (p: IconProps) =>
+  base('M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM12 18a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 6h.01', p);

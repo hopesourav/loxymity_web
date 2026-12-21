@@ -9,7 +9,7 @@ import { SUPPORT_EMAIL } from '../../_lib/seo';
 //
 // The Alexa app opens this page with Amazon's request: ?client_id&response_type=code&state&
 // redirect_uri&scope. The person types the 8-digit code their OWN Loxymity app shows (Settings →
-// Alexa → Connect Alexa); the page posts it, with a Turnstile token, to the alexa-oauth edge function,
+// Alexa → Connect Alexa) or their signed-in dashboard shows (/dashboard/alexa/); the page posts it, with a Turnstile token, to the alexa-oauth edge function,
 // which checks everything (the client, the EXACT redirect url, the code, the attempt caps) and answers
 // the ONE url to go to — Amazon's, with our single-use code. The page never builds a redirect itself,
 // Cancel included, so it can never be turned into an open redirect.
@@ -61,11 +61,11 @@ function formatCode(raw: string): string {
 }
 
 const MESSAGES: Record<string, string> = {
-  bad_code: 'That code didn’t work. Check it in the Loxymity app (Settings → Alexa) and try again — each code works once, for 10 minutes.',
+  bad_code: 'That code didn’t work. Check it and try again, or get a new one — each code works once, for 10 minutes.',
   bad_login: 'That email and password didn’t work for a reviewer account.',
   not_available: 'Loxymity on Alexa isn’t available for this account yet. Please check the Loxymity app.',
   too_many_links: 'This Loxymity account is already connected to two Alexa accounts. Remove one in the Loxymity app first.',
-  too_many_attempts: 'Too many tries. Please wait an hour, then get a new code in the Loxymity app.',
+  too_many_attempts: 'Too many tries. Please wait an hour, then get a new code.',
   busy: 'A lot of people are connecting right now. Please try again in a few minutes.',
   challenge: 'The check could not be completed. Please do it again, then connect.',
   not_configured: 'Connecting to Alexa isn’t open yet. Please try again later.',
@@ -158,7 +158,7 @@ export default function AlexaLinkPage() {
     if (status.kind === 'sending' || status.kind === 'leaving') return;
     const digits = code.replace(/\D/g, '');
     if (mode === 'code' && digits.length !== 8) {
-      setStatus({ kind: 'error', message: 'Please type all 8 digits of the code from the Loxymity app.' });
+      setStatus({ kind: 'error', message: 'Please type all 8 digits of your Loxymity code.' });
       return;
     }
     if (mode === 'reviewer' && (!email.trim() || !password)) {
@@ -193,9 +193,10 @@ export default function AlexaLinkPage() {
           <form onSubmit={submit} className="card-premium w-full rounded-2xl px-5 py-5 text-left" noValidate>
             {mode === 'code' ? (
               <>
-                <label htmlFor="code" className="block text-sm font-semibold text-dark-text">Code from the Loxymity app</label>
+                <label htmlFor="code" className="block text-sm font-semibold text-dark-text">Your Loxymity code</label>
                 <p className="mt-1 text-xs leading-relaxed text-dark-muted">
-                  In the Loxymity app: Settings → Alexa → Connect Alexa. The code works once, for 10 minutes.
+                  In the Loxymity app: Settings → Alexa → Connect Alexa, or signed in at loxymity.com/dashboard/alexa.
+                  The code works once, for 10 minutes.
                 </p>
                 <input
                   id="code"
@@ -261,7 +262,7 @@ export default function AlexaLinkPage() {
               onClick={() => { setMode(mode === 'code' ? 'reviewer' : 'code'); setStatus({ kind: 'idle' }); }}
               disabled={busy}
             >
-              {mode === 'code' ? 'Reviewing this skill for Amazon? Sign in with the test account' : 'Use a code from the Loxymity app instead'}
+              {mode === 'code' ? 'Reviewing this skill for Amazon? Sign in with the test account' : 'Use a Loxymity code instead'}
             </button>
           </div>
         )}
