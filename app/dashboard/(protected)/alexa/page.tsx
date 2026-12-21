@@ -10,8 +10,12 @@ import { IconCheck, IconCopy, IconSpeaker } from '../../_components/Icons';
 //   alexa_status(p_brief)                                  what is connected (brief = the poll)
 //   alexa_start_link(p_terms_version, p_answers, p_time_zone)  the code, valid once for 10 minutes
 //   alexa_unlink(p_link_id)                                null = every connection
-// The code is typed on loxymity.com/alexa/link/ inside the Alexa app. Choosing who Alexa talks about, the
-// routine and the test come with the app's own Alexa screen; this page only connects.
+//   alexa_ring_test()                                      fires the sensor + a test line; approves the Echo
+//                                                          the routine opens within 2 minutes (≤ 1 / 30 s, 10 / h)
+//   alexa_add_speaker()                                    a 2-minute window: the next Echo to say "open family
+//                                                          locator" is added (one that should answer, not alert)
+// The code is typed on loxymity.com/alexa/link/ inside the Alexa app. Choosing who Alexa talks about comes
+// with the app's own Alexa screen; this page connects, shows the routine and tests the Echo.
 //
 // Wording rules (plan §3.5): say "family locator" for what people SAY, "Loxymity" for what they see in the
 // Alexa app; never "track", "monitor", "instant" or an emergency claim; Alexa never sells a plan.
@@ -26,9 +30,18 @@ type Brief = {
   bound?: boolean;
   discovered?: boolean;
   speakers?: number;
+  speaker_window?: { until: string; via: string } | null;
+  ring?: {
+    last_at: string;
+    fired_at?: string | null;
+    report_status?: number | string | null;
+    spoken_at?: string | null;
+    approved_at?: string | null;
+  } | null;
 };
 
 type Code = { code: string; expiresAt: number };
+type Watch = { kind: 'ring' | 'speaker'; until: number; speakersBefore: number; prevRingAt: string | null };
 
 const START_ERRORS: Record<string, string> = {
   closed: 'Alexa isn’t open for your account yet. We’re adding families a few at a time.',
@@ -41,9 +54,21 @@ const START_ERRORS: Record<string, string> = {
   bad_request: 'Something went wrong. Please try again.',
 };
 
+// alexa_ring_test / alexa_add_speaker answers (the start-link ones above cover eligibility).
+const ECHO_ERRORS: Record<string, string> = {
+  not_linked: 'Alexa isn’t connected any more. Get a new code to connect it again.',
+  not_discovered: 'Alexa hasn’t found the Loxymity alert device yet. In the Alexa app, say “Alexa, discover devices”, then try again.',
+  too_soon: 'Please wait 30 seconds between tests.',
+  too_many: 'That’s ten tests this hour. Please try again later.',
+};
+
+const SIGNED_OUT = 'Your phone signed this browser out of Loxymity. Sign out here and sign in again.';
+
 const POLL_FAST_MS = 3000;    // the first 30 s after a code
 const POLL_SLOW_MS = 10000;   // then every 10 s
 const POLL_FOR_MS = 3 * 60 * 1000;
+const RING_WATCH_MS = 60 * 1000;     // a Ring is spoken within seconds; give up watching after a minute
+const SPEAKER_GRACE_MS = 5000;       // watch a little past the 2-minute window
 
 function timeZone(): string | null {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch { return null; }
@@ -64,6 +89,8 @@ export default function AlexaPage() {
   const [code, setCode] = useState<Code | null>(null);
   const [copied, setCopied] = useState(false);
   const [now, setNow] = useState(() => Date.now());
+  const [watch, setWatch] = useState<Watch | null>(null);
+  const [echoError, setEchoError] = useState('');
   const pollUntil = useRef(0);
   const pollStart = useRef(0);
 
@@ -99,12 +126,60 @@ export default function AlexaPage() {
     return () => { if (timer) clearTimeout(timer); };
   }, [code, readStatus]);
 
-  // The countdown on the code.
+  // The countdown on the code and on the add-a-speaker window.
   useEffect(() => {
-    if (!code) return;
+    if (!code && !watch) return;
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
-  }, [code]);
+  }, [code, watch]);
+
+  // After Ring my Echo now / Add a speaker: the brief status every 3 s while this tab is visible, until the
+  // Echo is added or the watch runs out (a minute for a Ring, the 2-minute window for a speaker).
+  useEffect(() => {
+    if (!watch) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let stopped = false;
+    const tick = async () => {
+      if (stopped || Date.now() > watch.until) return;
+      if (document.visibilityState === 'visible') {
+        const b = await readStatus();
+        if (watch.kind === 'ring' && b?.ring?.spoken_at && (b.ring.approved_at || (b.speakers ?? 0) > 0)) return;
+        if (watch.kind === 'speaker' && (b?.speakers ?? 0) > watch.speakersBefore) return;
+      }
+      timer = setTimeout(tick, POLL_FAST_MS);
+    };
+    timer = setTimeout(tick, POLL_FAST_MS);
+    return () => { stopped = true; if (timer) clearTimeout(timer); };
+  }, [watch, readStatus]);
+
+  function echoErrorFor(reason: string | undefined) {
+    const r = reason ?? '';
+    return ECHO_ERRORS[r] ?? START_ERRORS[r] ?? START_ERRORS.try_again;
+  }
+
+  async function ringNow() {
+    setBusy(true); setEchoError('');
+    const { data, error: e } = await supabase.rpc('alexa_ring_test');
+    setBusy(false);
+    if (e) { setEchoError(e.code === '42501' ? SIGNED_OUT : START_ERRORS.try_again); return; }
+    const r = data as { ok: boolean; reason?: string };
+    if (!r.ok) { setEchoError(echoErrorFor(r.reason)); return; }
+    setWatch({ kind: 'ring', until: Date.now() + RING_WATCH_MS, speakersBefore: status?.speakers ?? 0, prevRingAt: status?.ring?.last_at ?? null });
+    setNow(Date.now());
+    await readStatus();
+  }
+
+  async function addSpeaker() {
+    setBusy(true); setEchoError('');
+    const { data, error: e } = await supabase.rpc('alexa_add_speaker');
+    setBusy(false);
+    if (e) { setEchoError(e.code === '42501' ? SIGNED_OUT : START_ERRORS.try_again); return; }
+    const r = data as { ok: boolean; reason?: string; until?: string };
+    if (!r.ok) { setEchoError(echoErrorFor(r.reason)); return; }
+    const until = r.until ? new Date(r.until).getTime() : Date.now() + 120000;
+    setWatch({ kind: 'speaker', until: until + SPEAKER_GRACE_MS, speakersBefore: status?.speakers ?? 0, prevRingAt: status?.ring?.last_at ?? null });
+    setNow(Date.now());
+  }
 
   async function getCode() {
     setBusy(true); setError(''); setCopied(false);
@@ -115,9 +190,7 @@ export default function AlexaPage() {
     });
     setBusy(false);
     if (e) {
-      setError(e.code === '42501'
-        ? 'Your phone signed this browser out of Loxymity. Sign out here and sign in again.'
-        : START_ERRORS.try_again);
+      setError(e.code === '42501' ? SIGNED_OUT : START_ERRORS.try_again);
       return;
     }
     const r = data as { ok: boolean; reason?: string; code?: string; expires_at?: string };
@@ -167,6 +240,21 @@ export default function AlexaPage() {
     { done: !!status.discovered, label: 'The “Loxymity alert” device is in the Alexa app' },
   ];
 
+  // The Echo card: a Ring is "ours" once the server's last ring is a new one (never an older test's ticks).
+  const speakers = status.speakers ?? 0;
+  const ring = status.ring ?? null;
+  const ringOurs = watch?.kind === 'ring' && !!ring && ring.last_at !== watch.prevRingAt;
+  const ringWatching = watch?.kind === 'ring' && now <= watch.until && !(ring?.spoken_at && ringOurs);
+  const ringRefused = !!ring && !ring.fired_at && Number(ring.report_status) >= 400;
+  const ringSteps = [
+    { done: !!ring?.fired_at, label: 'Sent to Alexa' },
+    { done: !!ring?.spoken_at, label: 'Your Echo said the test (its light ring glows, then it speaks)' },
+    { done: !!ring?.approved_at || (!!ring?.spoken_at && speakers > 0), label: 'This Echo is added' },
+  ];
+  const speakerAdded = watch?.kind === 'speaker' && speakers > watch.speakersBefore;
+  const speakerLeft = watch?.kind === 'speaker' ? Math.max(0, Math.round((watch.until - SPEAKER_GRACE_MS - now) / 1000)) : 0;
+  const speakerWatching = watch?.kind === 'speaker' && !speakerAdded && now <= watch.until;
+
   return (
     <div className="max-w-xl space-y-4">
       {header}
@@ -188,13 +276,87 @@ export default function AlexaPage() {
               </li>
             ))}
           </ul>
+          {!status.discovered && (
+            <p className="text-sm text-dark-muted">
+              Waiting for Alexa to find the Loxymity alert device. In the Alexa app, say “Alexa, discover devices”.
+            </p>
+          )}
           <p className="text-sm text-dark-muted">
-            Next, in the Loxymity app: choose who your Echo talks about (each person says yes on their own phone), make the
-            routine, and test it. That screen comes with the app’s next update.
+            Who your Echo talks about: each person says yes on their own phone. That comes with the Loxymity app’s next
+            update — until then your Echo says the test, and an SOS from your circle without a name.
           </p>
           <p className="text-sm text-dark-muted">Ask your Echo: “Alexa, ask family locator where is Papa?”</p>
           <button onClick={disconnect} disabled={busy}
             className="text-sm font-semibold text-brand-danger hover:underline disabled:opacity-50">Disconnect Alexa</button>
+        </div>
+      )}
+
+      {connected && !code && status.discovered && (
+        <div className={card + ' space-y-3'}>
+          <p className="text-sm font-semibold text-dark-text">Make your Echo say alerts — once, in the Alexa app</p>
+          <ol className="space-y-1.5 text-sm text-dark-text list-decimal list-inside">
+            <li>More › Routines › +</li>
+            <li>When this happens › Smart Home › <strong>Loxymity alert</strong> › Detects motion</li>
+            <li>Add action › Skills › <strong>Loxymity</strong></li>
+            <li>Alexa will respond from › your Echo › Save</li>
+          </ol>
+          <p className="text-xs text-dark-muted">See two “Loxymity” skills? Disable the older one.</p>
+        </div>
+      )}
+
+      {connected && !code && status.discovered && (
+        <div className={card + ' space-y-3'}>
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-sm font-semibold text-dark-text">Your Echo</p>
+            <p className="text-xs text-dark-muted">{speakers === 1 ? '1 Echo added' : `${speakers} Echos added`}</p>
+          </div>
+          <p className="text-sm text-dark-muted">
+            Ring my Echo now sends a test alert. The Echo your routine opens says it, and is added.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <button onClick={ringNow} disabled={busy || ringWatching}
+              className="bg-primary text-white font-semibold rounded-xl px-4 py-2.5 text-sm disabled:opacity-40">
+              {ringWatching ? 'Listening…' : 'Ring my Echo now'}
+            </button>
+            <button onClick={addSpeaker} disabled={busy || speakerWatching}
+              className="border border-dark-border text-dark-text font-semibold rounded-xl px-4 py-2.5 text-sm disabled:opacity-40">
+              Add a speaker
+            </button>
+          </div>
+          {echoError && <p className="text-sm text-brand-danger" role="alert">{echoError}</p>}
+
+          {ringOurs && (
+            <ul className="space-y-2" aria-live="polite">
+              {ringSteps.map((s) => (
+                <li key={s.label} className="flex items-center gap-2 text-sm">
+                  <span className={s.done ? 'text-brand-success' : 'text-dark-muted'}><IconCheck size={15} /></span>
+                  <span className={s.done ? 'text-dark-text' : 'text-dark-muted'}>{s.label}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {ringOurs && ringRefused && (
+            <p className="text-sm text-dark-text">
+              Amazon didn’t take the alert. Check that Loxymity is enabled in the Alexa app, or disconnect here and connect again.
+            </p>
+          )}
+          {ringOurs && !ringWatching && !ringRefused && !ring?.spoken_at && (
+            <p className="text-sm text-dark-text">
+              {ring?.fired_at
+                ? 'Nothing heard? Check the routine: when Loxymity alert detects motion, open the Loxymity skill — and that “Alexa will respond from” names this Echo. If it lit up but stayed quiet, turn its volume up.'
+                : 'Alexa didn’t get the alert. Please try again in a minute.'}
+            </p>
+          )}
+
+          {watch?.kind === 'speaker' && (
+            <p className="text-sm text-dark-text" aria-live="polite">
+              {speakerAdded
+                ? '✓ Echo added.'
+                : speakerLeft > 0
+                  ? `Within ${Math.floor(speakerLeft / 60)}:${String(speakerLeft % 60).padStart(2, '0')}, say to that Echo: “Alexa, open family locator.”`
+                  : 'Time’s up. Tap Add a speaker to try again.'}
+            </p>
+          )}
         </div>
       )}
 
