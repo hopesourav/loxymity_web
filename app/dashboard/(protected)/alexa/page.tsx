@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useDashboard } from '../../_lib/context';
 import { IconCheck, IconCopy, IconSpeaker } from '../../_components/Icons';
+import AlexaEchoRequests, { pendingCount, useEchoRequests } from '../../_components/AlexaEchoRequests';
 
 // Settings → Alexa, on the web (Loxymity's plan "the-poc-is-working", Phase 1): a person whose app has no
 // Alexa screen yet gets the same 8-digit code here. Same server calls as the app (0510 / 0591 / 0592):
@@ -14,8 +15,10 @@ import { IconCheck, IconCopy, IconSpeaker } from '../../_components/Icons';
 //                                                          the routine opens within 2 minutes (≤ 1 / 30 s, 10 / h)
 //   alexa_add_speaker()                                    a 2-minute window: the next Echo to say "open family
 //                                                          locator" is added (one that should answer, not alert)
-// The code is typed on loxymity.com/alexa/link/ inside the Alexa app. Choosing who Alexa talks about comes
-// with the app's own Alexa screen; this page connects, shows the routine and tests the Echo.
+// The code is typed on loxymity.com/alexa/link/ inside the Alexa app. This page connects, shows the routine and
+// tests the Echo — and, for everyone (pilot or not), "Echos in your circles" (0594, AlexaEchoRequests): each
+// Alexa someone in my circles connected, and my own yes / no for each circle. Requests waiting for my answer
+// (or a page with nothing else to offer) come first; otherwise they follow my own Echo.
 //
 // Wording rules (plan §3.5): say "family locator" for what people SAY, "Loxymity" for what they see in the
 // Alexa app; never "track", "monitor", "instant" or an emergency claim; Alexa never sells a plan.
@@ -94,6 +97,7 @@ export default function AlexaPage() {
   const [echoError, setEchoError] = useState('');
   const pollUntil = useRef(0);
   const pollStart = useRef(0);
+  const { requests, reload: reloadRequests } = useEchoRequests(supabase, userId);
 
   const readStatus = useCallback(async () => {
     const { data, error: e } = await supabase.rpc('alexa_status', { p_brief: true });
@@ -234,8 +238,17 @@ export default function AlexaPage() {
     </div>
   );
 
+  const requestsBlock = requests && requests.circles.length > 0
+    ? <AlexaEchoRequests supabase={supabase} requests={requests} reload={reloadRequests} signedOutText={SIGNED_OUT} />
+    : null;
+
   if (unavailable) {
-    return <div className="max-w-xl">{header}<div className={card}><p className="text-sm text-dark-muted">Alexa isn’t available yet.</p></div></div>;
+    return (
+      <div className="max-w-xl space-y-4">
+        {header}
+        {requestsBlock ?? <div className={card}><p className="text-sm text-dark-muted">Alexa isn’t available yet.</p></div>}
+      </div>
+    );
   }
   if (!status) {
     return <div className="max-w-xl">{header}<div className={card}><p className="text-sm text-dark-muted">Loading…</p></div></div>;
@@ -243,6 +256,7 @@ export default function AlexaPage() {
 
   const connected = (status.live_links ?? 0) > 0;
   const eligible = status.eligibility === 'ok';
+  const requestsFirst = pendingCount(requests) > 0 || (!eligible && !connected);
   const left = code ? Math.max(0, Math.round((code.expiresAt - now) / 1000)) : 0;
 
   const steps = [
@@ -269,6 +283,8 @@ export default function AlexaPage() {
     <div className="max-w-xl space-y-4">
       {header}
 
+      {requestsFirst && requestsBlock}
+
       {!eligible && !connected && (
         <div className={card}>
           <p className="text-sm text-dark-text">{START_ERRORS[status.eligibility ?? ''] ?? START_ERRORS.not_available}</p>
@@ -292,8 +308,9 @@ export default function AlexaPage() {
             </p>
           )}
           <p className="text-sm text-dark-muted">
-            Who your Echo talks about: each person says yes on their own phone. That comes with the Loxymity app’s next
-            update — until then your Echo says the test, and an SOS from your circle without a name.
+            Who your Echo talks about: each person in your circles says yes for themselves, for each circle — here on
+            loxymity.com under Alexa, and in the Loxymity app after its next update. Until someone does, your Echo says
+            the test, and an SOS from your circle without a name.
           </p>
           <p className="text-sm text-dark-muted">Ask your Echo: “Alexa, ask family locator where is Papa?”</p>
           <button onClick={disconnect} disabled={busy}
@@ -376,7 +393,7 @@ export default function AlexaPage() {
             <li>✓ Your Echo says things like “Papa arrived at Home.”</li>
             <li>✓ An SOS from your circle is always said.</li>
             <li className="text-dark-muted">• Anyone near the Echo can hear it.</li>
-            <li className="text-dark-muted">• Only people who say yes on their own phone are included.</li>
+            <li className="text-dark-muted">• Only people who say yes themselves are included.</li>
             <li className="text-dark-muted">• Amazon may keep what Alexa says in your voice history.</li>
             <li className="text-dark-muted">• Loxymity is not an emergency service and does not contact emergency responders.</li>
           </ul>
@@ -430,6 +447,8 @@ export default function AlexaPage() {
           )}
         </div>
       )}
+
+      {!requestsFirst && requestsBlock}
     </div>
   );
 }

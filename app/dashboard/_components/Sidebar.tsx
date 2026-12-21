@@ -31,22 +31,30 @@ export default function Sidebar({ open, onClose }: Props) {
   const activeCircle = circles.find(c => c.id === activeCircleId);
 
   // "Alexa" shows only for someone the server lets use it (an adult while it opens family by family, or
-  // anyone already connected) — one brief status read per browser session, remembered for that session.
+  // anyone already connected) — or who has an Echo in their circles to answer (0594, every adult, pilot or not):
+  // one brief status read per browser session (plus one requests read only when the status says no), remembered
+  // for that session.
   const [alexaNav, setAlexaNav] = useState(false);
   useEffect(() => {
     if (!userId) return;
-    const key = `lox_alexa_nav_v1:${userId}`;
+    const key = `lox_alexa_nav_v2:${userId}`;
     let cached: string | null = null;
     try { cached = sessionStorage.getItem(key); } catch { /* private mode */ }
     if (cached !== null) { setAlexaNav(cached === '1'); return; }
     let live = true;
-    void supabase.rpc('alexa_status', { p_brief: true }).then(({ data, error }) => {
+    void (async () => {
+      const { data, error } = await supabase.rpc('alexa_status', { p_brief: true });
       const b = data as { ok?: boolean; eligibility?: string; live_links?: number } | null;
-      const show = !error && !!b?.ok
+      let show = !error && !!b?.ok
         && (b.eligibility === 'ok' || b.eligibility === 'needs_age' || (b.live_links ?? 0) > 0);
+      if (!show) {
+        const r = await supabase.rpc('alexa_echo_requests');
+        const circles = (r.data as { ok?: boolean; circles?: unknown[] } | null)?.circles;
+        show = !r.error && Array.isArray(circles) && circles.length > 0;
+      }
       try { sessionStorage.setItem(key, show ? '1' : '0'); } catch { /* private mode */ }
       if (live) setAlexaNav(show);
-    });
+    })();
     return () => { live = false; };
   }, [supabase, userId]);
   const nav = alexaNav ? [...NAV.slice(0, -1), ALEXA_NAV, NAV[NAV.length - 1]] : NAV;
