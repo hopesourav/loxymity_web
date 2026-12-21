@@ -69,6 +69,7 @@ const POLL_SLOW_MS = 10000;   // then every 10 s
 const POLL_FOR_MS = 3 * 60 * 1000;
 const RING_WATCH_MS = 60 * 1000;     // a Ring is spoken within seconds; give up watching after a minute
 const SPEAKER_GRACE_MS = 5000;       // watch a little past the 2-minute window
+const CODE_DONE_PAUSE_MS = 2500;     // both ticks shown, then on to the routine and Ring
 
 function timeZone(): string | null {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || null; } catch { return null; }
@@ -125,6 +126,15 @@ export default function AlexaPage() {
     timer = setTimeout(tick, POLL_FAST_MS);
     return () => { if (timer) clearTimeout(timer); };
   }, [code, readStatus]);
+
+  // Once the new connection is bound and its device found, move on to the routine and Ring by itself (the
+  // first production run waited on a Done nobody pressed, so Ring was never on screen). Safe: a code is only
+  // offered while nothing is connected, so bound / discovered can only come from this code's link.
+  useEffect(() => {
+    if (!(code && status?.bound && status?.discovered)) return;
+    const t = setTimeout(() => setCode(null), CODE_DONE_PAUSE_MS);
+    return () => clearTimeout(t);
+  }, [code, status?.bound, status?.discovered]);
 
   // The countdown on the code and on the add-a-speaker window.
   useEffect(() => {
@@ -402,7 +412,7 @@ export default function AlexaPage() {
           <ol className="space-y-2 text-sm text-dark-text list-decimal list-inside">
             <li>In the Alexa app, open the <strong>Loxymity</strong> skill — from Amazon’s invite email, or search Skills for “Loxymity” — and tap <strong>Enable</strong>.</li>
             <li>When it asks you to sign in, type this code.</li>
-            <li>Come back here: this page ticks each step.</li>
+            <li>Come back here: this page ticks each step, then shows the routine and Ring my Echo now.</li>
           </ol>
           <ul className="space-y-2" aria-live="polite">
             {steps.map((s) => (
