@@ -15,6 +15,8 @@ import AlexaEchoRequests, { pendingCount, useEchoRequests } from '../../_compone
 //                                                          the routine opens within 2 minutes (≤ 1 / 30 s, 10 / h)
 //   alexa_add_speaker()                                    a 2-minute window: the next Echo to say "open family
 //                                                          locator" is added (one that should answer, not alert)
+//   alexa_set_include_self(p_on)                           0596: "Include me" — the person who connected the Echo
+//                                                          is one of the people it talks about (on by default)
 // The code is typed on loxymity.com/alexa/link/ inside the Alexa app. This page connects, shows the routine and
 // tests the Echo — and, for everyone (pilot or not), "Echos in your circles" (0594, AlexaEchoRequests): each
 // Alexa someone in my circles connected, and my own yes / no for each circle. Requests waiting for my answer
@@ -33,6 +35,8 @@ type Brief = {
   bound?: boolean;
   discovered?: boolean;
   speakers?: number;
+  /** 0596: the connecting person is among the people the Echo talks about. Absent = a server before 0596. */
+  include_self?: boolean;
   speaker_window?: { until: string; via: string } | null;
   ring?: {
     last_at: string;
@@ -95,6 +99,8 @@ export default function AlexaPage() {
   const [now, setNow] = useState(() => Date.now());
   const [watch, setWatch] = useState<Watch | null>(null);
   const [echoError, setEchoError] = useState('');
+  const [selfBusy, setSelfBusy] = useState(false);
+  const [selfError, setSelfError] = useState('');
   const pollUntil = useRef(0);
   const pollStart = useRef(0);
   const { requests, reload: reloadRequests } = useEchoRequests(supabase, userId);
@@ -214,6 +220,17 @@ export default function AlexaPage() {
     pollUntil.current = Date.now() + POLL_FOR_MS;
   }
 
+  // "Include me": off always works; on needs a live connection (and this browser not signed out by a phone).
+  async function setIncludeSelf(on: boolean) {
+    setSelfBusy(true); setSelfError('');
+    const { data, error: e } = await supabase.rpc('alexa_set_include_self', { p_on: on });
+    setSelfBusy(false);
+    if (e) { setSelfError(e.code === '42501' ? SIGNED_OUT : START_ERRORS.try_again); return; }
+    const r = data as { ok: boolean; reason?: string };
+    if (!r.ok) { setSelfError(ECHO_ERRORS[r.reason ?? ''] ?? START_ERRORS.try_again); return; }
+    await readStatus();
+  }
+
   async function disconnect() {
     if (!window.confirm('Disconnect Alexa? Your Echo stops saying Loxymity alerts and answering questions, and the Loxymity alert device leaves the Alexa app.')) return;
     setBusy(true);
@@ -313,6 +330,21 @@ export default function AlexaPage() {
             the test, and an SOS from your circle without a name.
           </p>
           <p className="text-sm text-dark-muted">Ask your Echo: “Alexa, ask family locator where is Papa?”</p>
+          {typeof status.include_self === 'boolean' && (
+            <div className="space-y-1.5 border-t border-dark-border pt-3">
+              <label className="flex items-center justify-between gap-3 text-sm text-dark-text">
+                <span>Include me</span>
+                <input type="checkbox" role="switch" checked={status.include_self} disabled={selfBusy}
+                  onChange={(ev) => { void setIncludeSelf(ev.target.checked); }}
+                  className="w-4 h-4 accent-primary disabled:opacity-40" />
+              </label>
+              <p className="text-xs text-dark-muted">
+                Your Echo can say where you are, and say when you arrive at or leave your circle’s places. Anyone near it
+                can hear. Off: it still says when you send an SOS, without your name.
+              </p>
+              {selfError && <p className="text-sm text-brand-danger" role="alert">{selfError}</p>}
+            </div>
+          )}
           <button onClick={disconnect} disabled={busy}
             className="text-sm font-semibold text-brand-danger hover:underline disabled:opacity-50">Disconnect Alexa</button>
         </div>
