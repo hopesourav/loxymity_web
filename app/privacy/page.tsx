@@ -232,7 +232,17 @@ export default function PrivacyPolicy() {
               <strong>WhatsApp:</strong> your phone number, the messages you send to our WhatsApp number,
               and our replies.
             </li>
-            <li><strong>Alexa:</strong> your Alexa user and device identifiers, your requests and our replies.</li>
+            <li id="alexa">
+              <strong>Alexa:</strong> if you connect an Amazon Echo (adults only): the identifiers Amazon gives
+              your Amazon account and your Echo speakers, the sign-in keys we give Amazon for your account (we keep
+              only one-way scrambled versions of them), Amazon&rsquo;s key for signalling your Echo&rsquo;s
+              &ldquo;Loxymity alert&rdquo; device (stored encrypted), the speakers you added, your Alexa settings
+              (whether it answers questions, whether it includes you, your quiet hours and time zone), who said yes
+              or no to your Echo naming them and for which circle (with a record of each yes, no and withdrawal),
+              and what your Echo was given to say. If someone in your circles connects an Echo, we keep your own
+              yes or no for each circle you share with them. We do not keep the words of anyone&rsquo;s questions —
+              only that one was answered, for the monthly allowance. Voice recordings stay with Amazon.
+            </li>
             <li><strong>In-app assistant (Loxy):</strong> your questions and its answers.</li>
           </List>
           <p>
@@ -340,6 +350,7 @@ export default function PrivacyPolicy() {
           head={['Purpose', 'What it covers', 'Legal basis']}
           rows={[
             ['Running the Service you asked for', 'Sharing your location with your circles, history, places and alerts, driving reports, messages, calls, trips, flights, share links, backups, integrations you link', 'Your consent (DPDP Act s.6); performing our contract with you (GDPR Art. 6(1)(b))'],
+            ['Spoken alerts on an Echo (Alexa)', 'Saying a circle member’s arrivals, departures and whereabouts on another member’s Echo, and answering questions about them', 'The consent of the person spoken about, given for each circle and withdrawable at any time (DPDP Act s.6; GDPR Art. 6(1)(a)); for the person who connects the Echo, performing our contract with them (GDPR Art. 6(1)(b))'],
             ['Safety and emergencies', 'SOS, crash and fall alerts, re-alerting a circle, emergency-hour calls', 'Consent; and, in an emergency, a legitimate use to respond to a threat to life or health (DPDP Act s.7); vital interests (GDPR Art. 6(1)(d))'],
             ['Keeping it working and secure', 'Diagnostics, crash reports, abuse prevention, fraud and plan-limit checks', 'Consent given when you accept this policy (DPDP Act); legitimate interests (GDPR Art. 6(1)(f))'],
             ['Billing', 'Plans, trials, renewals, referral rewards, partner codes and paying partners their share', 'Contract; legal obligations (tax and accounting); for paying partners, our legitimate interest in paying them correctly (GDPR Art. 6(1)(f))'],
@@ -347,7 +358,7 @@ export default function PrivacyPolicy() {
             ['Place names', 'Place-name reports you send, and checking them', 'Consent (DPDP Act); legitimate interests in accurate place names (GDPR Art. 6(1)(f))'],
             ['Business enquiries', 'Replying to an organisation that contacts us', 'Consent (DPDP Act); legitimate interests and steps before a contract (GDPR Art. 6(1)(b) and (f))'],
             ['Legal compliance', 'Responding to lawful requests, enforcing our Terms, keeping records the law requires', 'Legal obligation; legitimate uses under DPDP Act s.7'],
-            ['After you delete your account', 'The registration record (180 days) and the record of what you agreed to (3 years) the law requires; a one-way fingerprint of your email and verified phone number (12 months) used only so a new account cannot claim a second free trial or referral reward; the store payment records of a plan bought after signing up with a partner’s code (as long as accounting and tax law requires)', 'Legal obligation (Information Technology Rules, 2021; DPDP Act s.6(10)); for the fingerprint, the purpose you accept in this policy (DPDP Act) and our legitimate interest in preventing abuse of free offers (GDPR Art. 6(1)(f))'],
+            ['After you delete your account', 'The registration record (180 days) and the record of what you agreed to (3 years) the law requires, including any yes or no you gave to someone’s Echo naming you; a one-way fingerprint of your email and verified phone number (12 months) used only so a new account cannot claim a second free trial or referral reward; the store payment records of a plan bought after signing up with a partner’s code (as long as accounting and tax law requires)', 'Legal obligation (Information Technology Rules, 2021; DPDP Act s.6(10)); for the fingerprint, the purpose you accept in this policy (DPDP Act) and our legitimate interest in preventing abuse of free offers (GDPR Art. 6(1)(f))'],
           ]}
         />
         <p>
@@ -425,12 +436,27 @@ export default function PrivacyPolicy() {
         </Sub>
         <Sub title="4.3 People asking through WhatsApp, Alexa or the assistant">
           <p>
-            A circle member who links WhatsApp or Alexa, or asks the in-app assistant, can get your name,
-            last known place, how long ago, battery and activity. WhatsApp and Alexa answers are delivered
-            by Meta and Amazon. Only members of a permanent circle you are in can ask about you this way —
-            not someone you share only a temporary circle with. They get nothing while you are in ghost mode, have
-            paused sharing with them or have blocked them (or they you), and only your approximate area while
-            approximate location is on.
+            A circle member who links WhatsApp, or asks the in-app assistant, can get your name, last known
+            place, how long ago, battery and activity. WhatsApp answers are delivered by Meta. Only members of
+            a permanent circle you are in can ask about you this way — not someone you share only a temporary
+            circle with. They get nothing while you are in ghost mode, have paused sharing with them or have
+            blocked them (or they you), and only your approximate area while approximate location is on.
+          </p>
+          <p>
+            A circle member&rsquo;s Amazon Echo speaks about you only if you said yes, for that circle. When
+            someone in your circles connects an Echo, you see their request in the Loxymity app (Settings → Alexa)
+            or on loxymity.com (Dashboard → Alexa) and choose for each circle you share with them. You can change
+            or take back your answer there at any time, and the person who connected it never sees a no. With a
+            yes, their Echo says when you arrive at or leave that circle&rsquo;s places, and answers &ldquo;where
+            is…?&rdquo; with a place or an area — never a street, your battery or your speed. So that Alexa can
+            recognise who is being asked about, the names of the people who said yes are sent to Amazon while the
+            Echo listens for a question. If you send an SOS, it says that someone in the circle needs help, uses
+            your name only if you said yes for that circle, and never says where you are. Anyone near that Echo can
+            hear what it says, and Amazon may keep it in its owner&rsquo;s voice history. It says nothing about you
+            while you use Private location, are in ghost mode, have paused sharing or hide your location from that
+            circle; with approximate location on it gives only your area and no place alerts. It never speaks about
+            anyone under 18. The person who connected an Echo can also be included on their own Echo (on unless
+            they turn it off), so it can say their own arrivals and where they are.
           </p>
         </Sub>
         <Sub title="4.4 Your profile photo">
@@ -510,7 +536,8 @@ export default function PrivacyPolicy() {
             ['Neon (Databricks), Frankfurt, Germany', 'A copy of our database used to analyse how the Service works and to test changes safely', 'Account and service data, with passwords, sign-in tokens and other secrets removed or scrambled'],
             ['Google (ML Kit) and Apple (Translation)', 'Translating official alerts, on your phone', 'Nothing — the text is translated on your phone; it downloads the language pack from Google or Apple'],
             ['Meta (WhatsApp Business Platform)', 'WhatsApp verification and questions, if you link WhatsApp', 'Your phone number, your messages and our replies'],
-            ['Amazon (Alexa)', 'Alexa answers, if you enable the skill', 'Your requests and our spoken and card replies'],
+            ['Amazon (Alexa)', 'Spoken Loxymity alerts and answers on an Echo, if a circle member connects one', 'What the Echo is given to say (a name, a place or area, the kind of event), the questions asked, and the names of the people who said yes (so Alexa can recognise them); Amazon processes voice recordings under its own privacy notice and decides how long they are kept'],
+            ['Amazon Web Services (Virginia and Oregon, USA; Ireland)', 'Passing Alexa’s messages about an Echo’s Loxymity alert device to us', 'Those device messages and the Amazon account identifier in them — never your location'],
             ['adsb.lol, adsbdb, FlightAware', 'Flight tracking', 'Flight numbers; FlightAware pages you open receive your IP address'],
             ['RevenueCat, Apple App Store, Google Play', 'Purchases and subscription status', 'Your account ID and purchase records — never your location'],
             ['Razorpay', 'Payments for plans bought on loxymity.com, when we offer them', 'Your name, email address, phone number, the plan and the payment — never your location'],
@@ -524,7 +551,8 @@ export default function PrivacyPolicy() {
         <p>
           Our database is in Mumbai, India. Some providers above process data in other countries,
           including the United States, the European Union (among them Germany, where our database copy at Neon is
-          kept) and on global networks (Agora, Cloudflare). Location history more than three days old is also
+          kept, and Ireland, where Amazon Web Services passes some Alexa device messages) and on global networks
+          (Agora, Cloudflare). Location history more than three days old is also
           stored, encrypted, in Cloudflare R2&rsquo;s Asia-Pacific region; the key to read it stays in our database.
           Transfers out of India are permitted under section 16 of the DPDP Act except to countries the
           Government of India restricts. For people in the EEA, UK and Switzerland, we rely on the
@@ -544,7 +572,10 @@ export default function PrivacyPolicy() {
             ['Direct messages', 'Until the account of either person is deleted.'],
             ['Assistant conversations in the app', '30 days.'],
             ['WhatsApp messages', 'Content 30 days; the record that a message was handled, 90 days.'],
-            ['Alexa requests and saved WhatsApp questions', 'Until you delete your account or ask us to delete them.'],
+            ['Saved WhatsApp questions', 'Until you delete your account or ask us to delete them.'],
+            ['Your Alexa connection', 'Until you disconnect it, or Amazon tells us the skill was turned off; the “Loxymity alert” device is then removed from the Alexa app. Your Alexa settings (the terms you accepted, quiet hours, time zone): until you delete your account.'],
+            ['Your yes or no to someone’s Echo naming you', 'Until you change it, either of you leaves that circle, or 30 days after their last Echo was disconnected. The record of each yes, no and withdrawal: 3 years, also after either account is deleted, as proof of consent.'],
+            ['What an Echo was given to say', '1 day. A short record that a message was sent, without its words: 30 days.'],
             ['Call recordings', 'Recording is switched off. Recordings made before 30 October 2026 are deleted 28 days after their call, including after an account is deleted. Calls involving anyone under 18 were never recorded.'],
             ['A child’s history on any phone that keeps a copy (including a parent’s) and in backups', '48 hours.'],
             ['Reports and the copy of a reported message', 'As long as needed to deal with the report and any related safety or legal matter.'],

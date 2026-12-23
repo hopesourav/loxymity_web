@@ -172,13 +172,28 @@ export default function TermsOfService() {
             share links, and a share link never shows a child&rsquo;s location.
           </p>
         </Sub>
-        <Sub title="4.6 WhatsApp, Alexa and other linked accounts">
+        <Sub id="alexa" title="4.6 WhatsApp, Alexa and other linked accounts">
           <p>
-            If you link WhatsApp or Alexa, anyone who can use that WhatsApp account or Alexa device may
-            ask about the people in your circles and hear or read the answers, which include their name,
-            location, place and battery. Keep those accounts and devices secure, and do not link a
-            shared device in a place where others could ask. Answers are carried by Meta and Amazon under
-            their own terms.
+            If you link WhatsApp, anyone who can use that WhatsApp account may ask about the people in your
+            circles and read the answers, which include their name, location, place and battery. Keep that
+            account secure. Answers are carried by Meta under its own terms.
+          </p>
+          <p>
+            If you connect an Amazon Echo (you must be 18 or over), it may say out loud when people in your
+            circles arrive at or leave that circle&rsquo;s places, that someone needs help (SOS), and where
+            someone is when asked — a place or an area, never a street. It speaks about a person only if that
+            person said yes, for a circle you share, in their own Loxymity app or on loxymity.com, and it stops when
+            they take it back; it never speaks about anyone under 18. It also speaks about you on your own Echo
+            while &ldquo;Include me&rdquo; is on (on by default; you can turn it off in your Alexa settings). Anyone near the
+            Echo can hear it: place it where only people who should hear these things can, and use quiet hours (on
+            by default from 22:00 to 07:00 in your time zone; alerts during quiet hours are not said later, and
+            quiet hours never hold back an SOS). Do not connect an Echo that people outside your household can use
+            or hear unless everyone it speaks about is comfortable with that. Spoken alerts and questions count
+            against a monthly allowance that depends on your plan; an SOS is never counted. Loxymity on Alexa is not
+            an emergency service and does not contact emergency responders. Alexa is provided by Amazon under its
+            own terms, and Amazon may keep what your Echo says in your voice history. We may change, limit or
+            withdraw Loxymity on Alexa at any time. Amazon, Alexa, Echo and all related marks are trademarks of
+            Amazon.com, Inc. or its affiliates.
           </p>
         </Sub>
         <Sub title="4.7 Call recording laws">

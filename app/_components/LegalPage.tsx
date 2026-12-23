@@ -58,9 +58,9 @@ export function Section({ id, title, children }: { id?: string; title: string; c
   );
 }
 
-export function Sub({ title, children }: { title: string; children: React.ReactNode }) {
+export function Sub({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
   return (
-    <div className="space-y-2">
+    <div id={id} className="space-y-2 scroll-mt-24">
       <h3 className="text-base font-semibold text-dark-text">{title}</h3>
       {children}
     </div>
