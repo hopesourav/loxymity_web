@@ -28,7 +28,7 @@ export const metadata = pageMeta({
   path: '/help/',
 });
 
-const UPDATED = '20 December 2026';
+const UPDATED = '24 December 2026';
 
 type Item = { id: string; q: string; text: string; more?: { href: string; label: string } };
 type Group = { id: string; title: string; items: Item[] };
@@ -102,7 +102,7 @@ const GROUPS: Group[] = [
       {
         id: 'who-can-see',
         q: 'Who can see where I am?',
-        text: 'The people in the circles you join. Circles are invite-only: each invite is a single-use code, and invites sent by ordinary members wait for an owner’s or admin’s approval. A share link you create shows your live location to anyone who has it until it expires (at most 24 hours). If someone in your circle links WhatsApp, they — and anyone who can use that WhatsApp account — can ask where you are, unless you are in ghost mode, have paused sharing or have blocked them. Nobody else can.',
+        text: 'The people in the circles you join. Circles are invite-only: each invite is a single-use code, and invites sent by ordinary members wait for an owner’s or admin’s approval. A share link you create shows your live location to anyone who has it until it expires (at most 24 hours). If someone in your circle links WhatsApp, they — and anyone who can use that WhatsApp account — can ask where you are, unless you are in ghost mode, have paused sharing or have blocked them. If someone in your circle connects an Amazon Echo and you say yes, their Echo can say when you arrive at or leave that circle’s places and where you are, and anyone near it can hear. Nobody else can.',
       },
       {
         id: 'battery',
@@ -250,6 +250,12 @@ const GROUPS: Group[] = [
         q: 'Can I ask where someone is from WhatsApp?',
         text: 'Yes. Link WhatsApp in the app (Settings → Integrations), then send a question such as “Where is Mum?” and get the answer from your circle’s live map. It never answers about someone in ghost mode, someone who has paused sharing, or someone either of you has blocked.',
         more: { href: '/features/whatsapp-location/', label: 'Asking in WhatsApp' },
+      },
+      {
+        id: 'alexa',
+        q: 'Can I hear family alerts on an Amazon Echo?',
+        text: 'Yes. Connect Alexa in the app (Settings → Alexa) and your Echo says when people arrive at or leave your circle’s places — “Loxymity alert. Papa arrived at Home.” — and answers “where is Papa?” with a place or an area, never a street. It only talks about people who said yes, for each circle; an SOS from anyone in the circle is always said. Just say “Alexa, open family locator.”',
+        more: { href: '/help/alexa/', label: 'Loxymity on Alexa' },
       },
       {
         id: 'employees',

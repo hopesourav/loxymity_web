@@ -15,3 +15,8 @@
 /fb/  /get/  200
 /yt   /get/  200
 /yt/  /get/  200
+
+# loxymity.com/alexa (said in the Alexa skill listing and support replies) → the Alexa help page. Exact
+# paths only: /alexa/link/ (the account-linking page) must keep working, so no splat here.
+/alexa   /help/alexa/  301
+/alexa/  /help/alexa/  301
