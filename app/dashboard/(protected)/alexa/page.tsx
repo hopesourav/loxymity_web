@@ -459,7 +459,7 @@ export default function AlexaPage() {
             </button>
           </div>
           <ol className="space-y-2 text-sm text-dark-text list-decimal list-inside">
-            <li>In the Alexa app, open the <strong>Loxymity</strong> skill — from Amazon’s invite email, or search Skills for “Loxymity” — and tap <strong>Enable</strong>.</li>
+            <li>In the Alexa app, search Skills for “Loxymity”, open the <strong>Loxymity</strong> skill and tap <strong>Enable to use</strong>.</li>
             <li>When it asks you to sign in, type this code.</li>
             <li>Come back here: this page ticks each step, then shows the routine and Ring my Echo now.</li>
           </ol>
