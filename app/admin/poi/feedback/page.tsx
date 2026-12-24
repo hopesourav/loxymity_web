@@ -145,7 +145,7 @@ export default function PoiFeedbackPage() {
         {(Object.keys(TAB_LABEL) as Tab[]).map((t) => (
           <button key={t} onClick={() => setTab(t)}
             className={`px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
-              tab === t ? 'bg-primary text-dark-bg' : 'text-dark-muted hover:text-dark-text bg-dark-surface border border-dark-border'}`}>
+              tab === t ? 'bg-primary-solid text-white' : 'text-dark-muted hover:text-dark-text bg-dark-surface border border-dark-border'}`}>
             {TAB_LABEL[t]}
           </button>
         ))}
@@ -423,7 +423,7 @@ function GroupCard({ g, tab, onApprove, onReject, onDuplicate, onRevert, onBlock
           )}
           <div className="flex items-center gap-2 flex-wrap">
             <button onClick={approve} disabled={isGlobal && kind !== 'new_place'}
-              className="px-3 py-1.5 bg-primary hover:bg-primary-dark text-dark-bg text-xs font-bold rounded-xl disabled:opacity-40">
+              className="px-3 py-1.5 bg-primary-solid hover:bg-primary-dark text-white text-xs font-bold rounded-xl disabled:opacity-40">
               {kind === 'not_here' ? 'Approve: hide it' : kind === 'wrong_name' ? 'Approve: rename' : 'Approve: add'}
             </button>
             <select value={reject} onChange={(e) => setReject(e.target.value as RejectReason)} aria-label="Reject reason"

@@ -185,7 +185,7 @@ export default function AlexaEchoRequests({ supabase, requests, reload, signedOu
                   <div className="flex flex-wrap gap-3">
                     {allowable && (
                       <button onClick={() => { void answer(e, c, true); }} disabled={!!busy}
-                        className="bg-primary text-white font-semibold rounded-xl px-4 py-2 text-sm disabled:opacity-40">
+                        className="bg-primary-solid text-white font-semibold rounded-xl px-4 py-2 text-sm disabled:opacity-40">
                         {saving ? 'One moment…' : 'Allow'}
                       </button>
                     )}

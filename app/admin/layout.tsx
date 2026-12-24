@@ -210,7 +210,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <button
             onClick={handleVerifyCode}
             disabled={mfaLoading || mfaCode.length !== 6 || !factorId}
-            className="w-full bg-primary hover:bg-primary-dark text-dark-bg font-bold py-3 rounded-xl text-sm transition-colors disabled:opacity-50"
+            className="w-full bg-primary-solid hover:bg-primary-dark text-white font-bold py-3 rounded-xl text-sm transition-colors disabled:opacity-50"
           >
             {mfaLoading ? 'Checking…' : 'Verify'}
           </button>
@@ -259,7 +259,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <button
             onClick={handleLogin}
             disabled={loginLoading}
-            className="w-full bg-primary hover:bg-primary-dark text-dark-bg font-bold py-3 rounded-xl text-sm transition-colors disabled:opacity-50"
+            className="w-full bg-primary-solid hover:bg-primary-dark text-white font-bold py-3 rounded-xl text-sm transition-colors disabled:opacity-50"
           >
             {loginLoading ? 'Signing in…' : 'Sign in'}
           </button>

@@ -78,7 +78,7 @@ export default function NetworkPage() {
             onClick={() => setActiveTab(tab)}
             className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors ${
               activeTab === tab
-                ? 'bg-primary text-dark-bg'
+                ? 'bg-primary-solid text-white'
                 : 'bg-dark-surface border border-dark-border text-dark-muted hover:text-dark-text'
             }`}
           >

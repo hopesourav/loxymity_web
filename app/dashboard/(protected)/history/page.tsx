@@ -89,13 +89,13 @@ export default function HistoryPage() {
     if (points.length === 0) return;
 
     const latlngs = points.map(p => [p.lat, p.lng] as [number, number]);
-    const poly = L.polyline(latlngs, { color: '#7C88FF', weight: 2, opacity: 0.8 }).addTo(map);
+    const poly = L.polyline(latlngs, { color: '#4C8FFE', weight: 2, opacity: 0.8 }).addTo(map);
     polyRef.current = poly;
     map.fitBounds(poly.getBounds(), { padding: [32, 32] });
 
     const icon = L.divIcon({
       className: '',
-      html: '<div style="width:12px;height:12px;border-radius:50%;background:#7C88FF;border:2px solid #080A1C;box-shadow:0 0 0 2px #7C88FF"></div>',
+      html: '<div style="width:12px;height:12px;border-radius:50%;background:#4C8FFE;border:2px solid #0A0A0B;box-shadow:0 0 0 2px #4C8FFE"></div>',
       iconSize: [12, 12], iconAnchor: [6, 6],
     });
     markerRef.current = L.marker(latlngs[cursor] ?? latlngs[0], { icon }).addTo(map);
@@ -211,7 +211,7 @@ export default function HistoryPage() {
           <button
             onClick={fetchHistory}
             disabled={loading}
-            className="px-4 py-1.5 bg-primary text-dark-bg text-sm font-semibold rounded-lg hover:opacity-90 disabled:opacity-50 transition-opacity self-end"
+            className="px-4 py-1.5 bg-primary-solid text-white text-sm font-semibold rounded-lg hover:opacity-90 disabled:opacity-50 transition-opacity self-end"
           >
             {loading ? 'Loading…' : 'Load'}
           </button>
@@ -267,10 +267,10 @@ export default function HistoryPage() {
             <div className="flex items-center gap-3 justify-center">
               <button
                 onClick={() => setPlaying(v => !v)}
-                className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center hover:opacity-90 transition-opacity"
+                className="w-9 h-9 rounded-xl bg-primary-solid flex items-center justify-center hover:opacity-90 transition-opacity"
                 aria-label={playing ? 'Pause' : 'Play'}
               >
-                {playing ? <IconPause size={16} className="text-dark-bg" /> : <IconPlay size={16} className="text-dark-bg" />}
+                {playing ? <IconPause size={16} className="text-white" /> : <IconPlay size={16} className="text-white" />}
               </button>
               <button
                 onClick={() => { setPlaying(false); setCursor(points.length - 1); }}

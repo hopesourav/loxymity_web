@@ -284,7 +284,7 @@ export default function BusinessEnquiryForm() {
       <button
         type="submit"
         disabled={status.kind === 'sending'}
-        className="w-full sm:w-auto bg-primary hover:bg-primary-dark text-dark-bg font-bold px-8 py-3 rounded-xl transition-colors disabled:opacity-60"
+        className="w-full sm:w-auto bg-primary-solid hover:bg-primary-dark text-white font-bold px-8 py-3 rounded-xl transition-colors disabled:opacity-60"
       >
         {status.kind === 'sending' ? 'Sending…' : 'Send enquiry'}
       </button>

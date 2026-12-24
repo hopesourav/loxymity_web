@@ -31,9 +31,9 @@ function day(iso: string): string {
 const input =
   'w-full bg-dark-bg border border-dark-border rounded-xl px-3.5 py-2.5 text-sm text-dark-text placeholder-dark-muted focus:outline-none focus:ring-2 focus:ring-primary';
 const primaryBtn =
-  'w-full bg-primary hover:opacity-90 disabled:opacity-50 text-dark-bg font-semibold py-2.5 rounded-xl text-sm transition-opacity';
+  'w-full bg-primary-solid hover:opacity-90 disabled:opacity-50 text-white font-semibold py-2.5 rounded-xl text-sm transition-opacity';
 const dangerBtn =
-  'w-full bg-brand-danger hover:opacity-90 disabled:opacity-50 text-white font-semibold py-2.5 rounded-xl text-sm transition-opacity';
+  'w-full bg-brand-danger-solid hover:opacity-90 disabled:opacity-50 text-white font-semibold py-2.5 rounded-xl text-sm transition-opacity';
 const ghostBtn =
   'w-full border border-dark-border hover:border-dark-muted disabled:opacity-50 text-dark-text font-medium py-2.5 rounded-xl text-sm transition-colors';
 
@@ -146,7 +146,7 @@ export function WebDeletion() {
 
       {step === 'email' && (
         <form onSubmit={sendCode} className="space-y-4">
-          <p className="text-sm text-[#D6D3CE]">Sign in with the email address on your account. We’ll email you a 6-digit code.</p>
+          <p className="text-sm text-[#D3D3D6]">Sign in with the email address on your account. We’ll email you a 6-digit code.</p>
           <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)}
                  className={input} placeholder="you@example.com" aria-label="Email" />
           <button type="submit" disabled={busy} className={primaryBtn}>{busy ? 'Sending…' : 'Email me a code'}</button>
@@ -155,7 +155,7 @@ export function WebDeletion() {
 
       {step === 'code' && (
         <form onSubmit={verify} className="space-y-4">
-          <p className="text-sm text-[#D6D3CE]">{`Enter the 6-digit code we sent to ${email.trim()}.`}</p>
+          <p className="text-sm text-[#D3D3D6]">{`Enter the 6-digit code we sent to ${email.trim()}.`}</p>
           <input inputMode="numeric" autoComplete="one-time-code" required maxLength={6} value={code}
                  onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
                  className={`${input} tracking-[0.4em] text-center text-lg`} placeholder="••••••" aria-label="Code" />
@@ -167,7 +167,7 @@ export function WebDeletion() {
       {step === 'ready' && status && status.scheduled && (
         <div className="space-y-4">
           <p className="text-dark-text font-semibold">Your account is scheduled for deletion</p>
-          <p className="text-sm text-[#D6D3CE]">
+          <p className="text-sm text-[#D3D3D6]">
             {status.can_restore
               ? `It will be deleted on ${day(status.execute_after)}. Restore it to carry on exactly where you left off.`
               : 'It is being deleted and can’t be restored any more.'}
@@ -183,8 +183,8 @@ export function WebDeletion() {
 
       {step === 'ready' && status && !status.scheduled && (
         <div className="space-y-4">
-          <p className="text-sm text-[#D6D3CE]">{`Signed in as ${email.trim() || 'your account'}.`}</p>
-          <label className="flex gap-3 items-start text-sm text-[#D6D3CE]">
+          <p className="text-sm text-[#D3D3D6]">{`Signed in as ${email.trim() || 'your account'}.`}</p>
+          <label className="flex gap-3 items-start text-sm text-[#D3D3D6]">
             <input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} className="mt-1" />
             <span>
               I understand that my account and its data will be deleted, that I have 7 days to restore it

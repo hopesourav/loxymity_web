@@ -90,7 +90,7 @@ function SignIn() {
         </div>
         {error && <p role="alert" className="text-sm text-brand-danger">{error}</p>}
         <button type="submit" disabled={busy}
-          className="w-full bg-primary hover:bg-primary-dark text-dark-bg font-bold py-2.5 rounded-xl text-sm transition-colors disabled:opacity-50">
+          className="w-full bg-primary-solid hover:bg-primary-dark text-white font-bold py-2.5 rounded-xl text-sm transition-colors disabled:opacity-50">
           {busy ? 'Signing in…' : 'Sign in'}
         </button>
       </form>
@@ -169,7 +169,7 @@ function ReportForm({ email }: { email: string | null }) {
             : "We review suggestions every day. If it's right, the name usually changes within 2 days."}
         </p>
         <button type="button" onClick={another}
-          className="bg-primary hover:bg-primary-dark text-dark-bg font-bold px-5 py-2.5 rounded-xl text-sm transition-colors">
+          className="bg-primary-solid hover:bg-primary-dark text-white font-bold px-5 py-2.5 rounded-xl text-sm transition-colors">
           Send another
         </button>
       </div>
@@ -265,7 +265,7 @@ function ReportForm({ email }: { email: string | null }) {
           {error && <p role="alert" className="text-sm text-brand-danger bg-brand-danger/10 rounded-lg px-3 py-2">{error}</p>}
 
           <button type="submit" disabled={!ready || busy}
-            className="w-full bg-primary hover:bg-primary-dark text-dark-bg font-bold py-3 rounded-xl text-sm transition-colors disabled:opacity-50">
+            className="w-full bg-primary-solid hover:bg-primary-dark text-white font-bold py-3 rounded-xl text-sm transition-colors disabled:opacity-50">
             {busy ? 'Sending…' : 'Send suggestion'}
           </button>
         </>

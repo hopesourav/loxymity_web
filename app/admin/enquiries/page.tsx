@@ -116,7 +116,7 @@ export default function EnquiriesPage() {
           <p className="font-semibold text-dark-text">
             Open
             {open.length > 0 && (
-              <span className="ml-2 bg-primary text-dark-bg text-xs px-2 py-0.5 rounded-full">{open.length}</span>
+              <span className="ml-2 bg-primary-solid text-white text-xs px-2 py-0.5 rounded-full">{open.length}</span>
             )}
           </p>
         </div>
@@ -182,7 +182,7 @@ export default function EnquiriesPage() {
                 </div>
 
                 <div className="flex flex-wrap gap-2">
-                  <a href={mailto(r)} className="px-3 py-1.5 bg-primary text-dark-bg text-xs font-bold rounded-xl hover:bg-primary-dark transition-colors">Reply by email</a>
+                  <a href={mailto(r)} className="px-3 py-1.5 bg-primary-solid text-white text-xs font-bold rounded-xl hover:bg-primary-dark transition-colors">Reply by email</a>
                   {(['contacted', 'qualified', 'closed', 'spam'] as Status[]).filter((s) => s !== r.status).map((s) => (
                     <button
                       key={s}

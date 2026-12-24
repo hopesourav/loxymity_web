@@ -110,7 +110,7 @@ export default function FencesPage() {
 
     fences.forEach(f => {
       const c = L.circle([f.lat, f.lng], {
-        radius: f.radius_m, color: '#7C88FF', fillColor: '#7C88FF', fillOpacity: 0.1, weight: 2,
+        radius: f.radius_m, color: '#4C8FFE', fillColor: '#4C8FFE', fillOpacity: 0.1, weight: 2,
       }).addTo(map).bindTooltip(escapeHtml(f.name)); // Leaflet sets tooltip strings as HTML
       circlesRef.current.set(f.id, c);
     });
@@ -130,7 +130,7 @@ export default function FencesPage() {
     previewCircleRef.current = null;
     if (drawer && formLat !== null && formLng !== null) {
       previewCircleRef.current = L.circle([formLat, formLng], {
-        radius: formRadius, color: '#5C8F6B', fillColor: '#5C8F6B', fillOpacity: 0.15, weight: 2, dashArray: '6',
+        radius: formRadius, color: '#1F9E6A', fillColor: '#1F9E6A', fillOpacity: 0.15, weight: 2, dashArray: '6',
       }).addTo(map);
       map.setView([formLat, formLng], 15);
     }
@@ -224,10 +224,10 @@ export default function FencesPage() {
             {canAdd && (
               <button
                 onClick={openCreate}
-                className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center hover:opacity-90 transition-opacity"
+                className="w-7 h-7 rounded-lg bg-primary-solid flex items-center justify-center hover:opacity-90 transition-opacity"
                 aria-label="Create fence"
               >
-                <IconPlus size={14} className="text-dark-bg" />
+                <IconPlus size={14} className="text-white" />
               </button>
             )}
           </div>
@@ -352,7 +352,7 @@ export default function FencesPage() {
 
             <button
               onClick={handleSave} disabled={saving}
-              className="w-full bg-primary hover:opacity-90 disabled:opacity-50 text-dark-bg font-semibold py-2 rounded-xl text-sm transition-opacity"
+              className="w-full bg-primary-solid hover:opacity-90 disabled:opacity-50 text-white font-semibold py-2 rounded-xl text-sm transition-opacity"
             >
               {saving ? 'Saving…' : 'Save'}
             </button>
@@ -370,7 +370,7 @@ export default function FencesPage() {
                 <button onClick={() => { setDeleteId(null); setDeleteError(''); }} className="flex-1 py-2 border border-dark-border rounded-xl text-sm text-dark-muted hover:text-dark-text transition-colors">
                   Cancel
                 </button>
-                <button onClick={() => handleDelete(deleteId)} disabled={deleting} className="flex-1 py-2 bg-brand-danger text-white rounded-xl text-sm font-semibold hover:opacity-90 disabled:opacity-50 transition-opacity">
+                <button onClick={() => handleDelete(deleteId)} disabled={deleting} className="flex-1 py-2 bg-brand-danger-solid text-white rounded-xl text-sm font-semibold hover:opacity-90 disabled:opacity-50 transition-opacity">
                   {deleting ? 'Deleting…' : 'Delete'}
                 </button>
               </div>

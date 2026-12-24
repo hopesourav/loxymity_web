@@ -326,7 +326,7 @@ export default function PoiPage() {
                 key={m}
                 onClick={() => setCoverage(m)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                  coverage === m ? 'bg-primary text-dark-bg' : 'text-dark-muted hover:text-dark-text'
+                  coverage === m ? 'bg-primary-solid text-white' : 'text-dark-muted hover:text-dark-text'
                 }`}
               >
                 {m === 'effective' ? 'Naming radius' : m === 'match' ? 'Match radius' : 'Dots only'}
@@ -456,7 +456,7 @@ export default function PoiPage() {
                     key={t}
                     onClick={() => setTab(t)}
                     className={`px-2 py-2 rounded-lg text-[11px] font-semibold transition-colors ${
-                      tab === t ? 'bg-primary text-dark-bg' : 'text-dark-muted hover:text-dark-text'
+                      tab === t ? 'bg-primary-solid text-white' : 'text-dark-muted hover:text-dark-text'
                     }`}
                   >
                     {TAB_LABEL[t]}

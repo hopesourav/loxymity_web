@@ -85,7 +85,7 @@ export default function SosPage() {
           <p className="font-semibold text-dark-text">
             Active Alerts
             {activeSos.length > 0 && (
-              <span className="ml-2 bg-brand-danger text-white text-xs px-2 py-0.5 rounded-full">
+              <span className="ml-2 bg-brand-danger-solid text-white text-xs px-2 py-0.5 rounded-full">
                 {activeSos.length}
               </span>
             )}

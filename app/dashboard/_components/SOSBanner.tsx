@@ -16,7 +16,7 @@ export default function SOSBanner() {
     ?? 'A member';
 
   return (
-    <div className="flex items-center gap-3 bg-brand-danger px-4 py-2.5 z-50">
+    <div className="flex items-center gap-3 bg-brand-danger-solid px-4 py-2.5 z-50">
       <IconAlert size={16} className="text-white shrink-0" />
       <p className="text-sm font-semibold text-white flex-1">
         SOS alert from {sender}

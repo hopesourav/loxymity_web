@@ -273,7 +273,7 @@ export default function PlanPage() {
         termsPublished(state.termsVersion) ? (
           <Card>
             <label className="flex items-start gap-3 text-sm text-dark-text">
-              <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-1 accent-[#C9A227]" />
+              <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-1 accent-[#0B63E5]" />
               <span>
                 I agree to the <a href="/terms/" target="_blank" className="text-primary underline">Terms</a> and
                 the <a href="/privacy/" target="_blank" className="text-primary underline">Privacy Policy</a>, including
@@ -323,7 +323,7 @@ export default function PlanPage() {
                       </p>
                       <div className="flex gap-2 mt-3">
                         <button type="button" disabled={busy} onClick={() => cancel(state.cancel!.refundInr)}
-                          className="bg-brand-danger text-white font-semibold px-3 py-1.5 rounded-lg text-xs disabled:opacity-50">
+                          className="bg-brand-danger-solid text-white font-semibold px-3 py-1.5 rounded-lg text-xs disabled:opacity-50">
                           Cancel and refund {formatInr(state.cancel.refundInr)}
                         </button>
                         <button type="button" onClick={() => setConfirmCancel(false)} className={SECONDARY_SM}>Keep my plan</button>
@@ -511,7 +511,7 @@ function CirclePicker({ circles, selectable, picked, max, onChange }: {
             <label className={`px-3 py-2 flex items-center gap-3 text-sm ${can ? 'cursor-pointer' : 'opacity-50'}`}>
               <input type="checkbox" disabled={!can || (!on && picked.length >= max)} checked={on}
                 onChange={() => onChange(on ? picked.filter((x) => x !== c.id) : [...picked, c.id])}
-                className="accent-[#C9A227]" />
+                className="accent-[#0B63E5]" />
               <span className="text-dark-text flex-1 truncate">{c.name}</span>
               <span className="text-xs text-dark-muted">{circleStatus(c)}</span>
             </label>
@@ -532,9 +532,9 @@ function AfterPurchase() {
   );
 }
 
-const PRIMARY = 'inline-flex items-center justify-center bg-primary hover:opacity-90 disabled:opacity-50 text-dark-bg font-semibold px-5 py-2.5 rounded-xl text-sm transition-opacity';
+const PRIMARY = 'inline-flex items-center justify-center bg-primary-solid hover:opacity-90 disabled:opacity-50 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-opacity';
 const SECONDARY = 'inline-flex items-center justify-center bg-dark-surface border border-dark-border hover:border-primary text-dark-text font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors';
-const PRIMARY_SM = 'bg-primary text-dark-bg font-semibold px-3 py-1.5 rounded-lg text-xs disabled:opacity-50';
+const PRIMARY_SM = 'bg-primary-solid text-white font-semibold px-3 py-1.5 rounded-lg text-xs disabled:opacity-50';
 const SECONDARY_SM = 'border border-dark-border text-dark-text hover:border-primary font-semibold px-3 py-1.5 rounded-lg text-xs disabled:opacity-50';
 
 function Shell({ children }: { children: React.ReactNode }) {

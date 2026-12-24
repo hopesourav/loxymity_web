@@ -76,12 +76,12 @@ export default function Home() {
         <div className="aurora" aria-hidden="true"><span className="a1" /><span className="a2" /><span className="a3" /></div>
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-[560px] animate-glow-breathe"
-          style={{ background: 'radial-gradient(ellipse 80% 55% at 50% -5%, rgba(124,136,255,0.14), transparent 70%)' }}
+          style={{ background: 'radial-gradient(ellipse 80% 55% at 50% -5%, rgba(76,143,254,0.14), transparent 70%)' }}
           aria-hidden="true"
         />
         <div
           className="pointer-events-none absolute inset-0"
-          style={{ backgroundImage: 'radial-gradient(circle, rgba(163,168,195,0.06) 1px, transparent 1px)', backgroundSize: '28px 28px' }}
+          style={{ backgroundImage: 'radial-gradient(circle, rgba(163,163,165,0.06) 1px, transparent 1px)', backgroundSize: '28px 28px' }}
           aria-hidden="true"
         />
 
@@ -474,23 +474,23 @@ function Dot({ color, top, left, ring = false }: { color: string; top: string; l
 
 function MapVisual() {
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[#0B0E22]">
+    <div className="absolute inset-0 overflow-hidden bg-[#0F0F11]">
       <GridBackdrop />
       {/* Roads + a park: enough map to read as a city at a glance. */}
       <svg viewBox="0 0 600 340" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
-        <rect x="380" y="210" width="150" height="90" rx="18" fill="rgba(16,185,129,0.06)" />
+        <rect x="380" y="210" width="150" height="90" rx="18" fill="rgba(31,158,106,0.06)" />
         <path d="M-20 250 C 120 230, 210 260, 330 200 S 520 120, 640 140" fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="14" strokeLinecap="round" />
         <path d="M150 -20 C 170 90, 120 180, 160 360" fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="10" strokeLinecap="round" />
         <path d="M-20 90 L 640 60" fill="none" stroke="rgba(255,255,255,0.04)" strokeWidth="8" strokeLinecap="round" />
-        <path d="M150 230 C 200 210, 260 150, 345 110" fill="none" stroke="#7C88FF" strokeOpacity="0.55" strokeWidth="3" strokeDasharray="2 7" strokeLinecap="round" />
+        <path d="M150 230 C 200 210, 260 150, 345 110" fill="none" stroke="#4C8FFE" strokeOpacity="0.55" strokeWidth="3" strokeDasharray="2 7" strokeLinecap="round" />
       </svg>
       <span className="absolute left-[14%] top-[56%] -translate-x-1/2 translate-y-4 rounded-md border border-white/10 bg-dark-bg/80 px-2 py-0.5 text-[10px] text-dark-muted">Home</span>
       <span className="absolute left-[80%] top-[16%] -translate-x-1/2 rounded-md border border-white/10 bg-dark-bg/80 px-2 py-0.5 text-[10px] text-dark-muted">Office</span>
       <div className="absolute left-[58%] top-[30%] h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-primary/50 bg-primary/[0.06]" />
       <span className="absolute left-[58%] top-[30%] -translate-x-1/2 -translate-y-[4.6rem] rounded-md border border-primary/30 bg-dark-bg/90 px-2 py-0.5 text-[10px] text-primary-soft">School</span>
-      <Dot color="#10B981" top="34%" left="60%" ring />
-      <Dot color="#7C88FF" top="56%" left="14%" ring />
-      <Dot color="#F59E0B" top="24%" left="80%" />
+      <Dot color="#1F9E6A" top="34%" left="60%" ring />
+      <Dot color="#4C8FFE" top="56%" left="14%" ring />
+      <Dot color="#E39B12" top="24%" left="80%" />
       <div className="absolute bottom-5 left-1/2 w-[min(88%,320px)] -translate-x-1/2">
         <div className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-dark-surface/95 px-4 py-3 shadow-2xl backdrop-blur animate-toast">
           <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-status-ok/15">
@@ -508,22 +508,22 @@ function MapVisual() {
 
 function SosVisual() {
   return (
-    <div className="absolute inset-0 flex items-center justify-center bg-[#140B16]">
+    <div className="absolute inset-0 flex items-center justify-center bg-[#1A0E0E]">
       <span className="absolute h-16 w-16 rounded-full bg-status-sos/30 animate-beacon-ring" />
       <span className="absolute h-16 w-16 rounded-full bg-status-sos/25 animate-beacon-ring" style={{ animationDelay: '1s' }} />
       <span className="absolute h-16 w-16 rounded-full bg-status-sos/20 animate-beacon-ring" style={{ animationDelay: '2s' }} />
-      <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#DC2626] text-sm font-bold tracking-wider text-white shadow-[0_0_40px_rgba(239,68,68,0.45)]">SOS</span>
+      <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#D4363F] text-sm font-bold tracking-wider text-white shadow-[0_0_40px_rgba(229,72,77,0.45)]">SOS</span>
     </div>
   );
 }
 
 function CrashVisual() {
   return (
-    <div className="absolute inset-0 flex items-center justify-center gap-5 bg-[#0B0E22]">
+    <div className="absolute inset-0 flex items-center justify-center gap-5 bg-[#0F0F11]">
       <div className="relative h-20 w-20">
         <svg viewBox="0 0 40 40" className="h-20 w-20 -rotate-90">
           <circle cx="20" cy="20" r="17" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="3" />
-          <circle cx="20" cy="20" r="17" fill="none" stroke="#F59E0B" strokeWidth="3" strokeLinecap="round" pathLength={1} className="animate-countdown" />
+          <circle cx="20" cy="20" r="17" fill="none" stroke="#E39B12" strokeWidth="3" strokeLinecap="round" pathLength={1} className="animate-countdown" />
         </svg>
         <span className="absolute inset-0 flex items-center justify-center text-lg font-semibold text-dark-text">30</span>
       </div>
@@ -542,10 +542,10 @@ function RelayVisual() {
     </span>
   );
   return (
-    <div className="absolute inset-0 flex items-center justify-center bg-[#0B0E22]">
+    <div className="absolute inset-0 flex items-center justify-center bg-[#0F0F11]">
       <div className="relative flex w-[78%] items-center justify-between">
         <div className="absolute inset-x-3 top-1/2 border-t border-dashed border-white/15" />
-        <span className="absolute top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-primary-soft shadow-[0_0_10px_#8C97FF] animate-hop" />
+        <span className="absolute top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-primary-soft shadow-[0_0_10px_#67A0FE] animate-hop" />
         <div className="flex flex-col items-center gap-1.5"><Phone dim /><span className="text-[10px] text-dark-muted">No signal</span></div>
         <div className="flex flex-col items-center gap-1.5"><Phone /><span className="text-[10px] text-dark-muted">Nearby phone</span></div>
         <div className="flex flex-col items-center gap-1.5">
@@ -561,13 +561,13 @@ function RelayVisual() {
 
 function DriveVisual() {
   return (
-    <div className="absolute inset-0 bg-[#0B0E22]">
+    <div className="absolute inset-0 bg-[#0F0F11]">
       <GridBackdrop />
       <svg viewBox="0 0 300 150" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
-        <path d="M20 125 C 70 120, 70 70, 120 72 S 180 110, 215 60 S 260 30, 282 25" fill="none" stroke="rgba(124,136,255,0.18)" strokeWidth="6" strokeLinecap="round" />
-        <path d="M20 125 C 70 120, 70 70, 120 72 S 180 110, 215 60 S 260 30, 282 25" fill="none" stroke="#7C88FF" strokeWidth="3" strokeLinecap="round" pathLength={1} className="animate-draw" />
-        <circle cx="20" cy="125" r="5" fill="#10B981" />
-        <circle cx="282" cy="25" r="5" fill="#F5F3EE" />
+        <path d="M20 125 C 70 120, 70 70, 120 72 S 180 110, 215 60 S 260 30, 282 25" fill="none" stroke="rgba(76,143,254,0.18)" strokeWidth="6" strokeLinecap="round" />
+        <path d="M20 125 C 70 120, 70 70, 120 72 S 180 110, 215 60 S 260 30, 282 25" fill="none" stroke="#4C8FFE" strokeWidth="3" strokeLinecap="round" pathLength={1} className="animate-draw" />
+        <circle cx="20" cy="125" r="5" fill="#1F9E6A" />
+        <circle cx="282" cy="25" r="5" fill="#F5F5F7" />
       </svg>
       <div className="absolute right-4 top-4 rounded-xl border border-white/[0.08] bg-dark-bg/85 px-3 py-2 text-left backdrop-blur">
         <p className="text-[10px] uppercase tracking-wider text-dark-muted">Score</p>
@@ -579,11 +579,11 @@ function DriveVisual() {
 
 function ChatVisual() {
   return (
-    <div className="absolute inset-0 flex flex-col justify-center gap-2 bg-[#0B0E22] px-6 py-5">
+    <div className="absolute inset-0 flex flex-col justify-center gap-2 bg-[#0F0F11] px-6 py-5">
       <div className="max-w-[75%] self-start rounded-2xl rounded-bl-md bg-white/[0.07] px-3.5 py-2 text-[12px] text-dark-text animate-bubble">
         Leaving the office now
       </div>
-      <div className="max-w-[75%] self-end rounded-2xl rounded-br-md bg-primary px-3.5 py-2 text-[12px] font-medium text-dark-bg animate-bubble" style={{ animationDelay: '0.9s' }}>
+      <div className="max-w-[75%] self-end rounded-2xl rounded-br-md bg-primary-solid px-3.5 py-2 text-[12px] font-medium text-white animate-bubble" style={{ animationDelay: '0.9s' }}>
         On my way 🚗
       </div>
       <div className="flex max-w-[75%] items-center gap-2 self-start rounded-2xl rounded-bl-md bg-status-ok/15 px-3.5 py-2 text-[12px] text-dark-text animate-bubble" style={{ animationDelay: '1.8s' }}>

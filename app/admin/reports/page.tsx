@@ -316,10 +316,10 @@ export default function ReportsPage() {
           <p className="font-semibold text-dark-text">
             To do
             {todo.length > 0 && (
-              <span className="ml-2 bg-primary text-dark-bg text-xs px-2 py-0.5 rounded-full">{todo.length}</span>
+              <span className="ml-2 bg-primary-solid text-white text-xs px-2 py-0.5 rounded-full">{todo.length}</span>
             )}
             {overdue > 0 && (
-              <span className="ml-2 bg-brand-danger text-white text-xs px-2 py-0.5 rounded-full">{overdue} overdue</span>
+              <span className="ml-2 bg-brand-danger-solid text-white text-xs px-2 py-0.5 rounded-full">{overdue} overdue</span>
             )}
           </p>
         </div>
@@ -356,7 +356,7 @@ export default function ReportsPage() {
                     )}
                     <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${STATUS_STYLE[r.status]}`}>{r.status}</span>
                     <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${late
-                      ? 'bg-brand-danger text-white border-brand-danger'
+                      ? 'bg-brand-danger-solid text-white border-brand-danger-solid'
                       : 'bg-dark-bg text-dark-muted border-dark-border'}`}>
                       {late ? `Overdue by ${span(-dueMs)}` : `Due in ${span(dueMs)}`}
                     </span>

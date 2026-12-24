@@ -81,7 +81,7 @@ export default function TileSetPanel({ supabase, bbox, tiles, onTiles }: Props) 
         <button
           onClick={() => load('world')}
           disabled={busy !== null}
-          className="flex-1 bg-primary hover:bg-primary-dark text-dark-bg font-bold py-2.5 rounded-xl text-sm disabled:opacity-40"
+          className="flex-1 bg-primary-solid hover:bg-primary-dark text-white font-bold py-2.5 rounded-xl text-sm disabled:opacity-40"
         >
           {busy === 'world' ? 'Loading…' : tiles ? 'Refresh (world)' : 'Whole world'}
         </button>

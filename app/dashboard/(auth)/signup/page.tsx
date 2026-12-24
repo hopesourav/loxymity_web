@@ -129,14 +129,14 @@ export default function SignupPage() {
                 <p className="text-xs text-dark-muted mt-1">At least {PASSWORD_MIN_LENGTH} characters.</p>
               </div>
               <label className="flex items-start gap-3 text-xs text-dark-text">
-                <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 accent-[#C9A227]" />
+                <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 accent-[#0B63E5]" />
                 <span>
                   I agree to the <a href="/terms/" target="_blank" className="text-primary underline">Terms</a> and
                   the <a href="/privacy/" target="_blank" className="text-primary underline">Privacy Policy</a>.
                 </span>
               </label>
               {error && <p className="text-sm text-brand-danger bg-brand-danger/10 rounded-lg px-3 py-2">{error}</p>}
-              <button type="submit" disabled={busy} className="w-full bg-primary hover:opacity-90 disabled:opacity-50 text-dark-bg font-semibold py-2.5 rounded-xl text-sm transition-opacity">
+              <button type="submit" disabled={busy} className="w-full bg-primary-solid hover:opacity-90 disabled:opacity-50 text-white font-semibold py-2.5 rounded-xl text-sm transition-opacity">
                 {busy ? 'Creating…' : 'Create account'}
               </button>
             </form>
@@ -150,7 +150,7 @@ export default function SignupPage() {
                 className={`${input} tracking-[0.5em] text-center text-lg`} placeholder="••••••" />
               {error && <p className="text-sm text-brand-danger bg-brand-danger/10 rounded-lg px-3 py-2">{error}</p>}
               {info && <p className="text-xs text-dark-muted">{info}</p>}
-              <button type="submit" disabled={busy || code.length !== 6} className="w-full bg-primary hover:opacity-90 disabled:opacity-50 text-dark-bg font-semibold py-2.5 rounded-xl text-sm transition-opacity">
+              <button type="submit" disabled={busy || code.length !== 6} className="w-full bg-primary-solid hover:opacity-90 disabled:opacity-50 text-white font-semibold py-2.5 rounded-xl text-sm transition-opacity">
                 {busy ? 'Checking…' : 'Confirm'}
               </button>
               <button type="button" onClick={resend} className="w-full text-xs text-dark-muted hover:text-dark-text">Send a new code</button>
@@ -160,7 +160,7 @@ export default function SignupPage() {
           {step === 'exists' && (
             <div className="space-y-3 text-center">
               <p className="text-sm text-dark-text">You already have a Loxymity account with this email.</p>
-              <a href={loginHref} className="inline-block bg-primary text-dark-bg font-semibold px-5 py-2.5 rounded-xl text-sm">Sign in</a>
+              <a href={loginHref} className="inline-block bg-primary-solid text-white font-semibold px-5 py-2.5 rounded-xl text-sm">Sign in</a>
               <p className="text-xs text-dark-muted">Forgot the password? Reset it from the sign-in page.</p>
             </div>
           )}

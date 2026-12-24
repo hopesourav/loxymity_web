@@ -117,7 +117,7 @@ export default function ResetPasswordPage() {
               {message && <p className="text-sm text-brand-success">{message}</p>}
               <button
                 type="submit" disabled={loading}
-                className="w-full bg-primary hover:opacity-90 disabled:opacity-50 text-dark-bg font-semibold py-2.5 rounded-xl text-sm transition-opacity"
+                className="w-full bg-primary-solid hover:opacity-90 disabled:opacity-50 text-white font-semibold py-2.5 rounded-xl text-sm transition-opacity"
               >
                 {loading ? 'Sending…' : 'Send reset link'}
               </button>
@@ -152,7 +152,7 @@ export default function ResetPasswordPage() {
               {message && <p className="text-sm text-brand-danger">{message}</p>}
               <button
                 type="submit" disabled={loading}
-                className="w-full bg-primary hover:opacity-90 disabled:opacity-50 text-dark-bg font-semibold py-2.5 rounded-xl text-sm transition-opacity"
+                className="w-full bg-primary-solid hover:opacity-90 disabled:opacity-50 text-white font-semibold py-2.5 rounded-xl text-sm transition-opacity"
               >
                 {loading ? 'Updating…' : 'Set new password'}
               </button>
@@ -167,7 +167,7 @@ export default function ResetPasswordPage() {
               <p className="text-sm text-dark-text font-semibold">Password updated!</p>
               <a
                 href="/dashboard/login/"
-                className="block w-full bg-primary hover:opacity-90 text-dark-bg font-semibold py-2.5 rounded-xl text-sm transition-opacity text-center"
+                className="block w-full bg-primary-solid hover:opacity-90 text-white font-semibold py-2.5 rounded-xl text-sm transition-opacity text-center"
               >
                 Sign in
               </a>

@@ -45,7 +45,7 @@ export const TIERS: Record<TierId, TierSpec> = {
     matchRadius: 500,
     effectiveRadius: 500,
     phrasing: '“At / Near {name}”',
-    color: '#C9A227',
+    color: '#E39B12',
   },
   2: {
     id: 2,
@@ -54,7 +54,7 @@ export const TIERS: Record<TierId, TierSpec> = {
     matchRadius: 200,
     effectiveRadius: 200,
     phrasing: '“At / Near {name}”',
-    color: '#5F82A5',
+    color: '#14A0B4',
   },
   3: {
     id: 3,
@@ -63,7 +63,7 @@ export const TIERS: Record<TierId, TierSpec> = {
     matchRadius: 2000,
     effectiveRadius: 2000,
     phrasing: '“In {name}”',
-    color: '#5C8F6B',
+    color: '#1F9E6A',
   },
   4: {
     id: 4,
@@ -72,7 +72,7 @@ export const TIERS: Record<TierId, TierSpec> = {
     matchRadius: 5000,
     effectiveRadius: 1000,
     phrasing: '“In {name}” (≤ 1 km only)',
-    color: '#8B5E34',
+    color: '#6E45D9',
   },
 };
 

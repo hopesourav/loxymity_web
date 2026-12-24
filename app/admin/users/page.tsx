@@ -94,7 +94,7 @@ export default function UsersPage() {
                 onClick={() => setTierFilter(t)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold capitalize transition-colors ${
                   tierFilter === t
-                    ? 'bg-primary text-dark-bg'
+                    ? 'bg-primary-solid text-white'
                     : 'bg-dark-surface border border-dark-border text-dark-muted hover:text-dark-text'
                 }`}
               >

@@ -234,7 +234,7 @@ export default function AlexaLinkPage() {
             <button
               type="submit"
               disabled={busy}
-              className="mt-2 w-full rounded-xl bg-primary py-3 text-[15px] font-semibold text-dark-bg transition-opacity hover:opacity-90 disabled:opacity-60"
+              className="mt-2 w-full rounded-xl bg-primary-solid py-3 text-[15px] font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
             >
               {status.kind === 'leaving' ? 'Connected — returning to Alexa…' : status.kind === 'sending' ? 'Connecting…' : 'Connect'}
             </button>

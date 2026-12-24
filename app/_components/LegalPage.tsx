@@ -34,7 +34,7 @@ export function LegalPage({ title, version, effective, intro, children }: {
           <p className="text-dark-muted text-sm mt-1">
             AMSEK RESEARCH LABS LLP (&ldquo;Loxymity&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;)
           </p>
-          {intro && <div className="mt-6 text-[15px] leading-relaxed text-[#D6D3CE] space-y-3">{intro}</div>}
+          {intro && <div className="mt-6 text-[15px] leading-relaxed text-[#D3D3D6] space-y-3">{intro}</div>}
         </div>
       </header>
 
@@ -51,7 +51,7 @@ export function Section({ id, title, children }: { id?: string; title: string; c
   return (
     <section id={id} className="scroll-mt-24">
       <h2 className="text-xl md:text-2xl font-semibold tracking-tight text-dark-text mb-4">{title}</h2>
-      <div className="text-[15px] leading-relaxed text-[#D6D3CE] space-y-3 [&_strong]:text-dark-text [&_a]:text-primary [&_a:hover]:underline">
+      <div className="text-[15px] leading-relaxed text-[#D3D3D6] space-y-3 [&_strong]:text-dark-text [&_a]:text-primary [&_a:hover]:underline">
         {children}
       </div>
     </section>
@@ -88,7 +88,7 @@ export function Table({ head, rows }: { head: string[]; rows: React.ReactNode[][
         <tbody className="divide-y divide-dark-border">
           {rows.map((r, i) => (
             <tr key={i} className="align-top">
-              {r.map((c, j) => <td key={j} className={`px-4 py-3 ${j === 0 ? 'text-dark-text font-medium' : 'text-[#D6D3CE]'}`}>{c}</td>)}
+              {r.map((c, j) => <td key={j} className={`px-4 py-3 ${j === 0 ? 'text-dark-text font-medium' : 'text-[#D3D3D6]'}`}>{c}</td>)}
             </tr>
           ))}
         </tbody>

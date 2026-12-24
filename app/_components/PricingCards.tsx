@@ -100,7 +100,7 @@ export default function PricingCards() {
               onClick={() => setPeriod(v)}
               aria-pressed={period === v}
               className={`rounded-full px-5 py-1.5 text-sm font-semibold transition-colors ${
-                period === v ? 'bg-primary text-dark-bg' : 'text-dark-muted hover:text-dark-text'
+                period === v ? 'bg-primary-solid text-white' : 'text-dark-muted hover:text-dark-text'
               }`}
             >
               {label}
@@ -139,10 +139,10 @@ export default function PricingCards() {
               className={`relative flex flex-col rounded-3xl p-6 ${
                 plan.highlight ? 'card-premium z-10 border-2 border-primary/50' : 'card-premium gradient-border'
               }`}
-              style={plan.highlight ? { boxShadow: '0 30px 80px -20px rgba(124,136,255,0.35), 0 0 0 1px rgba(124,136,255,0.25)' } : undefined}
+              style={plan.highlight ? { boxShadow: '0 30px 80px -20px rgba(76,143,254,0.35), 0 0 0 1px rgba(76,143,254,0.25)' } : undefined}
             >
               {plan.badge && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-dark-bg shadow-lg">
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary-solid px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-lg">
                   {plan.badge}
                 </span>
               )}
@@ -175,7 +175,7 @@ export default function PricingCards() {
               <a
                 href="#download"
                 className={`mt-7 block rounded-xl px-6 py-3 text-center font-semibold transition-colors ${
-                  plan.highlight ? 'bg-primary font-bold text-dark-bg hover:bg-primary-dark' : 'bg-white/[0.06] text-dark-text hover:bg-white/[0.12]'
+                  plan.highlight ? 'bg-primary-solid font-bold text-white hover:bg-primary-dark' : 'bg-white/[0.06] text-dark-text hover:bg-white/[0.12]'
                 }`}
               >
                 {plan.id ? (trial ? `Try free for ${TRIAL.days} days` : `Get ${plan.name}`) : 'Start free'}

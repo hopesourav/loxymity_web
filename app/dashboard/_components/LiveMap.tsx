@@ -9,10 +9,10 @@ import { hasPosition } from '../_lib/privateLocation';
 
 // Status → pin ring colour (matches Tailwind config brand colours)
 const STATUS_COLOR: Record<DashboardMember['status'], string> = {
-  online:      '#5C8F6B',
-  stale:       '#C08B3E',
-  offline:     '#A8A29E',
-  sharing_off: '#A8A29E',
+  online:      '#1F9E6A',
+  stale:       '#E39B12',
+  offline:     '#909092',
+  sharing_off: '#909092',
 };
 
 /** What the pin looks like: a new icon is built only when this changes (no avatar re-fetch per move). */
@@ -31,7 +31,7 @@ function makeIcon(L: typeof import('leaflet'), member: DashboardMember) {
     html: `
       <div style="
         width:36px;height:36px;border-radius:50%;
-        background:${color};border:2.5px solid #14171D;
+        background:${color};border:2.5px solid #161618;
         display:flex;align-items:center;justify-content:center;
         color:#fff;font-weight:700;font-size:13px;
         box-shadow:0 2px 8px rgba(0,0,0,0.5);

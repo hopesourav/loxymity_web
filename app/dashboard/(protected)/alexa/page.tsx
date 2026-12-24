@@ -374,7 +374,7 @@ export default function AlexaPage() {
           </p>
           <div className="flex flex-wrap gap-3">
             <button onClick={ringNow} disabled={busy || ringWatching}
-              className="bg-primary text-white font-semibold rounded-xl px-4 py-2.5 text-sm disabled:opacity-40">
+              className="bg-primary-solid text-white font-semibold rounded-xl px-4 py-2.5 text-sm disabled:opacity-40">
               {ringWatching ? 'Listening…' : 'Ring my Echo now'}
             </button>
             <button onClick={addSpeaker} disabled={busy || speakerWatching}
@@ -440,7 +440,7 @@ export default function AlexaPage() {
           </label>
           {error && <p className="text-sm text-brand-danger" role="alert">{error}</p>}
           <button onClick={getCode} disabled={!agreed || busy}
-            className="w-full bg-primary text-white font-semibold rounded-xl py-3 text-sm disabled:opacity-40">
+            className="w-full bg-primary-solid text-white font-semibold rounded-xl py-3 text-sm disabled:opacity-40">
             {busy ? 'One moment…' : 'Get my Alexa code'}
           </button>
         </div>
@@ -475,7 +475,7 @@ export default function AlexaPage() {
             <button onClick={getCode} disabled={busy} className="text-sm font-semibold text-primary">Get a new code</button>
           )}
           {status.bound && status.discovered && (
-            <button onClick={() => setCode(null)} className="w-full bg-primary text-white font-semibold rounded-xl py-3 text-sm">Done</button>
+            <button onClick={() => setCode(null)} className="w-full bg-primary-solid text-white font-semibold rounded-xl py-3 text-sm">Done</button>
           )}
         </div>
       )}

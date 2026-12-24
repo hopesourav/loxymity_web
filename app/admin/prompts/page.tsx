@@ -153,7 +153,7 @@ export default function PromptsPage() {
         </div>
         <button
           onClick={() => { setShowForm(!showForm); setForm(DEFAULT_FORM); setSaveError(''); }}
-          className="px-4 py-2 bg-primary hover:bg-primary-dark text-dark-bg text-sm font-bold rounded-xl transition-colors"
+          className="px-4 py-2 bg-primary-solid hover:bg-primary-dark text-white text-sm font-bold rounded-xl transition-colors"
         >
           {showForm ? 'Cancel' : '+ New Prompt'}
         </button>
@@ -262,7 +262,7 @@ export default function PromptsPage() {
                       {(['none', 'text', 'phone', 'choice'] as InputType[]).map((t) => (
                         <button key={t} onClick={() => set('inputType', t)}
                           className={`px-3 py-1.5 rounded-full text-xs font-semibold capitalize transition-colors border ${
-                            form.inputType === t ? 'bg-primary text-dark-bg border-primary' : 'bg-dark-bg border-dark-border text-dark-muted hover:text-dark-text'
+                            form.inputType === t ? 'bg-primary-solid text-white border-primary-solid' : 'bg-dark-bg border-dark-border text-dark-muted hover:text-dark-text'
                           }`}>
                           {t}
                         </button>
@@ -309,7 +309,7 @@ export default function PromptsPage() {
                       {(['sheet', 'banner', 'fullscreen'] as Style[]).map((s) => (
                         <button key={s} onClick={() => set('style', s)}
                           className={`flex-1 py-2 rounded-xl text-xs font-semibold capitalize transition-colors border ${
-                            form.style === s ? 'bg-primary text-dark-bg border-primary' : 'bg-dark-bg border-dark-border text-dark-muted hover:text-dark-text'
+                            form.style === s ? 'bg-primary-solid text-white border-primary-solid' : 'bg-dark-bg border-dark-border text-dark-muted hover:text-dark-text'
                           }`}>
                           {s}
                         </button>
@@ -330,7 +330,7 @@ export default function PromptsPage() {
                         {([true, false] as const).map((v) => (
                           <button key={String(v)} onClick={() => set('required', v)}
                             className={`flex-1 py-2 rounded-xl text-xs font-semibold transition-colors border ${
-                              form.required === v ? 'bg-primary text-dark-bg border-primary' : 'bg-dark-bg border-dark-border text-dark-muted hover:text-dark-text'
+                              form.required === v ? 'bg-primary-solid text-white border-primary-solid' : 'bg-dark-bg border-dark-border text-dark-muted hover:text-dark-text'
                             }`}>
                             {v ? 'Required' : 'Optional'}
                           </button>
@@ -344,7 +344,7 @@ export default function PromptsPage() {
                       {(['24h', '3d', '7d', '30d', 'never'] as const).map((v) => (
                         <button key={v} onClick={() => set('expiresIn', v)}
                           className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors border ${
-                            form.expiresIn === v ? 'bg-primary text-dark-bg border-primary' : 'bg-dark-bg border-dark-border text-dark-muted hover:text-dark-text'
+                            form.expiresIn === v ? 'bg-primary-solid text-white border-primary-solid' : 'bg-dark-bg border-dark-border text-dark-muted hover:text-dark-text'
                           }`}>
                           {v === '24h' ? '24 h' : v === '3d' ? '3 days' : v === '7d' ? '7 days' : v === '30d' ? '30 days' : 'Never'}
                         </button>
@@ -362,7 +362,7 @@ export default function PromptsPage() {
                       {([['', 'All'], ['ios', 'iOS'], ['android', 'Android']] as const).map(([v, l]) => (
                         <button key={v} onClick={() => set('targetPlatform', v as FormState['targetPlatform'])}
                           className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors border ${
-                            form.targetPlatform === v ? 'bg-primary text-dark-bg border-primary' : 'bg-dark-bg border-dark-border text-dark-muted hover:text-dark-text'
+                            form.targetPlatform === v ? 'bg-primary-solid text-white border-primary-solid' : 'bg-dark-bg border-dark-border text-dark-muted hover:text-dark-text'
                           }`}>
                           {l}
                         </button>
@@ -392,7 +392,7 @@ export default function PromptsPage() {
                 <button
                   onClick={handleSave}
                   disabled={saving}
-                  className="w-full py-3 bg-primary hover:bg-primary-dark text-dark-bg font-bold rounded-xl text-sm transition-colors disabled:opacity-50"
+                  className="w-full py-3 bg-primary-solid hover:bg-primary-dark text-white font-bold rounded-xl text-sm transition-colors disabled:opacity-50"
                 >
                   {saving ? 'Publishing…' : 'Publish Prompt'}
                 </button>
@@ -426,7 +426,7 @@ export default function PromptsPage() {
                       </div>
                     )}
                     <div className={`mt-4 flex gap-2 ${form.style === 'banner' ? '' : 'justify-center'}`}>
-                      <button className="px-4 py-2 bg-primary text-dark-bg text-sm font-semibold rounded-xl">{form.ctaLabel || 'OK'}</button>
+                      <button className="px-4 py-2 bg-primary-solid text-white text-sm font-semibold rounded-xl">{form.ctaLabel || 'OK'}</button>
                       {form.dismissLabel && (
                         <button className="px-4 py-2 bg-dark-surface text-dark-muted text-sm font-semibold rounded-xl">{form.dismissLabel}</button>
                       )}

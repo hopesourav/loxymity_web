@@ -221,14 +221,14 @@ export default function PoiMap({
     const spec = tierSpec(p.tier);
     Lmod.circleMarker([p.lat, p.lng], {
       radius: 11,
-      color: '#F5F3EE',
+      color: '#F5F5F7',
       fill: false,
       weight: 2,
       interactive: false,
     }).addTo(layer);
     Lmod.circle([p.lat, p.lng], {
       radius: spec.effectiveRadius,
-      color: '#F5F3EE',
+      color: '#F5F5F7',
       fill: false,
       weight: 1.5,
       dashArray: '5 5',
@@ -247,7 +247,7 @@ export default function PoiMap({
     const spec = tierSpec(draft.tier);
     Lmod.circle([draft.lat, draft.lng], {
       radius: spec.effectiveRadius,
-      color: '#F5F3EE',
+      color: '#F5F5F7',
       fillColor: spec.color,
       fillOpacity: 0.12,
       weight: 2,
@@ -261,7 +261,7 @@ export default function PoiMap({
         className: '',
         html:
           `<div style="width:18px;height:18px;border-radius:50%;background:${spec.color};` +
-          `border:3px solid #F5F3EE;box-shadow:0 0 0 2px rgba(0,0,0,.5)"></div>`,
+          `border:3px solid #F5F5F7;box-shadow:0 0 0 2px rgba(0,0,0,.5)"></div>`,
         iconSize: [18, 18],
         iconAnchor: [9, 9],
       }),
@@ -283,8 +283,8 @@ export default function PoiMap({
 
     Lmod.circleMarker([probe.lat, probe.lng], {
       radius: 6,
-      color: '#F5F3EE',
-      fillColor: '#0A0C10',
+      color: '#F5F5F7',
+      fillColor: '#0A0A0B',
       fillOpacity: 1,
       weight: 2,
     }).addTo(layer);
@@ -308,7 +308,7 @@ export default function PoiMap({
       if (target) {
         Lmod.polyline(
           [[probe.lat, probe.lng], [target.lat, target.lng]],
-          { color: '#F5F3EE', weight: 2, dashArray: '4 4', interactive: false },
+          { color: '#F5F5F7', weight: 2, dashArray: '4 4', interactive: false },
         ).addTo(layer);
       }
     }
@@ -365,7 +365,7 @@ export default function PoiMap({
         ? labelFor({ name: c.poi_name, tier: c.tier, dist_m: c.dist_m })
         : null;
       const state = c.poi_id === null ? 'none' : named ? 'named' : 'unnamed';
-      const colour = state === 'named' ? '#5C8F6B' : state === 'unnamed' ? '#C08B3E' : '#B5453F';
+      const colour = state === 'named' ? '#1F9E6A' : state === 'unnamed' ? '#E39B12' : '#E5484D';
 
       Lmod.rectangle(
         [[c.lat - halfLat, c.lng - halfLng], [c.lat + halfLat, c.lng + halfLng]],

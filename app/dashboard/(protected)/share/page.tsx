@@ -117,7 +117,7 @@ export default function SharePage() {
             </div>
             <button
               onClick={createShare} disabled={creating}
-              className="ml-auto flex items-center gap-1.5 px-4 py-1.5 bg-primary text-dark-bg text-xs font-bold rounded-lg hover:opacity-90 disabled:opacity-50 transition-opacity"
+              className="ml-auto flex items-center gap-1.5 px-4 py-1.5 bg-primary-solid text-white text-xs font-bold rounded-lg hover:opacity-90 disabled:opacity-50 transition-opacity"
             >
               <IconPlus size={13} />
               {creating ? 'Creating…' : 'Create link'}
@@ -191,7 +191,7 @@ export default function SharePage() {
               <button onClick={() => setRevokeId(null)} className="flex-1 py-2 border border-dark-border rounded-xl text-sm text-dark-muted hover:text-dark-text transition-colors">
                 Cancel
               </button>
-              <button onClick={() => revokeShare(revokeId)} className="flex-1 py-2 bg-brand-danger text-white rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity">
+              <button onClick={() => revokeShare(revokeId)} className="flex-1 py-2 bg-brand-danger-solid text-white rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity">
                 Revoke
               </button>
             </div>

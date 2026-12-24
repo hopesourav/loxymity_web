@@ -12,10 +12,10 @@ function MapBackdrop() {
         backgroundImage: 'linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px)',
         backgroundSize: '22px 22px',
       }} />
-      <div className="absolute top-[41%] left-0 right-0 h-[2px]" style={{ backgroundColor: '#1a1d24' }} />
-      <div className="absolute top-[70%] left-0 right-0 h-[2px]" style={{ backgroundColor: '#1a1d24' }} />
-      <div className="absolute left-[27%] top-0 bottom-0 w-[2px]" style={{ backgroundColor: '#1a1d24' }} />
-      <div className="absolute left-[63%] top-0 bottom-0 w-[2px]" style={{ backgroundColor: '#1a1d24' }} />
+      <div className="absolute top-[41%] left-0 right-0 h-[2px]" style={{ backgroundColor: '#1c1c1e' }} />
+      <div className="absolute top-[70%] left-0 right-0 h-[2px]" style={{ backgroundColor: '#1c1c1e' }} />
+      <div className="absolute left-[27%] top-0 bottom-0 w-[2px]" style={{ backgroundColor: '#1c1c1e' }} />
+      <div className="absolute left-[63%] top-0 bottom-0 w-[2px]" style={{ backgroundColor: '#1c1c1e' }} />
     </>
   );
 }
@@ -30,29 +30,29 @@ function SceneMap() {
           <p className="text-dark-muted text-[10px] leading-tight">4 members · all active</p>
         </div>
         <div className="flex -space-x-2">
-          {[['P', '#7C88FF'], ['A', '#10B981'], ['R', '#F59E0B'], ['M', '#EF4444']].map(([init, col]) => (
-            <div key={init} className="w-6 h-6 rounded-full border border-[#070d19] flex items-center justify-center text-white text-[9px] font-bold" style={{ backgroundColor: col }}>{init}</div>
+          {[['P', '#2F6BFF'], ['A', '#6E45D9'], ['R', '#D9408F'], ['M', '#007F00']].map(([init, col]) => (
+            <div key={init} className="w-6 h-6 rounded-full border border-[#050506] flex items-center justify-center text-white text-[9px] font-bold" style={{ backgroundColor: col }}>{init}</div>
           ))}
         </div>
       </div>
-      <div className="h-[150px] relative overflow-hidden" style={{ backgroundColor: '#0d0f13' }}>
+      <div className="h-[150px] relative overflow-hidden" style={{ backgroundColor: '#0e0e10' }}>
         <MapBackdrop />
         <div className="absolute" style={{ top: '30%', left: '34%' }}>
-          <div className="absolute rounded-full" style={{ width: 28, height: 28, top: -11, left: -11, backgroundColor: 'rgba(124,136,255,0.18)', animation: 'beacon-ring 2.4s ease-out infinite' }} />
-          <div className="w-3.5 h-3.5 rounded-full border-2 border-white/25" style={{ backgroundColor: '#7C88FF' }} />
+          <div className="absolute rounded-full" style={{ width: 28, height: 28, top: -11, left: -11, backgroundColor: 'rgba(76,143,254,0.18)', animation: 'beacon-ring 2.4s ease-out infinite' }} />
+          <div className="w-3.5 h-3.5 rounded-full border-2 border-white/25" style={{ backgroundColor: '#2F6BFF' }} />
         </div>
-        <div className="absolute w-3 h-3 rounded-full" style={{ top: '58%', left: '61%', backgroundColor: '#10B981' }} />
-        <div className="absolute w-3 h-3 rounded-full" style={{ top: '39%', left: '15%', backgroundColor: '#F59E0B' }} />
-        <div className="absolute text-[8px] text-dark-muted rounded-md px-1.5 py-0.5" style={{ top: '15%', left: '37%', backgroundColor: 'rgba(20,23,29,0.88)', border: '1px solid rgba(38,43,51,0.6)' }}>Home</div>
+        <div className="absolute w-3 h-3 rounded-full" style={{ top: '58%', left: '61%', backgroundColor: '#6E45D9' }} />
+        <div className="absolute w-3 h-3 rounded-full" style={{ top: '39%', left: '15%', backgroundColor: '#D9408F' }} />
+        <div className="absolute text-[8px] text-dark-muted rounded-md px-1.5 py-0.5" style={{ top: '15%', left: '37%', backgroundColor: 'rgba(22,22,24,0.88)', border: '1px solid rgba(48,48,50,0.6)' }}>Home</div>
       </div>
       <div className="flex flex-col gap-1.5 px-3 py-3 flex-1">
         {[
-          { name: 'Priya', place: 'Home', time: 'Just now', color: '#7C88FF', bat: 82 },
-          { name: 'Ananya', place: 'Office', time: '3 min ago', color: '#10B981', bat: 61 },
-          { name: 'Rohan', place: 'School', time: '7 min ago', color: '#F59E0B', bat: 34 },
+          { name: 'Priya', place: 'Home', time: 'Just now', color: '#2F6BFF', bat: 82 },
+          { name: 'Ananya', place: 'Office', time: '3 min ago', color: '#6E45D9', bat: 61 },
+          { name: 'Rohan', place: 'School', time: '7 min ago', color: '#D9408F', bat: 34 },
         ].map((m) => {
-          const bc = m.bat > 50 ? '#10B981' : m.bat > 20 ? '#F59E0B' : '#EF4444';
-          const bb = m.bat > 50 ? 'rgba(16,185,129,0.12)' : m.bat > 20 ? 'rgba(245,158,11,0.12)' : 'rgba(239,68,68,0.12)';
+          const bc = m.bat > 50 ? '#1F9E6A' : m.bat > 20 ? '#E39B12' : '#E5484D';
+          const bb = m.bat > 50 ? 'rgba(31,158,106,0.12)' : m.bat > 20 ? 'rgba(227,155,18,0.12)' : 'rgba(229,72,77,0.12)';
           return (
             <div key={m.name} className="bg-dark-surface rounded-xl px-3 py-2 flex items-center gap-2.5">
               <div className="w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-bold" style={{ backgroundColor: m.color }}>{m.name[0]}</div>
@@ -61,7 +61,7 @@ function SceneMap() {
                 <p className="text-dark-muted text-[10px] leading-tight">{m.place}</p>
               </div>
               <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-full" style={{ color: bc, backgroundColor: bb }}>{m.bat}%</span>
-              <p className="text-[9px]" style={{ color: '#5A5F68' }}>{m.time}</p>
+              <p className="text-[9px]" style={{ color: '#8E8E93' }}>{m.time}</p>
             </div>
           );
         })}
@@ -74,27 +74,27 @@ function SceneMap() {
 function SceneSos() {
   return (
     <div className="flex flex-col h-full">
-      <div className="h-[150px] relative overflow-hidden" style={{ backgroundColor: '#0d0f13' }}>
+      <div className="h-[150px] relative overflow-hidden" style={{ backgroundColor: '#0e0e10' }}>
         <MapBackdrop />
         <div className="absolute" style={{ top: '46%', left: '50%' }}>
-          <div className="absolute rounded-full" style={{ width: 48, height: 48, top: -24, left: -24, backgroundColor: 'rgba(239,68,68,0.22)', animation: 'beacon-ring 1.8s ease-out infinite' }} />
-          <div className="absolute rounded-full" style={{ width: 30, height: 30, top: -15, left: -15, backgroundColor: 'rgba(239,68,68,0.3)', animation: 'beacon-ring 1.8s ease-out infinite', animationDelay: '0.6s' }} />
-          <div className="w-4 h-4 rounded-full border-2 border-white/40 flex items-center justify-center -ml-2 -mt-2" style={{ backgroundColor: '#EF4444' }} />
+          <div className="absolute rounded-full" style={{ width: 48, height: 48, top: -24, left: -24, backgroundColor: 'rgba(229,72,77,0.22)', animation: 'beacon-ring 1.8s ease-out infinite' }} />
+          <div className="absolute rounded-full" style={{ width: 30, height: 30, top: -15, left: -15, backgroundColor: 'rgba(229,72,77,0.3)', animation: 'beacon-ring 1.8s ease-out infinite', animationDelay: '0.6s' }} />
+          <div className="w-4 h-4 rounded-full border-2 border-white/40 flex items-center justify-center -ml-2 -mt-2" style={{ backgroundColor: '#E5484D' }} />
         </div>
       </div>
       <div className="flex-1 px-3 py-3 flex flex-col gap-2">
-        <div className="rounded-xl px-3 py-3" style={{ backgroundColor: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.35)' }}>
+        <div className="rounded-xl px-3 py-3" style={{ backgroundColor: 'rgba(229,72,77,0.1)', border: '1px solid rgba(229,72,77,0.35)' }}>
           <div className="flex items-center gap-2 mb-1.5">
-            <div className="w-6 h-6 rounded-full flex items-center justify-center" style={{ backgroundColor: '#EF4444' }}>
+            <div className="w-6 h-6 rounded-full flex items-center justify-center" style={{ backgroundColor: '#E5484D' }}>
               <svg className="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
             </div>
             <div>
-              <p className="text-[11px] font-bold" style={{ color: '#FCA5A5' }}>SOS · Rohan needs help</p>
+              <p className="text-[11px] font-bold" style={{ color: '#FD8683' }}>SOS · Rohan needs help</p>
               <p className="text-dark-muted text-[9px]">Elgin Road · 12 sec ago</p>
             </div>
           </div>
           <div className="flex gap-1.5">
-            <div className="flex-1 text-center text-[10px] font-bold text-white rounded-lg py-1.5" style={{ backgroundColor: '#DC2626' }}>On my way</div>
+            <div className="flex-1 text-center text-[10px] font-bold text-white rounded-lg py-1.5" style={{ backgroundColor: '#D4363F' }}>On my way</div>
             <div className="flex-1 text-center text-[10px] font-semibold text-dark-text rounded-lg py-1.5 bg-dark-surface border border-dark-border">Call</div>
           </div>
         </div>
@@ -108,19 +108,19 @@ function SceneSos() {
 function SceneGeofence() {
   return (
     <div className="flex flex-col h-full">
-      <div className="h-[150px] relative overflow-hidden" style={{ backgroundColor: '#0d0f13' }}>
+      <div className="h-[150px] relative overflow-hidden" style={{ backgroundColor: '#0e0e10' }}>
         <MapBackdrop />
-        <div className="absolute rounded-full" style={{ width: 74, height: 74, top: '26%', left: '42%', border: '1.5px dashed rgba(95,130,165,0.5)', backgroundColor: 'rgba(95,130,165,0.08)' }} />
+        <div className="absolute rounded-full" style={{ width: 74, height: 74, top: '26%', left: '42%', border: '1.5px dashed rgba(20,160,180,0.5)', backgroundColor: 'rgba(20,160,180,0.08)' }} />
         <div className="absolute" style={{ top: '46%', left: '55%' }}>
-          <div className="absolute rounded-full" style={{ width: 26, height: 26, top: -11, left: -11, backgroundColor: 'rgba(16,185,129,0.2)', animation: 'beacon-ring 2.4s ease-out infinite' }} />
-          <div className="w-3.5 h-3.5 rounded-full border-2 border-white/25" style={{ backgroundColor: '#10B981' }} />
+          <div className="absolute rounded-full" style={{ width: 26, height: 26, top: -11, left: -11, backgroundColor: 'rgba(31,158,106,0.2)', animation: 'beacon-ring 2.4s ease-out infinite' }} />
+          <div className="w-3.5 h-3.5 rounded-full border-2 border-white/25" style={{ backgroundColor: '#1F9E6A' }} />
         </div>
-        <div className="absolute text-[8px] text-accent-cyan rounded-md px-1.5 py-0.5" style={{ top: '20%', left: '40%', backgroundColor: 'rgba(20,23,29,0.9)', border: '1px solid rgba(95,130,165,0.4)' }}>School</div>
+        <div className="absolute text-[8px] text-accent-cyan rounded-md px-1.5 py-0.5" style={{ top: '20%', left: '40%', backgroundColor: 'rgba(22,22,24,0.9)', border: '1px solid rgba(20,160,180,0.4)' }}>School</div>
       </div>
       <div className="flex-1 px-3 py-3 flex flex-col gap-2">
         <div className="rounded-xl px-3 py-2.5 flex items-center gap-2.5 bg-dark-surface border border-dark-border">
-          <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(16,185,129,0.14)' }}>
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="#10B981" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75" /></svg>
+          <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(31,158,106,0.14)' }}>
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="#1F9E6A" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75" /></svg>
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-dark-text text-[11px] font-semibold leading-tight">Rohan arrived at School</p>
@@ -128,8 +128,8 @@ function SceneGeofence() {
           </div>
         </div>
         <div className="rounded-xl px-3 py-2.5 flex items-center gap-2.5 bg-dark-surface border border-dark-border opacity-70">
-          <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(124,136,255,0.14)' }}>
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="#7C88FF" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M9 6.75V15m6-6v8.25" /></svg>
+          <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(76,143,254,0.14)' }}>
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="#4C8FFE" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M9 6.75V15m6-6v8.25" /></svg>
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-dark-text text-[11px] font-semibold leading-tight">Ananya left Office</p>
@@ -144,10 +144,10 @@ function SceneGeofence() {
 /* ── Scene 4: Activity feed ────────────────────────────────────── */
 function SceneActivity() {
   const rows = [
-    { c: '#10B981', t: 'Ananya: “Arrived safely”', s: 'Just now', p: 'M9 12.75L11.25 15 15 9.75' },
-    { c: '#8C97FF', t: 'Priya is driving home · ETA 18 min', s: '5:02 PM', p: 'M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375' },
-    { c: '#5F82A5', t: 'Rohan arrived at School', s: '3:24 PM', p: 'M15 10.5a3 3 0 11-6 0 3 3 0 016 0z' },
-    { c: '#F59E0B', t: 'Rohan’s battery is low (15%)', s: '1:48 PM', p: 'M21 10.5h.375c.621 0 1.125.504 1.125 1.125v2.25' },
+    { c: '#1F9E6A', t: 'Ananya: “Arrived safely”', s: 'Just now', p: 'M9 12.75L11.25 15 15 9.75' },
+    { c: '#67A0FE', t: 'Priya is driving home · ETA 18 min', s: '5:02 PM', p: 'M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375' },
+    { c: '#14A0B4', t: 'Rohan arrived at School', s: '3:24 PM', p: 'M15 10.5a3 3 0 11-6 0 3 3 0 016 0z' },
+    { c: '#E39B12', t: 'Rohan’s battery is low (15%)', s: '1:48 PM', p: 'M21 10.5h.375c.621 0 1.125.504 1.125 1.125v2.25' },
   ];
   return (
     <div className="flex flex-col h-full">
@@ -162,7 +162,7 @@ function SceneActivity() {
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke={r.c} strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d={r.p} /></svg>
             </div>
             <p className="flex-1 min-w-0 text-dark-text text-[10px] font-medium leading-snug truncate">{r.t}</p>
-            <p className="text-[9px] flex-shrink-0" style={{ color: '#5A5F68' }}>{r.s}</p>
+            <p className="text-[9px] flex-shrink-0" style={{ color: '#8E8E93' }}>{r.s}</p>
           </div>
         ))}
       </div>
@@ -205,7 +205,7 @@ export function HeroPhoneCarousel() {
         <div className="absolute -inset-8 bg-primary/8 blur-3xl rounded-full" />
         {/* Chassis */}
         <div className="relative bg-dark-surface rounded-[3rem] p-[3px] ring-1 ring-dark-border shadow-2xl" style={{ boxShadow: '0 32px 80px rgba(0,0,0,0.45)' }}>
-          <div className="bg-[#070d19] rounded-[2.8rem] overflow-hidden">
+          <div className="bg-[#050506] rounded-[2.8rem] overflow-hidden">
             {/* Status bar */}
             <div className="h-9 flex items-center justify-between px-5 pt-2">
               <span className="text-dark-text text-[10px] font-semibold">9:41</span>
@@ -237,8 +237,8 @@ export function HeroPhoneCarousel() {
             <div className="h-12 border-t border-dark-border flex items-center justify-around px-3 pb-1">
               <svg className="w-[17px] h-[17px] text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M9 6.75V15m6-6v8.25M3 17.25V6.75a1.125 1.125 0 01.622-1.06l4.125-2.063a1.125 1.125 0 011.006 0l4.5 2.25a1.125 1.125 0 001.006 0l4.125-2.063A1.125 1.125 0 0121 4.813V15.5a1.125 1.125 0 01-.622 1.06l-4.125 2.063a1.125 1.125 0 01-1.006 0l-4.5-2.25a1.125 1.125 0 00-1.006 0L3.622 18.44" /></svg>
               <svg className="w-[17px] h-[17px] text-dark-border" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12" /></svg>
-              <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(239,68,68,0.12)', border: '1px solid rgba(239,68,68,0.22)' }}>
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="#EF4444" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
+              <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(229,72,77,0.12)', border: '1px solid rgba(229,72,77,0.22)' }}>
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="#E5484D" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
               </div>
               <svg className="w-[17px] h-[17px] text-dark-border" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" /></svg>
               <svg className="w-[17px] h-[17px] text-dark-border" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>

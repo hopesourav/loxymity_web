@@ -84,7 +84,7 @@ export default function BusinessPage() {
             Loxymity is location sharing that people choose and control: shared by the person, for their safety.
             Never sold, no ads.
           </p>
-          <a href="#enquiry" className="inline-block mt-8 bg-primary hover:bg-primary-dark text-dark-bg font-semibold px-8 py-3.5 rounded-full transition-colors">
+          <a href="#enquiry" className="inline-block mt-8 bg-primary-solid hover:bg-primary-dark text-white font-semibold px-8 py-3.5 rounded-full transition-colors">
             Talk to us
           </a>
         </div>

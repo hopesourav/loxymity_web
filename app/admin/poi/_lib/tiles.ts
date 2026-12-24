@@ -38,7 +38,7 @@ export const DENSITY_BANDS: readonly { min: number; opacity: number; label: stri
 ];
 
 /** tailwind accent.cyan — Leaflet needs a literal, like poiTiers.ts's tier colours. */
-export const TILE_HUE = '#5F82A5';
+export const TILE_HUE = '#14A0B4';
 
 export function densityOpacity(n: number): number {
   let out = DENSITY_BANDS[0].opacity;

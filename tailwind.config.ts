@@ -8,39 +8,44 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Brand palette (2026-10-25 rebrand, "Loxymity." wordmark + "Loxy." icon):
-        // midnight navy base, ivory type, and the indigo of the logo's dot as the one accent.
-        // Buttons keep dark text on `primary` (6.4:1), links keep `text-primary` on navy (6.4:1).
-        // The old palette was black + gold (#C9A227).
-        primary: '#7C88FF',
-        'primary-dark': '#6371F5',
+        // Brand palette — "Graphite & Cobalt" (2026-12-24), the app's scheme
+        // (src/lib/palette.ts + theme.ts dark mode in the app repo): near-black graphite
+        // surfaces, paper-white type, and ONE cobalt.
+        //   primary        = palette.primaryOnDark: cobalt for text, links, rings and dots on
+        //                    graphite (6.3:1 on dark.bg).
+        //   primary-solid  = palette.primarySolid: filled buttons, always with WHITE text (5.3:1).
+        //   primary-dark   = the filled button's hover (white text 6.7:1).
+        //   primary-soft   = a lighter cobalt for small labels (eyebrows, chips).
+        // Before 2026-12-24: indigo #7C88FF on midnight navy (and gold #C9A227 before that).
+        primary: '#4C8FFE',
+        'primary-solid': '#0B63E5',
+        'primary-dark': '#0A55C4',
+        'primary-soft': '#67A0FE',
         accent: {
-          cyan:   '#5F82A5',
-          orange: '#8B5E34',
-          gold:   '#B9C1FF', // key kept for existing classes; now a pale indigo, not gold
+          cyan:   '#14A0B4', // the app's place colour (palette.place)
+          orange: '#9A6A19', // palette.warningSolid
+          gold:   '#B8D3FC', // key kept for existing classes: a pale cobalt, not gold
         },
         dark: {
-          bg:      '#080A1C',
-          surface: '#11142A',
-          border:  '#252A47',
-          text:    '#F5F3EE',
-          muted:   '#A3A8C3',
+          bg:      '#0A0A0B',
+          surface: '#161618',
+          border:  '#303032',
+          text:    '#F5F5F7',
+          muted:   '#A3A3A5',
         },
+        // Text, dots and 10 % tints. A filled control with white text uses `*-solid`.
         brand: {
-          success: '#5C8F6B',
-          danger:  '#B5453F',
-          warning: '#C08B3E',
+          success: '#1F9E6A',
+          danger:  '#E5484D',
+          warning: '#E39B12',
+          'danger-solid': '#D4363F', // white text 4.8:1
         },
-        // The app's own semantic hues (src/lib/palette.ts in the app repo), used by the public
-        // pages so the site and the phone speak the same colour language. Text/icon use only —
-        // white text on these fails 4.5:1; `brand.*` above stays for the dashboard and admin.
+        // The app's semantic hues (palette.success / danger / warning). Text/icon use only.
         status: {
-          ok:   '#10B981',
-          sos:  '#EF4444',
-          warn: '#F59E0B',
+          ok:   '#1F9E6A',
+          sos:  '#E5484D',
+          warn: '#E39B12',
         },
-        // The app's brand-coloured text on dark surfaces (palette.primaryOnDark).
-        'primary-soft': '#8C97FF',
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],

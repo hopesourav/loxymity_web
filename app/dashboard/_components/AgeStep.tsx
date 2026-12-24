@@ -34,7 +34,7 @@ export function AgeStep({ onAnswer, busy }: { onAnswer: (band: ConsentBand) => v
         type="button"
         disabled={!band || busy}
         onClick={() => band && onAnswer(band)}
-        className="w-full bg-primary hover:opacity-90 disabled:opacity-50 text-dark-bg font-semibold py-2.5 rounded-xl text-sm transition-opacity"
+        className="w-full bg-primary-solid hover:opacity-90 disabled:opacity-50 text-white font-semibold py-2.5 rounded-xl text-sm transition-opacity"
       >
         Continue
       </button>

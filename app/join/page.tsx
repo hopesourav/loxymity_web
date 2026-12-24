@@ -87,7 +87,7 @@ export default function JoinPage() {
         {code && (
           <a
             href={`loxymity://join?code=${encodeURIComponent(code)}`}
-            className="w-full rounded-full bg-primary py-3.5 text-[15px] font-semibold text-dark-bg transition-colors hover:bg-primary-dark"
+            className="w-full rounded-full bg-primary-solid py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-primary-dark"
           >
             Open in Loxymity
           </a>

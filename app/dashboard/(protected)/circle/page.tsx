@@ -221,7 +221,7 @@ export default function CirclePage() {
                 {isAdmin && (
                   <button
                     onClick={createInvite} disabled={inviteLoading}
-                    className="px-3 py-1 bg-primary text-dark-bg rounded-lg text-xs font-semibold hover:opacity-90 disabled:opacity-50 transition-opacity"
+                    className="px-3 py-1 bg-primary-solid text-white rounded-lg text-xs font-semibold hover:opacity-90 disabled:opacity-50 transition-opacity"
                   >
                     {inviteLoading ? 'Creating…' : 'Create link'}
                   </button>
@@ -283,7 +283,7 @@ export default function CirclePage() {
               <button onClick={() => setRemoveId(null)} className="flex-1 py-2 border border-dark-border rounded-xl text-sm text-dark-muted hover:text-dark-text transition-colors">
                 Cancel
               </button>
-              <button onClick={() => removeMember(removeId)} disabled={removing} className="flex-1 py-2 bg-brand-danger text-white rounded-xl text-sm font-semibold hover:opacity-90 disabled:opacity-50 transition-opacity">
+              <button onClick={() => removeMember(removeId)} disabled={removing} className="flex-1 py-2 bg-brand-danger-solid text-white rounded-xl text-sm font-semibold hover:opacity-90 disabled:opacity-50 transition-opacity">
                 {removing ? 'Removing…' : 'Remove'}
               </button>
             </div>

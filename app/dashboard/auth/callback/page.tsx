@@ -72,7 +72,7 @@ export default function AuthCallbackPage() {
           <p className="text-sm text-dark-text">{failure}</p>
           <a
             href="/dashboard/login/"
-            className="block w-full bg-primary hover:opacity-90 text-dark-bg font-semibold py-2.5 rounded-xl text-sm transition-opacity"
+            className="block w-full bg-primary-solid hover:opacity-90 text-white font-semibold py-2.5 rounded-xl text-sm transition-opacity"
           >
             Back to sign in
           </a>

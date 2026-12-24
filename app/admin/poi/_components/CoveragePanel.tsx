@@ -124,14 +124,14 @@ export default function CoveragePanel({ supabase, bbox, scan, onScan, tiles, onT
           step={2}
           value={n}
           onChange={(e) => setN(Number(e.target.value))}
-          className="w-full accent-[#7C88FF]"
+          className="w-full accent-[#4C8FFE]"
         />
       </div>
 
       <button
         onClick={run}
         disabled={busy || !bbox}
-        className="w-full bg-primary hover:bg-primary-dark text-dark-bg font-bold py-2.5 rounded-xl text-sm disabled:opacity-40"
+        className="w-full bg-primary-solid hover:bg-primary-dark text-white font-bold py-2.5 rounded-xl text-sm disabled:opacity-40"
       >
         {busy ? 'Scanning…' : 'Scan this area'}
       </button>
@@ -154,21 +154,21 @@ export default function CoveragePanel({ supabase, bbox, scan, onScan, tiles, onT
       {counts && (
         <div className="space-y-2">
           <Bar
-            colour="#5C8F6B"
+            colour="#1F9E6A"
             label="Named"
             n={counts.named}
             pct={pct(counts.named)}
             note="A stop here gets a place name."
           />
           <Bar
-            colour="#C08B3E"
+            colour="#E39B12"
             label="Matched, no label"
             n={counts.unnamed}
             pct={pct(counts.unnamed)}
             note="Tier 4 matched past 1 km. The fall-through stopped, then labelFor() threw it away — the stop shows nothing."
           />
           <Bar
-            colour="#B5453F"
+            colour="#E5484D"
             label="No match"
             n={counts.none}
             pct={pct(counts.none)}

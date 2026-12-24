@@ -16,7 +16,7 @@ export function PlanPicker({ value, onChange, minCircles = 1 }: {
 }) {
   const paid = PLAN_CARDS.filter((p) => p.id !== null);
   const pill = (on: boolean) => `px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
-    on ? 'bg-primary text-dark-bg' : 'text-dark-muted hover:text-dark-text'
+    on ? 'bg-primary-solid text-white' : 'text-dark-muted hover:text-dark-text'
   }`;
 
   return (

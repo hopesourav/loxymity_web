@@ -61,8 +61,8 @@ export default function PickMap({ point, onPick }: Props) {
         title: 'The place',
         icon: L.divIcon({
           className: '',
-          html: '<div style="width:20px;height:20px;border-radius:50%;background:#7C88FF;'
-            + 'border:3px solid #F5F3EE;box-shadow:0 0 0 2px rgba(0,0,0,.5)"></div>',
+          html: '<div style="width:20px;height:20px;border-radius:50%;background:#4C8FFE;'
+            + 'border:3px solid #F5F5F7;box-shadow:0 0 0 2px rgba(0,0,0,.5)"></div>',
           iconSize: [20, 20],
           iconAnchor: [10, 10],
         }),

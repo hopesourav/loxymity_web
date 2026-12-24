@@ -47,7 +47,7 @@ export function SiteNav({ back = false }: { back?: boolean }) {
           )}
           <a
             href="/#download"
-            className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-dark-bg transition-colors hover:bg-primary-dark sm:px-5"
+            className="rounded-full bg-primary-solid px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-dark sm:px-5"
           >
             Get the app
           </a>

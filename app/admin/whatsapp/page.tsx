@@ -489,7 +489,7 @@ export default function WhatsAppPage() {
                         <button
                           onClick={() => reply(m)}
                           disabled={busyId !== null || !(drafts[m.id] ?? '').trim()}
-                          className="px-3 py-1.5 bg-primary text-dark-bg text-xs font-semibold rounded-xl hover:opacity-90 disabled:opacity-40"
+                          className="px-3 py-1.5 bg-primary-solid text-white text-xs font-semibold rounded-xl hover:opacity-90 disabled:opacity-40"
                         >
                           {busy ? 'Sending…' : 'Send reply'}
                         </button>
