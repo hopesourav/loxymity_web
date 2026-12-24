@@ -452,11 +452,12 @@ export default function PrivacyPolicy() {
             recognise who is being asked about, the names of the people who said yes are sent to Amazon while the
             Echo listens for a question. If you send an SOS, it says that someone in the circle needs help, uses
             your name only if you said yes for that circle, and never says where you are. Anyone near that Echo can
-            hear what it says, and Amazon may keep it in its owner&rsquo;s voice history. It says nothing about you
-            while you use Private location, are in ghost mode, have paused sharing or hide your location from that
-            circle; with approximate location on it gives only your area and no place alerts. It never speaks about
-            anyone under 18. The person who connected an Echo can also be included on their own Echo (on unless
-            they turn it off), so it can say their own arrivals and where they are.
+            hear what it says, and Amazon may keep it in its owner&rsquo;s voice history. Other than an SOS, it says
+            nothing about you while you use Private location, are in ghost mode, have paused sharing or hide your
+            location from that circle; with approximate location on it gives only your area and no place alerts. It
+            never names anyone under 18 and says nothing else about them. The person who connected an Echo can also
+            be included on their own Echo (on unless they turn it off), so it can say their own arrivals and where
+            they are.
           </p>
         </Sub>
         <Sub title="4.4 Your profile photo">
