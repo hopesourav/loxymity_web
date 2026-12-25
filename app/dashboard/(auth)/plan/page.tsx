@@ -423,7 +423,7 @@ export default function PlanPage() {
 
       <p className="text-center space-x-4">
         <a href="/dashboard/" className="text-xs text-dark-muted hover:text-dark-text">Dashboard</a>
-        <button type="button" onClick={async () => { await supabase.auth.signOut(); window.location.href = '/dashboard/login/'; }}
+        <button type="button" onClick={async () => { await supabase.auth.signOut({ scope: 'local' }); window.location.href = '/dashboard/login/'; }}
           className="text-xs text-dark-muted hover:text-brand-danger">Sign out</button>
         <a href="mailto:support@loxymity.com" className="text-xs text-dark-muted hover:text-dark-text">Contact support</a>
       </p>

@@ -42,7 +42,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       .single();
 
     if (!profile?.is_admin) {
-      await supabase.auth.signOut();
+      // 'local' = this browser only. The default ('global') ends every session of the account, phones included,
+      // and each phone is then signed out when its 7-day token runs out.
+      await supabase.auth.signOut({ scope: 'local' });
       setAuthState('not_admin');
       return;
     }
@@ -118,7 +120,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   async function signOut() {
-    await supabase.auth.signOut();
+    // 'local' = this browser only. The default ('global') ends every session of the account, phones included,
+    // and each phone is then signed out when its 7-day token runs out.
+    await supabase.auth.signOut({ scope: 'local' });
     setAuthState('unauthenticated');
     setUserId('');
   }

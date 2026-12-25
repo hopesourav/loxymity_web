@@ -60,7 +60,9 @@ export default function Sidebar({ open, onClose }: Props) {
   const nav = alexaNav ? [...NAV.slice(0, -1), ALEXA_NAV, NAV[NAV.length - 1]] : NAV;
 
   async function signOut() {
-    await supabase.auth.signOut();
+    // 'local' = this browser only. The default ('global') ends every session of the account, phones included,
+    // and each phone is then signed out when its 7-day token runs out.
+    await supabase.auth.signOut({ scope: 'local' });
     window.location.href = '/dashboard/login/';
   }
 

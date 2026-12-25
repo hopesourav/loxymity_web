@@ -180,7 +180,7 @@ function ReportForm({ email }: { email: string | null }) {
     <form onSubmit={send} className="space-y-6">
       <div className="flex items-center justify-between gap-3 text-xs text-dark-muted">
         <span>Signed in{email ? ` as ${email}` : ''}</span>
-        <button type="button" onClick={() => supabase.auth.signOut()} className="underline hover:text-dark-text">Sign out</button>
+        <button type="button" onClick={() => supabase.auth.signOut({ scope: 'local' })} className="underline hover:text-dark-text">Sign out</button>
       </div>
 
       <fieldset className="space-y-2">
