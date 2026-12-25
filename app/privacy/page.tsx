@@ -217,6 +217,17 @@ export default function PrivacyPolicy() {
               check how often we are right.
             </li>
             <li>
+              <strong>Care alert record:</strong> when your phone stopped reporting and its battery level then,
+              when you and the members of your main circle were told (and which members), any reminders, and
+              when your phone reported again — so the right people are told once, and told again when you are
+              back (section 4.1).
+            </li>
+            <li>
+              <strong>Statuses:</strong> &ldquo;I&rsquo;ll be offline until…&rdquo; that you set, or &ldquo;No
+              signal until…&rdquo; or &ldquo;I spoke to them&rdquo; that a member of your main circle set about
+              you — who set it, and until when.
+            </li>
+            <li>
               <strong>Location requests (iPhone):</strong> each time we ask your iPhone for its location — why (a
               member opened your card, or your phone had been quiet), which member asked, and whether your phone
               answered.
@@ -374,7 +385,7 @@ export default function PrivacyPolicy() {
           rows={[
             ['Running the Service you asked for', 'Sharing your location with your circles, history, places and alerts, driving reports, messages, calls, trips, flights, share links, backups, integrations you link', 'Your consent (DPDP Act s.6); performing our contract with you (GDPR Art. 6(1)(b))'],
             ['Spoken alerts on an Echo (Alexa)', 'Saying a circle member’s arrivals, departures and whereabouts on another member’s Echo, and answering questions about them', 'The consent of the person spoken about, given for each circle and withdrawable at any time (DPDP Act s.6; GDPR Art. 6(1)(a)); for the person who connects the Echo, performing our contract with them (GDPR Art. 6(1)(b))'],
-            ['Safety and emergencies', 'SOS, crash and fall alerts, re-alerting a circle, emergency-hour calls', 'Consent; and, in an emergency, a legitimate use to respond to a threat to life or health (DPDP Act s.7); vital interests (GDPR Art. 6(1)(d))'],
+            ['Safety and emergencies', 'SOS, crash and fall alerts, Care alerts when a phone stops reporting, re-alerting a circle, emergency-hour calls', 'Consent; and, in an emergency, a legitimate use to respond to a threat to life or health (DPDP Act s.7); vital interests (GDPR Art. 6(1)(d))'],
             ['Keeping it working and secure', 'Diagnostics, crash reports, abuse prevention, fraud and plan-limit checks', 'Consent given when you accept this policy (DPDP Act); legitimate interests (GDPR Art. 6(1)(f))'],
             ['Billing', 'Plans, trials, renewals, referral rewards, partner codes and paying partners their share', 'Contract; legal obligations (tax and accounting); for paying partners, our legitimate interest in paying them correctly (GDPR Art. 6(1)(f))'],
             ['Improving sign-up', 'Optional usage statistics; anonymous sign-up diagnostics', 'Consent; the diagnostics are anonymous'],
@@ -411,10 +422,16 @@ export default function PrivacyPolicy() {
               for its location (&ldquo;Not answering&rdquo;), for the same reason;
             </li>
             <li>
-              a notification if your phone seems to have switched off with a flat battery — its last report was at
-              5% or less, not charging, and nothing followed — giving that battery level and when it last reported,
-              and another when it reports again. Members who turned off battery alerts are not told, except the
-              members of a circle where you have an open SOS;
+              <strong>Care alerts</strong>, if they are in your main circle (below): a quiet notice when your
+              battery is at 15% or less; a notification if your phone has not reported for 1 hour 30 minutes
+              (&ldquo;Haven&rsquo;t heard from …&rdquo;), saying when it last reported; a notification if it seems
+              to have switched off with a flat battery — its last report was at 5% or less, not charging, and
+              nothing followed — giving that battery level; reminders 3, 6, 12, 24, 48 and 72 hours after its last
+              report while it stays quiet; and a notification when it reports again. If a plan of yours is due at
+              the time, the notification may also give the plan&rsquo;s place and time, to members who can see that
+              plan. Members who were told may also see a Lock Screen card counting the time since your last report.
+              Members who turned off Care alerts (&ldquo;Low battery&rdquo; in older versions of the app) are not
+              told;
             </li>
             <li>your arrivals at and departures from places, and your schedule checks;</li>
             <li>
@@ -440,6 +457,21 @@ export default function PrivacyPolicy() {
           <p>
             On iPhone, a member who opens your card may cause your phone to be asked for a fresh location (section
             2.2); the location it sends is shared like any other update.
+          </p>
+          <p>
+            <strong>Your main circle</strong> is the circle your SOS goes to, which you choose in the app; until you
+            choose one, Care alerts go to your only, or oldest, permanent circle. After an hour without a report we
+            first send a notice to your own phone. A &ldquo;Haven&rsquo;t heard&rdquo; notification and the
+            reminders wait during each member&rsquo;s night (10 PM to 7 AM in their time zone) and are sent at 7 AM
+            if your phone is still quiet. No Care alert is sent about you while you have paused sharing, are in
+            Ghost mode, do not share with or are hidden from your main circle, allow location only while the app is
+            open, are on a flight you track, or have said you will be offline (&ldquo;I&rsquo;ll be offline
+            until…&rdquo;, Settings → Location sharing). A member of your main circle can say they know why your
+            phone is quiet — &ldquo;No signal until…&rdquo; (up to 72 hours) or &ldquo;I spoke to them&rdquo;
+            (until your phone reports, at most 24 hours); alerts about you then stop for everyone, and the other
+            members are told who said it. If you have an open SOS and your phone stops reporting for 15 minutes,
+            every member of that SOS&rsquo;s circle is told, at any hour, and their SOS Lock Screen card shows when
+            your phone stopped updating. When your phone reports again, you are told which circle was told.
           </p>
           <p>
             If you pause sharing, your phone stops sending new locations; members still see the last
@@ -518,9 +550,9 @@ export default function PrivacyPolicy() {
         </Sub>
         <Sub title="4.7 Anyone who can see your phone">
           <p>
-            Notifications, and Lock Screen cards for trips, Live mode and SOS, can show names, places, battery
-            and SOS messages on a locked phone, where anyone holding it can read them. You can hide the details
-            or turn them off in Settings → Notifications.
+            Notifications, and Lock Screen cards for trips, Live mode, SOS and Care alerts, can show names,
+            places, battery, how long ago a phone last reported and SOS messages on a locked phone, where anyone
+            holding it can read them. You can hide the details or turn them off in Settings → Notifications.
           </p>
         </Sub>
         <Sub title="4.8 A partner whose code you used">
@@ -562,7 +594,7 @@ export default function PrivacyPolicy() {
             ['Resend', 'Sending our emails: sign-in codes and account-deletion notices', 'Your email address and the content of the email'],
             ['Cloudflare', 'R2 storage (location history in its Asia-Pacific region); hosting of loxymity.com; Turnstile checks on website forms', 'Your location history once it is more than three days old, encrypted with a key that stays in our database; encrypted Vault backups and call recordings made before recording was switched off; website visitors’ IP addresses and, for Turnstile, technical information about their browser'],
             ['Agora', 'Voice and video calls (and call recording, which is switched off)', 'Call audio and video, call participants'],
-            ['Expo, Google Firebase Cloud Messaging, Apple Push Notification service', 'Delivering notifications', 'Push tokens and notification text — which can include names, place names, battery level and SOS messages; for a location request to an iPhone (section 2.2), Apple receives only the phone’s location-request token and a request number'],
+            ['Expo, Google Firebase Cloud Messaging, Apple Push Notification service', 'Delivering notifications', 'Push tokens, and the text of notifications and Lock Screen cards — which can include names, place names, battery level, how long ago a phone last reported and SOS messages; for a location request to an iPhone (section 2.2), Apple receives only the phone’s location-request token and a request number'],
             ['Google Firebase Crashlytics', 'Crash reporting', 'Device and app details, an installation identifier, recent diagnostic messages and, once signed in, your account ID'],
             ['Google Maps Platform', 'Maps on Android, Street View, directions, address and place search, place names', 'Map viewport; through our server, a trip’s start and end points, addresses or places you search for, and the coordinates for Street View'],
             ['Google (YouTube)', 'Playing our videos on loxymity.com — only when you press play', 'Your IP address and technical information about your browser; YouTube may set its own cookies'],
@@ -624,6 +656,9 @@ export default function PrivacyPolicy() {
             ['Phone-off records (section 2.3)', '90 days.'],
             ['Plan alerts (section 2.3)', '90 days.'],
             ['Your Home, your usual night place and a circle’s Home', 'Until it is changed or removed. Your Home in a circle is also deleted when you leave that circle; a circle’s Home when the circle is deleted. Deleted with your account.'],
+            ['Care alert records (section 2.3), including the record that an SOS’s circle was told your phone stopped updating', '90 days.'],
+            ['Statuses (“offline until”, “no signal until”, “I spoke to them”)', 'Until your phone reports again or the time ends; deleted within a day after that.'],
+            ['The note that a low-battery notice was sent', 'Until your battery recovers, at most 30 days.'],
             ['Location requests to an iPhone (who asked, why, whether it answered)', '30 days.'],
             ['Low Power Mode / Battery Saver state, and when your iPhone last answered a location request', 'One record each, replaced when it changes; deleted with your account.'],
             ['Diagnostic log', 'About three days: one file per day of the week, deleted three days after its last upload, and with your account.'],
