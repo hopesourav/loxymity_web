@@ -20,6 +20,12 @@ type LocationData = {
 
 const TOKEN_RE = /^[A-Za-z0-9_-]{24}$/;
 
+// "Get Loxymity" goes straight to the viewer's store: /get/ sends an iPhone to the App Store and an
+// Android phone to Google Play (both badges on a computer). It used to open the home page, one more
+// tap away from an install. `c=share` names the campaign in the store reports; nothing about the
+// shared location or its token goes with it (the token stays in this page's #fragment).
+const GET_APP_HREF = '/get/?c=share';
+
 // Public values — safe to embed in client bundles.
 // NEXT_PUBLIC_* env vars take precedence if set at build time.
 const SUPABASE_URL =
@@ -152,7 +158,7 @@ export default function SharePage() {
             ? 'This location link is not valid. Check the URL and try again.'
             : 'The link is no longer active. Ask the sender to share a new one.'}
         </p>
-        <a href="https://loxymity.com" style={styles.ctaBtn}>Get Loxymity</a>
+        <a href={GET_APP_HREF} style={styles.ctaBtn}>Get Loxymity</a>
       </div>
     );
   }
@@ -184,7 +190,7 @@ export default function SharePage() {
           <p style={{ ...styles.mutedText, margin: 0, textAlign: 'center' }}>
             Shared by {location?.display_name ?? 'a Loxymity user'} for a limited time. Anyone with this link can
             see it — please don&apos;t forward it.{' '}
-            <a href="https://loxymity.com" style={styles.footerLink} target="_blank" rel="noopener noreferrer">
+            <a href={GET_APP_HREF} style={styles.footerLink} target="_blank" rel="noopener noreferrer">
               Get Loxymity →
             </a>
           </p>
