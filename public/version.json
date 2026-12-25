@@ -1,8 +1,8 @@
 {
-  "latest_version": "0.9.002",
-  "mandatory_min_version": "0.9.002",
-  "android_min_version": "0.9.002",
-  "ios_min_version": "0.9.001",
+  "latest_version": "0.9.007",
+  "mandatory_min_version": "0.9.006",
+  "android_min_version": "0.9.006",
+  "ios_min_version": "0.9.006",
   "release_notes": "Private location and reliability improvements",
   "download_url": "https://loxymity.com/get?c=update"
 }
