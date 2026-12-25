@@ -3,6 +3,7 @@ import { SiteFooter } from '../_components/SiteFooter';
 import { SiteNav } from '../_components/SiteNav';
 import { EVENT_CIRCLE_MEMBERS, FREE_CIRCLES } from '../_lib/pricing';
 import { breadcrumb, faqPage, pageMeta } from '../_lib/seo';
+import { HELP_PLAYLIST_URL, HELP_VIDEO_GROUPS, type HelpVideoKey, helpVideo, helpVideoUrl, videoLength } from '../_lib/helpVideos';
 
 /**
  * loxymity.com/help/ — the Help centre (SEO/AEO pass, 2026-11-23).
@@ -20,6 +21,9 @@ import { breadcrumb, faqPage, pageMeta } from '../_lib/seo';
  *
  * Keep the facts in step with the home page: crash check sends a "Possible crash" alert, not an SOS
  * (tracker.ts handlePossibleCrash); only a circle's owner can remove someone (remove_member, 0005).
+ *
+ * VIDEOS (2026-12-26): the "Loxymity Help" how-to videos from `_lib/helpVideos.ts` — a "Video guides"
+ * section (#videos, one anchor per video) and a "Watch the video" link under the answers they show.
  */
 export const metadata = pageMeta({
   title: 'Loxymity Help centre — answers about circles, places, SOS and privacy',
@@ -28,9 +32,10 @@ export const metadata = pageMeta({
   path: '/help/',
 });
 
-const UPDATED = '24 December 2026';
+const UPDATED = '26 December 2026';
 
-type Item = { id: string; q: string; text: string; more?: { href: string; label: string } };
+/** `video`: the how-to video that shows it (app/_lib/helpVideos.ts), linked under the answer. */
+type Item = { id: string; q: string; text: string; more?: { href: string; label: string }; video?: HelpVideoKey };
 type Group = { id: string; title: string; items: Item[] };
 
 const GROUPS: Group[] = [
@@ -46,6 +51,7 @@ const GROUPS: Group[] = [
       },
       {
         id: 'get-started',
+        video: 'setUp',
         q: 'How do I get started?',
         text: 'Download Loxymity from the App Store or Google Play, sign in with Apple, Google or your email, then create a circle and invite your people. You must be 18 or older to sign up; teenagers aged 13 to 17 join through a parent’s invite.',
       },
@@ -56,6 +62,7 @@ const GROUPS: Group[] = [
       },
       {
         id: 'is-it-free',
+        video: 'plans',
         q: 'Is Loxymity free?',
         text: `Yes, to start. The free plan includes ${FREE_CIRCLES} circles of up to 5 people, 2 places with alerts, 2 days of history, SOS, crash check, chat and share links. Paid plans — Gold, Platinum and Infinite — add bigger circles, longer history, more places, calls and driving reports, and one person can pay for the whole circle.`,
         more: { href: '/pricing/', label: 'See pricing' },
@@ -68,11 +75,13 @@ const GROUPS: Group[] = [
     items: [
       {
         id: 'what-is-a-circle',
+        video: 'createCircle',
         q: 'What is a circle?',
         text: 'A private, invite-only group — your family, or a few close friends. You see the people in the circles you join, and they see you while you share your location. You can be in more than one circle, for example one for family and one for friends.',
       },
       {
         id: 'invite',
+        video: 'addSomeone',
         q: 'How do I invite someone to my circle?',
         text: 'Send each person a single-use invite link or QR code from the app. Invites sent by the circle’s owner or an admin join straight away; invites sent by an ordinary member wait for an owner’s or admin’s approval. Each person decides for themselves whether to share their location.',
       },
@@ -85,6 +94,7 @@ const GROUPS: Group[] = [
       },
       {
         id: 'leave-or-remove',
+        video: 'owners',
         q: 'How do I leave a circle or remove someone?',
         text: 'Open the circle in the app. Anyone can leave a circle, and a circle’s owner can remove a member. The last owner of a circle names a new owner before leaving. Once someone has left or been removed, they no longer see the circle and the circle no longer sees them.',
       },
@@ -96,6 +106,7 @@ const GROUPS: Group[] = [
     items: [
       {
         id: 'always-shared',
+        video: 'privacy',
         q: 'Is my location always being shared?',
         text: 'Only while you choose to share. Turn off “Share my location” in Settings and your phone stops sending new positions — your circle then sees only the last location you shared, and when. Turn it back on whenever you like. You can leave a circle at any time, and on Infinite go into ghost mode.',
       },
@@ -112,6 +123,7 @@ const GROUPS: Group[] = [
       },
       {
         id: 'old-location',
+        video: 'notUpdating',
         q: 'Why does someone’s location look old?',
         text: 'Their phone has not reported in. That happens when it is switched off, has no signal, is in battery saver, or its maker limits apps running in the background — or when they have paused sharing. The map shows when each position was last updated, so check that time before relying on a pin.',
       },
@@ -122,16 +134,19 @@ const GROUPS: Group[] = [
       },
       {
         id: 'permissions',
+        video: 'notUpdating',
         q: 'Which permissions does Loxymity need?',
         text: 'Location set to “Allow all the time” on Android or “Always” on iPhone, so your circle still sees you when the app is closed, and notifications, for place alerts and SOS. Bluetooth is optional: it powers the no-signal relay, which passes locations between nearby Loxymity phones. On Android, turning off battery optimisation for Loxymity helps it keep reporting.',
       },
       {
         id: 'history',
+        video: 'history',
         q: 'How far back can I see where someone has been?',
         text: 'Two days on the free plan, 30 days with Gold, 90 with Platinum and 180 with Infinite — for everyone in a covered circle. The day timeline replays someone’s day on the map, with their stops and journeys.',
       },
       {
         id: 'lost-phone',
+        video: 'newPhone',
         q: 'What happens to my history if I lose my phone?',
         text: 'Whatever is within your plan’s window is on our servers and syncs to your new phone. Older history lives only on your old phone — unless you use Vault, a backup encrypted with a password only you know, which comes with a plan for the person who pays. We cannot read it, and we cannot recover it if you forget the password.',
       },
@@ -143,6 +158,7 @@ const GROUPS: Group[] = [
     items: [
       {
         id: 'what-is-a-place',
+        video: 'places',
         q: 'What is a place?',
         text: 'A saved area on the map, such as Home, School or Work. Loxymity tells your circle when someone arrives at or leaves it, so nobody has to text “reached?”. The free plan includes 2 places; Gold 10, Platinum 50 and Infinite 100. Places come with the plan of the person who pays.',
         more: { href: '/features/place-alerts/', label: 'How place alerts work' },
@@ -175,12 +191,14 @@ const GROUPS: Group[] = [
     items: [
       {
         id: 'sos',
+        video: 'sos',
         q: 'What happens when someone sends an SOS?',
         text: 'Everyone in the circle gets an urgent alert, even if the app is closed, and sees the sender’s location on the map — exact while the SOS is open. On iPhone it is a time-sensitive alert that breaks through Focus, but the ring/silent switch can still silence it; on some newer Android phones Silent mode can mute it too. Members tap “On my way”, call, or open the map, and the sender sees who has seen it. If nobody responds within three minutes, the circle is alerted again. Loxymity is not an emergency service — always call your local emergency number too.',
         more: { href: '/features/sos/', label: 'SOS and crash check' },
       },
       {
         id: 'crash-check',
+        video: 'safetyAlerts',
         q: 'What is the crash check?',
         text: 'If your phone senses a crash while you are moving, Loxymity asks “Are you OK?” with a 30-second countdown. Tap “I’m OK” and nothing is sent; if you don’t answer, your circle gets an urgent “Possible crash” alert so they can check on you. If notifications are off for Loxymity it cannot ask, so it sends straight away. It is on by default and you can turn it off in Settings. It relies on your phone’s motion sensors, so it can miss a crash or react to a hard knock. On Android it works only while Loxymity is open on the screen.',
         more: { href: '/features/sos/', label: 'SOS and crash check' },
@@ -198,6 +216,7 @@ const GROUPS: Group[] = [
       },
       {
         id: 'low-battery',
+        video: 'safetyAlerts',
         q: 'Will I know if someone’s battery is running out?',
         text: 'Yes. When someone’s battery runs low, their circle gets a low-battery alert, so you know their location may stop updating soon.',
       },
@@ -265,6 +284,7 @@ const GROUPS: Group[] = [
       },
       {
         id: 'delete-account',
+        video: 'plans',
         q: 'How do I delete my account?',
         text: 'In the app, go to You → Delete account. You are signed out and removed from your circles straight away. Adults then have 7 days to sign in and restore the account before it is deleted for good; accounts of anyone under 18 are deleted at once.',
         more: { href: '/delete-account/', label: 'What is deleted and what we keep' },
@@ -287,7 +307,8 @@ export default function HelpPage() {
           <p className="eyebrow">How can we help?</p>
           <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-dark-text md:text-6xl">Loxymity Help centre</h1>
           <p className="mt-6 text-lg leading-relaxed text-dark-muted">
-            Straight answers about how Loxymity works — circles, places, SOS, driving and privacy. Can&apos;t find yours?
+            Straight answers about how Loxymity works — circles, places, SOS, driving and privacy — and{' '}
+            <a href="#videos" className="text-primary-soft hover:underline">short videos</a> that show each step. Can&apos;t find yours?
             Write to <a href="mailto:support@loxymity.com" className="text-primary-soft hover:underline">support@loxymity.com</a>.
           </p>
           <p className="mt-3 text-xs text-dark-muted">Updated {UPDATED}</p>
@@ -296,7 +317,7 @@ export default function HelpPage() {
 
       <nav aria-label="Help topics" className="px-6 pb-12">
         <ul className="mx-auto flex max-w-4xl flex-wrap justify-center gap-2">
-          {GROUPS.map((g) => (
+          {[...GROUPS.map((g) => ({ id: g.id, title: g.title })), { id: 'videos', title: 'Video guides' }].map((g) => (
             <li key={g.id}>
               <a
                 href={`#${g.id}`}
@@ -320,16 +341,65 @@ export default function HelpPage() {
                     <a href={`#${it.id}`} className="hover:underline">{it.q}</a>
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-dark-muted">{it.text}</p>
-                  {it.more && (
-                    <a href={it.more.href} className="mt-3 inline-block text-sm font-semibold text-primary-soft hover:underline">
-                      {it.more.label} →
-                    </a>
+                  {(it.more || it.video) && (
+                    <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+                      {it.more && (
+                        <a href={it.more.href} className="inline-block text-sm font-semibold text-primary-soft hover:underline">
+                          {it.more.label} →
+                        </a>
+                      )}
+                      {it.video && (
+                        <a
+                          href={helpVideoUrl(helpVideo(it.video).id)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-block text-sm font-semibold text-primary-soft hover:underline"
+                        >
+                          ▶ Watch the video ({videoLength(helpVideo(it.video).seconds)})
+                        </a>
+                      )}
+                    </div>
                   )}
                 </article>
               ))}
             </div>
           </section>
         ))}
+
+        {/* The how-to videos (public on YouTube since 2026-12-26). Links, not embeds: no YouTube player or
+            cookie on this page. Not marked up as VideoObject: a video must play on the page for that. */}
+        <section id="videos" className="scroll-mt-24" aria-labelledby="videos-title">
+          <h2 id="videos-title" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">Video guides</h2>
+          <p className="mt-3 text-sm leading-relaxed text-dark-muted">
+            Short videos that show each step in the app, one task each. They open on YouTube and were recorded on an
+            Android phone: on an iPhone some screens look different, and the permission steps differ.{' '}
+            <a href={HELP_PLAYLIST_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary-soft hover:underline">
+              Watch them all in order →
+            </a>
+          </p>
+          <div className="mt-6 space-y-8">
+            {HELP_VIDEO_GROUPS.map((g) => (
+              <div key={g.title}>
+                <h3 className="text-base font-semibold text-dark-text">{g.title}</h3>
+                <ul className="mt-3 divide-y divide-white/[0.07] border-y border-white/[0.07]">
+                  {g.videos.map((v) => (
+                    <li key={v.key} id={`video-${v.key}`} className="scroll-mt-24">
+                      <a
+                        href={helpVideoUrl(v.id)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-baseline justify-between gap-4 py-3 text-sm text-dark-muted transition-colors hover:text-dark-text"
+                      >
+                        <span><span aria-hidden="true" className="text-primary-soft">▶ </span>{v.title}</span>
+                        <span className="shrink-0 tabular-nums text-xs">{videoLength(v.seconds)}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
 
         <section className="rounded-3xl border border-white/[0.07] bg-dark-surface/60 p-6 text-sm leading-relaxed text-dark-muted">
           <p>
