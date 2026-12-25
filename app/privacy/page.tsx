@@ -377,6 +377,50 @@ export default function PrivacyPolicy() {
             requires, which can be after you delete your account (section 8).
           </p>
         </Sub>
+
+        <Sub title="2.13 Fall and crash samples (optional)">
+          <p>
+            If you turn on <strong>Help improve fall and crash detection</strong> (Settings; adults only, off
+            unless you turn it on), each time your phone thinks you may have fallen or crashed it keeps a short
+            sample on the phone and asks you &ldquo;What happened?&rdquo; (for example &ldquo;I fell&rdquo;,
+            &ldquo;I dropped my phone&rdquo; or &ldquo;Car crash&rdquo;). Only after you answer do we receive your
+            answer, about 15 seconds of the motion your phone measured around the jolt (movement and rotation),
+            the detector&rsquo;s numbers (such as the force of the jolt and, for a crash, the speed before it),
+            when it happened, your phone model and app version — linked to your account.{' '}
+            <strong>Never your location, a place or anyone&rsquo;s name.</strong> Samples you do not answer stay
+            on your phone and are deleted after 14 days.
+          </p>
+          <p>
+            A fall can say something about your health, so we ask for your explicit consent first, and we record
+            which wording you agreed to. We use samples only to tell a person&rsquo;s fall from a dropped or thrown
+            phone, so that fewer false SOS alerts reach your circle: to train and test the fall detector that
+            ships inside the app, with your account replaced by a one-way code. Samples are never shown to your
+            circle or anyone outside Loxymity, never sold and never used for advertising. Turn it off at any time
+            and everything you shared is deleted (section 8).
+          </p>
+        </Sub>
+
+        <Sub title="2.14 Wellbeing check (optional)">
+          <p>
+            If you turn on the <strong>Wellbeing check</strong> (Settings → Safety &amp; alerts; adults only,
+            off unless you turn it on), you choose a time each day (between 6 AM and 10 PM where you are) and up
+            to 20 people who can already see your location. At that time we look at the latest report your phone
+            has already sent us and today&rsquo;s step count. If it counted fewer than 50 steps, or your phone has
+            not reported for 2 hours even after we wake it, the people you chose get one notification —
+            &ldquo;Asha hasn&rsquo;t walked much today. Check in?&rdquo; or &ldquo;Asha&rsquo;s phone hasn&rsquo;t
+            checked in today.&rdquo; <strong>They never see your step count or where you are.</strong>
+          </p>
+          <p>
+            Nothing is sent when your step count is unknown, while you have paused sharing, during your own open
+            SOS, or to anyone who can no longer see your location. During a person&rsquo;s night (10 PM to 7 AM in
+            their time zone) the notification waits until 7 AM and is sent then only if it is still true. It never
+            raises an SOS. While we are testing it, a check may only be recorded and nobody told; your Wellbeing
+            check page in the app says when that is the case. We keep your setting and who you chose, and one
+            record for each daily check: what it found, the step count and the age of the report it read, and how
+            many people were told. Turn it off at any time; the people you chose can mute it in Settings →
+            Notifications → Wellbeing checks.
+          </p>
+        </Sub>
       </Section>
 
       <Section title="3. Why we use it, and our legal bases">
@@ -385,10 +429,11 @@ export default function PrivacyPolicy() {
           rows={[
             ['Running the Service you asked for', 'Sharing your location with your circles, history, places and alerts, driving reports, messages, calls, trips, flights, share links, backups, integrations you link', 'Your consent (DPDP Act s.6); performing our contract with you (GDPR Art. 6(1)(b))'],
             ['Spoken alerts on an Echo (Alexa)', 'Saying a circle member’s arrivals, departures and whereabouts on another member’s Echo, and answering questions about them', 'The consent of the person spoken about, given for each circle and withdrawable at any time (DPDP Act s.6; GDPR Art. 6(1)(a)); for the person who connects the Echo, performing our contract with them (GDPR Art. 6(1)(b))'],
-            ['Safety and emergencies', 'SOS, crash and fall alerts, Care alerts when a phone stops reporting, re-alerting a circle, emergency-hour calls', 'Consent; and, in an emergency, a legitimate use to respond to a threat to life or health (DPDP Act s.7); vital interests (GDPR Art. 6(1)(d))'],
+            ['Safety and emergencies', 'SOS, crash and fall alerts, Care alerts when a phone stops reporting, the Wellbeing check you turn on, re-alerting a circle, emergency-hour calls', 'Consent; and, in an emergency, a legitimate use to respond to a threat to life or health (DPDP Act s.7); vital interests (GDPR Art. 6(1)(d))'],
             ['Keeping it working and secure', 'Diagnostics, crash reports, abuse prevention, fraud and plan-limit checks', 'Consent given when you accept this policy (DPDP Act); legitimate interests (GDPR Art. 6(1)(f))'],
             ['Billing', 'Plans, trials, renewals, referral rewards, partner codes and paying partners their share', 'Contract; legal obligations (tax and accounting); for paying partners, our legitimate interest in paying them correctly (GDPR Art. 6(1)(f))'],
             ['Improving sign-up', 'Optional usage statistics; anonymous sign-up diagnostics', 'Consent; the diagnostics are anonymous'],
+            ['Improving fall and crash detection', 'Fall and crash samples you choose to send (section 2.13)', 'Your explicit consent, which you can withdraw at any time (DPDP Act s.6; GDPR Art. 6(1)(a) and, because a fall can be information about your health, Art. 9(2)(a))'],
             ['Place names', 'Place-name reports you send, and checking them', 'Consent (DPDP Act); legitimate interests in accurate place names (GDPR Art. 6(1)(f))'],
             ['Business enquiries', 'Replying to an organisation that contacts us', 'Consent (DPDP Act); legitimate interests and steps before a contract (GDPR Art. 6(1)(b) and (f))'],
             ['Legal compliance', 'Responding to lawful requests, enforcing our Terms, keeping records the law requires', 'Legal obligation; legitimate uses under DPDP Act s.7'],
@@ -397,7 +442,8 @@ export default function PrivacyPolicy() {
         />
         <p>
           We do not sell personal data, show advertising, build advertising profiles, or use your data to
-          train machine-learning models. Driving scores, arrival checks and crash detection are automated,
+          train machine-learning models — except fall and crash samples you choose to send (section 2.13),
+          which are used only to improve the fall detector inside the app. Driving scores, arrival checks and crash detection are automated,
           but they are only shown to you and your circle and are never used to make decisions with legal
           or similarly significant effects on you.
         </p>
@@ -432,6 +478,11 @@ export default function PrivacyPolicy() {
               plan. Members who were told may also see a Lock Screen card counting the time since your last report.
               Members who turned off Care alerts (&ldquo;Low battery&rdquo; in older versions of the app) are not
               told;
+            </li>
+            <li>
+              if you turn on the Wellbeing check, only the people you chose: at most once a day, that you
+              haven&rsquo;t walked much or that your phone hasn&rsquo;t checked in — never your step count or a
+              place (section 2.14);
             </li>
             <li>your arrivals at and departures from places, and your schedule checks;</li>
             <li>
@@ -663,6 +714,8 @@ export default function PrivacyPolicy() {
             ['Low Power Mode / Battery Saver state, and when your iPhone last answered a location request', 'One record each, replaced when it changes; deleted with your account.'],
             ['Diagnostic log', 'About three days: one file per day of the week, deleted three days after its last upload, and with your account.'],
             ['Your time zone', 'While your account exists; replaced when it changes.'],
+            ['Fall and crash samples you sent (section 2.13)', 'Up to 24 months. Deleted at once when you turn sharing off, unless the law requires us to keep them, and with your account. Samples you did not answer stay only on your phone, for 14 days.'],
+            ['Wellbeing check records (section 2.14)', 'Each daily check: 60 days. Your setting and who you chose: until you delete your account.'],
             ['Place-name reports', 'Your account and any note: 180 days. The report: 24 months. A name we accepted stays in our place data, without your details.'],
             ['Business enquiries', '24 months after we last update the enquiry; spam 30 days.'],
             ['Our own encrypted database backups', '30 days, then deleted.'],
@@ -779,6 +832,7 @@ export default function PrivacyPolicy() {
           <li>a child&rsquo;s location history is kept for at most 48 hours on any phone that keeps a copy, including a parent&rsquo;s, and in backups;</li>
           <li>a circle is never handed to a child when the last adult leaves or deletes their account — it is deleted instead;</li>
           <li>children see no plans, offers or referral rewards, get no billing notifications, and no usage statistics are collected from them;</li>
+          <li>children cannot send fall and crash samples or turn on the Wellbeing check;</li>
           <li>a child cannot block the parent or guardian who consented for them, but can report anything to us.</li>
         </List>
         <p>
@@ -813,6 +867,10 @@ export default function PrivacyPolicy() {
               Turn off Drive Tracking, Share Drives With Circle, Crash detection, Fall detection, Findable
               when offline, read receipts, Smart Routine Alerts, sharing reminders and individual notification
               types.
+            </li>
+            <li>
+              Turn off Help improve fall and crash detection (everything you shared is deleted) and the Wellbeing
+              check.
             </li>
             <li>Change or withdraw phone permissions (location, motion, contacts, calendar, Bluetooth, notifications) in your phone&rsquo;s settings.</li>
             <li>Edit your name, photo and phone number; shorten or delete the history kept on your phone.</li>
