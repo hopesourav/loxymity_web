@@ -623,7 +623,7 @@ export default function PrivacyPolicy() {
             ['Notification records', '30 days.'],
             ['Phone-off records (section 2.3)', '90 days.'],
             ['Plan alerts (section 2.3)', '90 days.'],
-            ['Your Home, your usual night place and a circle’s Home', 'Until it is changed or removed, or the circle is deleted; deleted with your account.'],
+            ['Your Home, your usual night place and a circle’s Home', 'Until it is changed or removed. Your Home in a circle is also deleted when you leave that circle; a circle’s Home when the circle is deleted. Deleted with your account.'],
             ['Location requests to an iPhone (who asked, why, whether it answered)', '30 days.'],
             ['Low Power Mode / Battery Saver state, and when your iPhone last answered a location request', 'One record each, replaced when it changes; deleted with your account.'],
             ['Diagnostic log', 'About three days: one file per day of the week, deleted three days after its last upload, and with your account.'],
