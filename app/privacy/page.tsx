@@ -161,6 +161,14 @@ export default function PrivacyPolicy() {
             member opts out), an active trip, or an SOS.
           </p>
           <p>
+            <strong>During a planned trip in your schedule</strong> (a plan with a travel time), your phone reports
+            about every 30 seconds, from 10 minutes before you should leave until you arrive, and again on the way
+            back until you are home — each for at most 90 minutes, and only while the battery is at least 20% or
+            charging. Shortly before, we send your phone a silent message so it knows about the plan. If your phone
+            cannot report that often (for example, location is allowed only while the app is open), the app says so
+            to you and to the person who made the plan.
+          </p>
+          <p>
             <strong>On iPhone, we can ask your phone where it is.</strong> An iPhone that is not moving may stay
             quiet for hours. When a member of your circle opens your card and your location is more than 10
             minutes old, or your iPhone has not reported for 30 minutes, we may ask it, through Apple, for one
@@ -186,7 +194,22 @@ export default function PrivacyPolicy() {
               battery, possible crashes (Crash detection is on by default), falls (if you turn Fall
               detection on), and SOS alerts and responses.
             </li>
-            <li><strong>Schedule checks:</strong> whether someone arrived on time, late or not at all, and how far away they were.</li>
+            <li>
+              <strong>Schedule checks:</strong> whether someone left, arrived on time, late or not at all, how long
+              they stayed, whether they left early, whether they were home by the time set, and how far away they
+              were.
+            </li>
+            <li>
+              <strong>Plan alerts:</strong> each alert sent about a plan — which plan and day, what it said (for
+              example &ldquo;hasn&rsquo;t arrived&rdquo;), who was told, and whether someone answered &ldquo;It&rsquo;s
+              OK&rdquo; — so the same alert is never sent twice.
+            </li>
+            <li>
+              <strong>Usual night place:</strong> if you have not chosen a Home, your phone may save the place where
+              you spent most nights as a provisional Home, labelled &ldquo;usual night place&rdquo;, until you choose
+              one. It is never saved while you use Private location, approximate location or ghost mode. A circle
+              owner or admin can also set a Home for the circle, used for anyone in it who has none.
+            </li>
             <li>
               <strong>Phone-off record:</strong> when your phone last reported at 5% battery or less, not charging,
               and then stopped reporting, we record that it seems to have switched off, so we can tell your circle
@@ -395,6 +418,19 @@ export default function PrivacyPolicy() {
             </li>
             <li>your arrivals at and departures from places, and your schedule checks;</li>
             <li>
+              your Home in that circle (the one you chose, or your usual night place), and whether your phone can
+              be followed closely during a planned trip (location allowed only while the app is open, Low Power
+              Mode, an app too old to report faster, or sharing paused);
+            </li>
+            <li>
+              if a plan about you has &ldquo;Alert the circle&rdquo; on: a notification to the members of that
+              plan&rsquo;s circle who can see you when you have not left, may be late, have not arrived, left early
+              (only when the plan is not at a saved place) or are not home by the time set, and another when you
+              then arrive or get home. You are told when a plan about you has it on, and you can turn it off for
+              any plan about you; the circle then sees that you turned it off. No alert is sent while you use
+              ghost mode, approximate location or Private location, have paused sharing or have an open SOS;
+            </li>
+            <li>
               your drives and driving scores if the circle has Platinum or Infinite and &ldquo;Share Drives
               With Circle&rdquo; is on;
             </li>
@@ -447,7 +483,9 @@ export default function PrivacyPolicy() {
             someone in your circles connects an Echo, you see their request in the Loxymity app (Settings → Alexa)
             or on loxymity.com (Dashboard → Alexa) and choose for each circle you share with them. You can change
             or take back your answer there at any time, and the person who connected it never sees a no. With a
-            yes, their Echo says when you arrive at or leave that circle&rsquo;s places, and answers &ldquo;where
+            yes, their Echo says when you arrive at or leave that circle&rsquo;s places, and, for a plan in that
+            circle with &ldquo;Alert the circle&rdquo; on, that you have not arrived or are not home by the planned
+            time and when you then arrive or get home; it answers &ldquo;where
             is…?&rdquo; with a place or an area — never a street, your battery or your speed. So that Alexa can
             recognise who is being asked about, the names of the people who said yes are sent to Amazon while the
             Echo listens for a question. If you send an SOS, it says that someone in the circle needs help, uses
@@ -584,6 +622,8 @@ export default function PrivacyPolicy() {
             ['Offline-relay sightings', '7 days (undelivered relay packets: 1 day).'],
             ['Notification records', '30 days.'],
             ['Phone-off records (section 2.3)', '90 days.'],
+            ['Plan alerts (section 2.3)', '90 days.'],
+            ['Your Home, your usual night place and a circle’s Home', 'Until it is changed or removed, or the circle is deleted; deleted with your account.'],
             ['Location requests to an iPhone (who asked, why, whether it answered)', '30 days.'],
             ['Low Power Mode / Battery Saver state, and when your iPhone last answered a location request', 'One record each, replaced when it changes; deleted with your account.'],
             ['Diagnostic log', 'About three days: one file per day of the week, deleted three days after its last upload, and with your account.'],
