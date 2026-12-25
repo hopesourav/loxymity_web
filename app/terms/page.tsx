@@ -181,7 +181,7 @@ export default function TermsOfService() {
           <p>
             If you connect an Amazon Echo (you must be 18 or over), it may say out loud when people in your
             circles arrive at or leave that circle&rsquo;s places, that someone needs help (SOS), and where
-            someone is when asked — a place or an area, never a street. It speaks about a person only if that
+            someone is when asked — a nearby landmark or an area, never a street. It speaks about a person only if that
             person said yes, for a circle you share, in their own Loxymity app or on loxymity.com, and it stops when
             they take it back; it never speaks about anyone under 18. It also speaks about you on your own Echo
             while &ldquo;Include me&rdquo; is on (on by default; you can turn it off in your Alexa settings). Anyone near the

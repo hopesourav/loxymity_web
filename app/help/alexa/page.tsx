@@ -71,7 +71,7 @@ const GROUPS: Group[] = [
       {
         id: 'what-is-it',
         q: 'What is Loxymity on Alexa?',
-        text: 'Your Amazon Echo says family alerts out loud — “Loxymity alert. Papa arrived at Home.” — and answers questions such as “where is Papa?” with a place or an area. It only ever talks about people in your circles who have said yes, and if someone in your circles sends an SOS, your Echo says so.',
+        text: 'Your Amazon Echo says family alerts out loud — “Loxymity alert. Papa arrived at Home.” — and answers questions such as “where is Papa?” with a nearby landmark or an area, and when the location was last seen. It only ever talks about people in your circles who have said yes, and if someone in your circles sends an SOS, your Echo says so.',
       },
       {
         id: 'what-you-need',
@@ -129,7 +129,7 @@ const GROUPS: Group[] = [
       {
         id: 'asked',
         q: 'Someone asked if their Echo can talk about me. What does that mean?',
-        text: 'Someone in one of your circles connected an Echo. You choose, for each circle, in the Loxymity app (Settings → Alexa, under “Echos in your circles”) or at loxymity.com, Dashboard → Alexa. If you allow it, their Echo can say when you arrive at or leave that circle’s places, and answer “where is …?” with a place or an area — never a street. Anyone near it can hear. If you don’t allow it, they only see that they asked, and an SOS you send is still said on their Echo, but without your name.',
+        text: 'Someone in one of your circles connected an Echo. You choose, for each circle, in the Loxymity app (Settings → Alexa, under “Echos in your circles”) or at loxymity.com, Dashboard → Alexa. If you allow it, their Echo can say when you arrive at or leave that circle’s places, and answer “where is …?” with a nearby landmark or an area — never a street. Anyone near it can hear. If you don’t allow it, they only see that they asked, and an SOS you send is still said on their Echo, but without your name.',
       },
       {
         id: 'stays-quiet',
@@ -139,7 +139,7 @@ const GROUPS: Group[] = [
       {
         id: 'what-it-says',
         q: 'What exactly does the Echo say?',
-        text: 'A place alert names the person and the circle’s place: “Loxymity alert. Papa arrived at Home.” Several at once start with “Loxymity alerts, 2 notifications.”, and it says at most three in a row. A place whose name points to health, police, a court, a cemetery or a shelter is said as “a saved place”. An SOS is “Urgent Loxymity alert: Papa sent an SOS. Check the Loxymity app now.” — it never says where. An answer sounds like “Papa is at Home, 5 minutes ago.” or “Ma is around Salt Lake, 10 minutes ago.” — never a street, a battery level or a speed.',
+        text: 'A place alert names the person and the circle’s place: “Loxymity alert. Papa arrived at Home.” Several at once start with “Loxymity alerts, 2 notifications.”, and it says at most three in a row. A place whose name points to health, police, a court, a cemetery or a shelter is said as “a saved place”. An SOS is “Urgent Loxymity alert: Papa sent an SOS. Check the Loxymity app now.” — it never says where. An answer always says when the location was last seen: “Papa was last seen at Home, 5 minutes ago.” or “Ma was last seen around Salt Lake, about 300 metres from City Centre, at 2:10 PM.” It says “at” a place only after about 10 minutes there, and never a street, a battery level or a speed.',
       },
       {
         id: 'voice-history',

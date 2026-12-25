@@ -273,7 +273,7 @@ const GROUPS: Group[] = [
       {
         id: 'alexa',
         q: 'Can I hear family alerts on an Amazon Echo?',
-        text: 'Yes. Connect Alexa in the app (Settings → Alexa) and your Echo says when people arrive at or leave your circle’s places — “Loxymity alert. Papa arrived at Home.” — and answers “where is Papa?” with a place or an area, never a street. It only talks about people who said yes, for each circle; an SOS from anyone in the circle is always said. Just say “Alexa, open family locator.”',
+        text: 'Yes. Connect Alexa in the app (Settings → Alexa) and your Echo says when people arrive at or leave your circle’s places — “Loxymity alert. Papa arrived at Home.” — and answers “where is Papa?” with a nearby landmark or an area and when the location was last seen, never a street. It only talks about people who said yes, for each circle; an SOS from anyone in the circle is always said. Just say “Alexa, open family locator.”',
         more: { href: '/help/alexa/', label: 'Loxymity on Alexa' },
       },
       {

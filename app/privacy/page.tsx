@@ -569,7 +569,11 @@ export default function PrivacyPolicy() {
             yes, their Echo says when you arrive at or leave that circle&rsquo;s places, and, for a plan in that
             circle with &ldquo;Alert the circle&rdquo; on, that you have not arrived or are not home by the planned
             time and when you then arrive or get home; it answers &ldquo;where
-            is…?&rdquo; with a place or an area — never a street, your battery or your speed. So that Alexa can
+            is…?&rdquo; with a nearby landmark or an area (for example &ldquo;around Salt Lake, about 300 metres
+            from City Centre&rdquo;) and when your location was last seen — never a street, your battery or your
+            speed. It says &ldquo;at&rdquo; a place only after you have been there about 10 minutes, and never
+            names a hospital, police station, school or place of worship unless it is one of the circle&rsquo;s
+            own places. So that Alexa can
             recognise who is being asked about, the names of the people who said yes are sent to Amazon while the
             Echo listens for a question. If you send an SOS, it says that someone in the circle needs help, uses
             your name only if you said yes for that circle, and never says where you are. Anyone near that Echo can

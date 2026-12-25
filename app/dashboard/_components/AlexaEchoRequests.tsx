@@ -13,7 +13,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 // connected it. A no is never shown to the person who connected it (they see "Asked"). Nothing is offered as
 // "Allow" while Private location is on (no Echo can say where that person is). The server decides the rest.
 
-export const ALEXA_CONSENT_WORDING = 'alexa-consent-2027-01';   // = the app's ALEXA_CONSENT_WORDING
+export const ALEXA_CONSENT_WORDING = 'alexa-consent-2027-02';   // = the app's ALEXA_CONSENT_WORDING
 const APP_VERSION = 'web';                                       // recorded in the consent history
 
 export type EchoState = 'allowed' | 'declined' | 'pending';
@@ -121,8 +121,8 @@ export default function AlexaEchoRequests({ supabase, requests, reload, signedOu
     if (allow && !allowable) return;
     if (allow && !window.confirm(
       `Let ${e.name}’s Echo say where you are in ${c.circle_name}?\n\n`
-      + 'It could say when you arrive at or leave this circle’s places, and answer “where is …?” with a place or an '
-      + `area — never a street. Anyone near the Echo can hear it, and Amazon may keep it in ${e.name}’s voice history.\n\n`
+      + 'It could say when you arrive at or leave this circle’s places, and answer “where is …?” with a nearby '
+      + `landmark or an area — never a street. Anyone near the Echo can hear it, and Amazon may keep it in ${e.name}’s voice history.\n\n`
       + 'You can turn it off here at any time.',
     )) return;
     const key = `${e.linker_id}:${c.circle_id}`;
@@ -161,8 +161,8 @@ export default function AlexaEchoRequests({ supabase, requests, reload, signedOu
         <p className="text-sm text-dark-text">While Ghost mode is on, nothing is said about you.</p>
       ) : null}
       <p className="text-xs text-dark-muted">
-        Their Echo could say when you arrive at or leave this circle’s places, and answer “where is …?” with a place or
-        an area — never a street. Anyone near it can hear.
+        Their Echo could say when you arrive at or leave this circle’s places, and answer “where is …?” with a nearby
+        landmark or an area — never a street. Anyone near it can hear.
       </p>
 
       {requests.circles.map((c) => (
