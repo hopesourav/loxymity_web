@@ -64,6 +64,13 @@ export const HELP_VIDEO_GROUPS: { title: string; videos: HelpVideo[] }[] = [
   ] },
 ];
 
+/**
+ * The complete walkthrough (~17 min, a chapter per video above), cut from the same recordings. Not in the groups:
+ * written without a `key` so the app's `websiteHelpVideos` test still counts the 21 short videos; that test checks
+ * this id against the app's HELP_WALKTHROUGH.
+ */
+export const HELP_WALKTHROUGH = { id: '8Epjr4qgVfI', title: 'Loxymity, the complete guide: every feature, step by step', seconds: 1051 };
+
 const BY_KEY = new Map(HELP_VIDEO_GROUPS.flatMap((g) => g.videos).map((v) => [v.key, v]));
 
 export function helpVideo(key: HelpVideoKey): HelpVideo {

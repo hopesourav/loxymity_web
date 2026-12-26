@@ -3,7 +3,7 @@ import { SiteFooter } from '../_components/SiteFooter';
 import { SiteNav } from '../_components/SiteNav';
 import { EVENT_CIRCLE_MEMBERS, FREE_CIRCLES } from '../_lib/pricing';
 import { breadcrumb, faqPage, pageMeta } from '../_lib/seo';
-import { HELP_PLAYLIST_URL, HELP_VIDEO_GROUPS, type HelpVideoKey, helpVideo, helpVideoUrl, videoLength } from '../_lib/helpVideos';
+import { HELP_PLAYLIST_URL, HELP_VIDEO_GROUPS, HELP_WALKTHROUGH, type HelpVideoKey, helpVideo, helpVideoUrl, videoLength } from '../_lib/helpVideos';
 
 /**
  * loxymity.com/help/ — the Help centre (SEO/AEO pass, 2026-11-23).
@@ -377,6 +377,20 @@ export default function HelpPage() {
               Watch them all in order →
             </a>
           </p>
+          <a
+            id="video-walkthrough"
+            href={helpVideoUrl(HELP_WALKTHROUGH.id)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 flex scroll-mt-24 items-baseline justify-between gap-4 rounded-2xl border border-white/[0.07] bg-dark-surface/60 px-5 py-4 text-sm text-dark-muted transition-colors hover:text-dark-text"
+          >
+            <span>
+              <span aria-hidden="true" className="text-primary-soft">▶ </span>
+              <span className="font-semibold text-dark-text">{HELP_WALKTHROUGH.title}</span>
+              <span className="block pt-1 text-xs">Everything below in one video, with a chapter for each part.</span>
+            </span>
+            <span className="shrink-0 tabular-nums text-xs">{videoLength(HELP_WALKTHROUGH.seconds)}</span>
+          </a>
           <div className="mt-6 space-y-8">
             {HELP_VIDEO_GROUPS.map((g) => (
               <div key={g.title}>
