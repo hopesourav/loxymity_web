@@ -8,7 +8,8 @@
           { "/": "/join", "?": { "code": "?*" }, "comment": "Circle invite: /join?code=<CODE>" },
           { "/": "/join/", "?": { "code": "?*" } },
           { "/": "/refer", "?": { "code": "?*" }, "comment": "Referral" },
-          { "/": "/refer/", "?": { "code": "?*" } }
+          { "/": "/refer/", "?": { "code": "?*" } },
+          { "/": "/o/*", "comment": "Open in Loxymity (Telegram buttons): /o/sos, /o/care, /o/telegram. Builds before the Telegram release open at home (+not-found)" }
         ]
       }
     ]

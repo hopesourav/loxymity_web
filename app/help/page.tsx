@@ -4,6 +4,7 @@ import { SiteNav } from '../_components/SiteNav';
 import { EVENT_CIRCLE_MEMBERS, FREE_CIRCLES } from '../_lib/pricing';
 import { breadcrumb, faqPage, pageMeta } from '../_lib/seo';
 import { HELP_PLAYLIST_URL, HELP_VIDEO_GROUPS, HELP_WALKTHROUGH, type HelpVideoKey, helpVideo, helpVideoUrl, videoLength } from '../_lib/helpVideos';
+import { TELEGRAM_HELP_LIVE } from '../_lib/telegram';
 
 /**
  * loxymity.com/help/ — the Help centre (SEO/AEO pass, 2026-11-23).
@@ -24,6 +25,11 @@ import { HELP_PLAYLIST_URL, HELP_VIDEO_GROUPS, HELP_WALKTHROUGH, type HelpVideoK
  *
  * VIDEOS (2026-12-26): the "Loxymity Help" how-to videos from `_lib/helpVideos.ts` — a "Video guides"
  * section (#videos, one anchor per video) and a "Watch the video" link under the answers they show.
+ *
+ * TELEGRAM (written 2026-12-27, app repo plan-to-add-telegram-hashed-brook.md rev 3, section 9): the group
+ * `telegram` and the Telegram sentence in "Who can see where I am?" render only while TELEGRAM_HELP_LIVE
+ * (`_lib/telegram.ts`) is true — step S5, when Telegram is open to everyone. Facts from the plan (section 2:
+ * what people see; D3 allowance; D4 adults only; D5 sound), checked against the server half when it is built.
  */
 export const metadata = pageMeta({
   title: 'Loxymity Help centre — answers about circles, places, SOS and privacy',
@@ -37,6 +43,71 @@ const UPDATED = '26 December 2026';
 /** `video`: the how-to video that shows it (app/_lib/helpVideos.ts), linked under the answer. */
 type Item = { id: string; q: string; text: string; more?: { href: string; label: string }; video?: HelpVideoKey };
 type Group = { id: string; title: string; items: Item[] };
+
+/** Added to "Who can see where I am?" once Telegram is open to everyone (TELEGRAM_HELP_LIVE). */
+const TELEGRAM_WHO_CAN_SEE = TELEGRAM_HELP_LIVE
+  ? ' If someone in your circle connects Telegram and you say yes for that circle, their Telegram gets your arrivals at that circle’s places and answers about where you are (a nearby landmark or an area).'
+  : '';
+
+/** The Telegram answers (plan section 9). Shown only while TELEGRAM_HELP_LIVE — see the header. */
+const TELEGRAM_GROUP: Group = {
+  id: 'telegram',
+  title: 'Telegram',
+  items: [
+    {
+      id: 'telegram-alerts',
+      q: 'Can I get Loxymity alerts in Telegram?',
+      text: 'Yes, as an extra copy, if you are 18 or older. Connect Telegram in the app (Settings → Telegram) and our bot sends you arrivals at your circle’s places (silently), SOS and “Haven’t heard from” alerts (with sound, and a button that opens Loxymity), and answers “where is Ma?” with a nearby landmark or an area and how long ago. Each person decides, for each circle, whether your Telegram hears about them.',
+      more: { href: '/help/telegram/', label: 'Loxymity on Telegram' },
+    },
+    {
+      id: 'telegram-both',
+      q: 'Why do I get alerts in both the app and Telegram?',
+      text: 'Telegram is an extra copy, not a replacement: your alerts in the Loxymity app don’t change when you connect it. Keep Loxymity’s notifications on. Telegram can be slow, down or blocked where you are, so the app is the one to rely on — above all for an SOS.',
+    },
+    {
+      id: 'telegram-not-listed',
+      q: 'Why don’t I get Telegram messages about someone?',
+      text: 'Each person decides, for each circle, whether your Telegram hears about them, and you aren’t told if they said no. Settings → Telegram shows each person: Allowed, Asked (tap Remind — at most once a week), Needs the latest Loxymity (their app is too old to answer), In the app only (a child) or Not available (Private location). Nothing is sent about someone while they use ghost mode or Private location, have paused sharing or hide their location from that circle.',
+    },
+    {
+      id: 'telegram-children',
+      q: 'Are children’s alerts sent to Telegram?',
+      text: 'No. Children’s alerts stay in the Loxymity app: nothing about anyone under 18 is sent to Telegram — not their arrivals, not where they are, not even an SOS. Children can’t connect Telegram either.',
+    },
+    {
+      id: 'telegram-vs-whatsapp',
+      q: 'Why does WhatsApp answer differently from Telegram?',
+      text: 'They follow different rules. In WhatsApp you can ask about anyone in your permanent circles who shares their location with you — unless they are in ghost mode, have paused sharing, or one of you blocked the other — and the answer can include their battery and activity. In Telegram you get answers only about people who said yes for that circle, and only a nearby landmark or an area and how long ago — never a street, a battery level or how they are moving.',
+    },
+    {
+      id: 'telegram-blocked',
+      q: 'What if Telegram is down or blocked where I am?',
+      text: 'Then Telegram messages don’t arrive, but your Loxymity app alerts still do. Settings → Telegram shows when Telegram stopped accepting messages, for example “Telegram hasn’t accepted messages since 9:10 PM — your alerts still come to this app”. Messages that can’t be delivered in time are not sent late.',
+    },
+    {
+      id: 'telegram-what-it-sees',
+      q: 'What does Telegram see?',
+      text: 'The messages our bot sends you and what you send our bot. Telegram keeps them in your chat until you delete them, on every device signed in to your Telegram, and they are not end-to-end encrypted. Our messages are marked so they can’t be forwarded or saved, but anyone who can see your screen can still read or photograph them. Telegram never gets a street address, a pin on a map or anything about a child from us. It is a separate company, with its own privacy policy.',
+      more: { href: '/privacy/#telegram', label: 'Telegram in our Privacy Policy' },
+    },
+    {
+      id: 'telegram-stop',
+      q: 'How do I stop Telegram messages?',
+      text: 'If you connected Telegram: Settings → Telegram → Disconnect, or send /stop to our bot, or block the bot. If someone else’s Telegram hears about you: in Settings → Telegram choose Don’t allow for that circle (in Simple mode, Settings → Who hears about me). Either way it applies straight away, and we delete what we sent in the last 48 hours; older messages stay in that chat until its owner deletes them.',
+    },
+    {
+      id: 'telegram-limit',
+      q: 'Is there a limit on Telegram messages?',
+      text: 'Place alerts are counted: 50 a month on the free plan, 500 with Gold, and unlimited with Platinum or Infinite — on the plan of the circle each alert comes from (a circle in its free Platinum week counts as Platinum for those 7 days). SOS and “Haven’t heard from” messages are never counted. When a month’s place alerts run out, the bot tells you once, and they start again on the 1st. Questions use the same monthly allowance as questions in WhatsApp.',
+    },
+    {
+      id: 'telegram-codes',
+      q: 'Will Loxymity ever ask for a code or password in Telegram?',
+      text: 'Never. Our bot never asks for a sign-in code, a password or a payment. You connect Telegram from the Loxymity app and confirm it in the app. If anyone in Telegram asks you for a code, don’t reply and don’t share it, and tell us at support@loxymity.com.',
+    },
+  ],
+};
 
 const GROUPS: Group[] = [
   {
@@ -113,7 +184,7 @@ const GROUPS: Group[] = [
       {
         id: 'who-can-see',
         q: 'Who can see where I am?',
-        text: 'The people in the circles you join. Circles are invite-only: each invite is a single-use code, and invites sent by ordinary members wait for an owner’s or admin’s approval. A share link you create shows your live location to anyone who has it until it expires (at most 24 hours). If someone in your circle links WhatsApp, they — and anyone who can use that WhatsApp account — can ask where you are, unless you are in ghost mode, have paused sharing or have blocked them. If someone in your circle connects an Amazon Echo and you say yes, their Echo can say when you arrive at or leave that circle’s places and where you are, and anyone near it can hear. Nobody else can.',
+        text: `The people in the circles you join. Circles are invite-only: each invite is a single-use code, and invites sent by ordinary members wait for an owner’s or admin’s approval. A share link you create shows your live location to anyone who has it until it expires (at most 24 hours). If someone in your circle links WhatsApp, they — and anyone who can use that WhatsApp account — can ask where you are, unless you are in ghost mode, have paused sharing or have blocked them. If someone in your circle connects an Amazon Echo and you say yes, their Echo can say when you arrive at or leave that circle’s places and where you are, and anyone near it can hear.${TELEGRAM_WHO_CAN_SEE} Nobody else can.`,
       },
       {
         id: 'battery',
@@ -291,6 +362,7 @@ const GROUPS: Group[] = [
       },
     ],
   },
+  ...(TELEGRAM_HELP_LIVE ? [TELEGRAM_GROUP] : []),
 ];
 
 const ALL_ITEMS = GROUPS.flatMap((g) => g.items);

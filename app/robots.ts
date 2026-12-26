@@ -8,8 +8,9 @@ export default function robots(): MetadataRoute.Robots {
     rules: [{
       userAgent: '*',
       allow: '/',
-      // Private or per-person pages: the dashboard and admin console, Alexa linking, invite and share links.
-      disallow: ['/admin/', '/alexa/', '/dashboard/', '/join/', '/p/', '/pair/', '/share/'],
+      // Private or per-person pages: the dashboard and admin console, Alexa linking, invite and share links,
+      // "Open in Loxymity" links (/o/).
+      disallow: ['/admin/', '/alexa/', '/dashboard/', '/join/', '/o/', '/p/', '/pair/', '/share/'],
     }],
     sitemap: 'https://loxymity.com/sitemap.xml',
   };

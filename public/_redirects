@@ -7,6 +7,11 @@
 /p/:code/  /p/  200
 /p/:code   /p/  200
 
+# "Open in Loxymity" (Telegram buttons, app repo plan-to-add-telegram-hashed-brook.md): https://loxymity.com/o/sos,
+# /o/care, /o/telegram are one static page; with the app installed the Universal Link / App Link opens the app first.
+/o/:kind/  /o/  200
+/o/:kind   /o/  200
+
 # Social short links (2026-12-10): loxymity.com/ig, /fb, /yt → the /get/ page, which reads the short
 # path from the address bar and sends a phone to its store with a campaign attached (app/get/page.tsx).
 /ig   /get/  200

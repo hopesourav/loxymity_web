@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { LegalPage, Section, Sub, List, Callout, LEGAL_VERSION, LEGAL_EFFECTIVE } from '../_components/LegalPage';
+import { LegalPage, Section, Sub, List, Callout, LEGAL_VERSION, LEGAL_EFFECTIVE, TELEGRAM_UPDATED } from '../_components/LegalPage';
+import { TELEGRAM_TERMS_VERSION } from '../_lib/telegram';
 
 export const metadata: Metadata = {
   title: 'Terms of Service — Loxymity',
@@ -13,13 +14,21 @@ export default function TermsOfService() {
       title="Terms of Service"
       version={LEGAL_VERSION}
       effective={LEGAL_EFFECTIVE}
+      notice={
+        <>
+          Updated {TELEGRAM_UPDATED}: Telegram (sections 3, 4.4,{' '}
+          <a href="#telegram" className="text-primary hover:underline">4.6</a>, 4.10, 6.6 and 9). Version{' '}
+          {LEGAL_VERSION} still applies, and you are not asked to accept it again: the Telegram terms apply only if
+          you connect Telegram, and you accept them when you do.
+        </>
+      }
       intro={
         <>
           <p>
             These Terms are a contract between you and AMSEK RESEARCH LABS LLP, a limited liability
             partnership registered in India, which operates Loxymity. They cover the Loxymity apps for
             iPhone and Android, the website at loxymity.com, the web dashboard, and the Loxymity
-            integrations with WhatsApp and Alexa (together, the &ldquo;Service&rdquo;).
+            integrations with WhatsApp, Alexa and Telegram (together, the &ldquo;Service&rdquo;).
           </p>
           <p>
             <strong className="text-dark-text">Please read sections 4, 6, 15, 16 and 17 carefully.</strong>{' '}
@@ -87,7 +96,7 @@ export default function TermsOfService() {
           private groups called circles. Features include a live map, location history, places with
           arrival and leave alerts, SOS alerts, crash detection, driving reports, messaging, voice and
           video calls, trips and live ETAs, flight tracking, official hazard alerts, share links, an
-          offline Bluetooth relay, an assistant reachable in the app, WhatsApp and Alexa, and
+          offline Bluetooth relay, an assistant reachable in the app, WhatsApp, Alexa and Telegram, and
           encrypted backups. What each plan includes is shown in the app and on our{' '}
           <a href="/#pricing">pricing page</a>.
         </p>
@@ -159,7 +168,7 @@ export default function TermsOfService() {
         <Sub title="4.4 Data you take outside Loxymity">
           <p>
             If you copy, screenshot, export, forward or otherwise take information about another person
-            out of the Service — including through a share link, the web dashboard, WhatsApp or Alexa —
+            out of the Service — including through a share link, the web dashboard, WhatsApp, Alexa or Telegram —
             you become responsible for that copy and for complying with the law in how you use, store,
             disclose and delete it.
           </p>
@@ -172,7 +181,7 @@ export default function TermsOfService() {
             share links, and a share link never shows a child&rsquo;s location.
           </p>
         </Sub>
-        <Sub id="alexa" title="4.6 WhatsApp, Alexa and other linked accounts">
+        <Sub id="alexa" title="4.6 WhatsApp, Alexa, Telegram and other linked accounts">
           <p>
             If you link WhatsApp, anyone who can use that WhatsApp account may ask about the people in your
             circles and read the answers, which include their name, location, place and battery. Keep that
@@ -194,6 +203,39 @@ export default function TermsOfService() {
             own terms, and Amazon may keep what your Echo says in your voice history. We may change, limit or
             withdraw Loxymity on Alexa at any time. Amazon, Alexa, Echo and all related marks are trademarks of
             Amazon.com, Inc. or its affiliates.
+          </p>
+          <p id="telegram" className="scroll-mt-24">
+            If you connect Telegram (you must be 18 or over), our bot may send messages to your Telegram account about
+            the people in your circles: when they arrive at, leave or pass by that circle&rsquo;s places, when their
+            phone stops reporting and when it is back, that someone pressed SOS, and answers when you ask where
+            someone is — a nearby landmark or an area, never a street. It sends a message that names a person only if
+            that person said yes, for a circle you share, in their own Loxymity app, and it stops when they take it
+            back; it never sends anything about anyone under 18. In a circle with at least three other adults, an SOS
+            from an adult who has not said yes may be sent without their name.
+          </p>
+          <p>
+            Your duties: keep your Telegram account secure — your Telegram chats can be opened on every device signed
+            in to it, so sign out of devices you no longer use, and disconnect Telegram in Settings → Telegram if you
+            lose control of the account. Do not forward, copy, screenshot or show these messages to anyone they are not
+            meant for; what you take out of the Service is your responsibility (section 4.4). Loxymity never asks for a
+            sign-in code, a password or a payment in Telegram: do not give one to anyone who asks there.
+          </p>
+          <p>
+            Messages in Telegram are an extra copy: the alerts in the Loxymity app do not change, so do not rely on
+            Telegram as your only way to receive them. During quiet hours (on by default from 22:00 to 07:00 in your
+            time zone) messages arrive without sound; an SOS always rings. Place messages count against a monthly
+            allowance that depends on the plan of the circle they come from; messages about an SOS or about a phone
+            that stopped reporting are never counted. Loxymity on Telegram is not an emergency service and does not
+            contact emergency responders. Telegram is provided by Telegram Messenger Inc. under its own terms and privacy policy, which
+            apply to your use of it; it keeps your chats, may delete chats or limit bots, and may be blocked or
+            unavailable where you are — then messages are not delivered. We may change, limit or withdraw Loxymity on
+            Telegram at any time. Telegram is a trademark of Telegram FZ-LLC; Loxymity is not affiliated with,
+            sponsored or endorsed by Telegram.
+          </p>
+          <p>
+            These Telegram terms (this part of section 4.6, with sections 4.4, 4.10, 6.6 and 9) are version{' '}
+            {TELEGRAM_TERMS_VERSION}. You accept them in the app when you connect Telegram; they add to these Terms
+            and do not replace them.
           </p>
         </Sub>
         <Sub title="4.7 Call recording laws">
@@ -225,9 +267,10 @@ export default function TermsOfService() {
         <Sub title="4.10 Lock screens and shared devices">
           <p>
             Notifications and Lock Screen cards can show names, places, battery and SOS messages on a locked
-            phone. If other people can see or use your phone, tablet, WhatsApp account or Alexa device, they may
-            see information about the people in your circles. You are responsible for choosing the settings that
-            suit you (Settings → Notifications) and for keeping those devices and accounts secure.
+            phone. If other people can see or use your phone, tablet, WhatsApp account, Telegram account (on any
+            device signed in to it) or Alexa device, they may see information about the people in your circles.
+            You are responsible for choosing the settings that suit you (Settings → Notifications) and for keeping
+            those devices and accounts secure.
           </p>
         </Sub>
         <Sub title="4.11 Pausing, ghost mode and approximate location">
@@ -369,7 +412,7 @@ export default function TermsOfService() {
         <Sub title="6.6 Offline relay, assistant and other automated features">
           <p>
             The offline relay depends on other Loxymity phones being nearby and works on a best-effort
-            basis. Answers from the assistant (in the app, in WhatsApp or from Alexa) are produced
+            basis. Answers from the assistant (in the app, in WhatsApp, in Telegram or from Alexa) are produced
             automatically and can be wrong or out of date. Check anything important before you rely on
             it.
           </p>
@@ -569,8 +612,9 @@ export default function TermsOfService() {
       <Section title="9. Third-party services">
         <p>
           The Service relies on third parties, including Apple, Google, Meta (WhatsApp), Amazon (Alexa),
-          Agora (calls) and our hosting providers, listed in the Privacy Policy. Their services are
-          governed by their own terms, and we are not responsible for them.
+          Telegram, Agora (calls) and our hosting providers, listed in the Privacy Policy. Their services are
+          governed by their own terms, and we are not responsible for them. Naming a third party or its service
+          does not mean it endorses Loxymity, or that we endorse it.
         </p>
         <p>
           Parts of Loxymity use Google Maps features and content. Use of Google Maps features and

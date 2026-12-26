@@ -25,6 +25,12 @@
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex
 
+# "Open in Loxymity" links (Telegram buttons): alert and person ids are in the query string.
+/o/*
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex
+  Cache-Control: no-store
+
 # Alexa account linking: Amazon's request (state, redirect url) is in the query string.
 /alexa/*
   Referrer-Policy: no-referrer

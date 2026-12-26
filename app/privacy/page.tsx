@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { LegalPage, Section, Sub, List, Callout, Table, LEGAL_VERSION, LEGAL_EFFECTIVE } from '../_components/LegalPage';
+import { LegalPage, Section, Sub, List, Callout, Table, LEGAL_VERSION, LEGAL_EFFECTIVE, TELEGRAM_UPDATED } from '../_components/LegalPage';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy — Loxymity',
@@ -13,13 +13,21 @@ export default function PrivacyPolicy() {
       title="Privacy Policy"
       version={LEGAL_VERSION}
       effective={LEGAL_EFFECTIVE}
+      notice={
+        <>
+          Updated {TELEGRAM_UPDATED}: Telegram (sections 2.1,{' '}
+          <a href="#telegram" className="text-primary hover:underline">2.5</a>, 3, 4.3, 6, 7, 8, 10 and 11). Version{' '}
+          {LEGAL_VERSION} still applies, and you are not asked to accept it again: Telegram is optional, and nothing
+          that names you goes to someone else&rsquo;s Telegram unless you say yes.
+        </>
+      }
       intro={
         <>
           <p>
             Loxymity is a location-sharing app, so it handles some of the most personal data there is.
             This policy explains exactly what we collect, who can see it, where it goes, how long we keep
             it and what you can do about it. It applies to the Loxymity apps, loxymity.com, the web
-            dashboard and our WhatsApp and Alexa integrations.
+            dashboard and our WhatsApp, Alexa and Telegram integrations.
           </p>
           <Callout>
             <p className="text-dark-text font-semibold">The short version</p>
@@ -27,7 +35,7 @@ export default function PrivacyPolicy() {
               <li>We do not sell your data, show ads, or use your data to train AI models.</li>
               <li>
                 Your location is shared with the people in your circles — and, only if you choose, with
-                anyone holding a share link you create, or people asking through WhatsApp or Alexa.
+                anyone holding a share link you create, or people asking through WhatsApp, Alexa or Telegram.
               </li>
               <li>
                 Your circle sees more than a dot: history, battery, driving, arrivals and some phone
@@ -88,8 +96,10 @@ export default function PrivacyPolicy() {
               Apple, a token we use only to revoke the link when you delete your account.
             </li>
             <li>
-              <strong>Phone number:</strong> optional, verified through WhatsApp, and required for a parent
-              who invites a child. Used for verification, WhatsApp and Alexa, and safety features.
+              <strong>Phone number:</strong> optional, verified through WhatsApp or Telegram, and required for a
+              parent who invites a child. Used for verification, WhatsApp and Alexa, and safety features. With
+              Telegram, you share your number with our bot using Telegram&rsquo;s own button; we save it to your
+              account only, as with WhatsApp, and keep no Telegram record of it.
             </li>
             <li>
               <strong>Age and consent records:</strong> we ask for the month and year you were born but
@@ -260,7 +270,7 @@ export default function PrivacyPolicy() {
           </p>
         </Sub>
 
-        <Sub title="2.5 WhatsApp, Alexa and the assistant (optional)">
+        <Sub title="2.5 WhatsApp, Alexa, Telegram and the assistant (optional)">
           <List>
             <li>
               <strong>WhatsApp:</strong> your phone number, the messages you send to our WhatsApp number,
@@ -277,11 +287,26 @@ export default function PrivacyPolicy() {
               yes or no for each circle you share with them. We do not keep the words of anyone&rsquo;s questions —
               only that one was answered, for the monthly allowance. Voice recordings stay with Amazon.
             </li>
+            <li id="telegram" className="scroll-mt-24">
+              <strong>Telegram:</strong> if you connect Telegram (adults only): your Telegram user ID and the ID of
+              your chat with our bot, your Telegram first name and username, when you connected it and confirmed it
+              in the app, the terms you accepted, your Telegram settings (which alerts to send, whether place alerts
+              make a sound, whether it answers questions, your quiet hours and time zone), the messages you send to
+              our bot, and what we sent to your Telegram. We never keep your Telegram surname, photo or language, and
+              we never keep the phone number you share with our bot in our Telegram records (it is saved to your
+              account only, section 2.1). If someone in your circles connects Telegram, we keep your own yes or no for
+              each circle you share with them, with a record of each yes, no and withdrawal. If someone writes to our
+              bot without a Loxymity account connected, we keep only a daily count of such messages — not who they
+              are or what they wrote. While you verify your phone number through our bot, we keep your Telegram user
+              ID only to match the number to you, and delete it within 24 hours. Questions you send our bot are understood with the help of our language-model
+              provider, Groq (section 6), which receives only the text of the question.
+            </li>
             <li><strong>In-app assistant (Loxy):</strong> your questions and its answers.</li>
           </List>
           <p>
             Replies can include other circle members&rsquo; names, last known place, how long ago, battery
             and activity. Only the text of a question is sent to our language-model provider (section 6).
+            Answers in Telegram say less: only a nearby landmark or an area and how long ago (section 4.3).
           </p>
         </Sub>
 
@@ -429,7 +454,8 @@ export default function PrivacyPolicy() {
           rows={[
             ['Running the Service you asked for', 'Sharing your location with your circles, history, places and alerts, driving reports, messages, calls, trips, flights, share links, backups, integrations you link', 'Your consent (DPDP Act s.6); performing our contract with you (GDPR Art. 6(1)(b))'],
             ['Spoken alerts on an Echo (Alexa)', 'Saying a circle member’s arrivals, departures and whereabouts on another member’s Echo, and answering questions about them', 'The consent of the person spoken about, given for each circle and withdrawable at any time (DPDP Act s.6; GDPR Art. 6(1)(a)); for the person who connects the Echo, performing our contract with them (GDPR Art. 6(1)(b))'],
-            ['Safety and emergencies', 'SOS, crash and fall alerts, Care alerts when a phone stops reporting, the Wellbeing check you turn on, re-alerting a circle, emergency-hour calls', 'Consent; and, in an emergency, a legitimate use to respond to a threat to life or health (DPDP Act s.7); vital interests (GDPR Art. 6(1)(d))'],
+            ['Messages in Telegram', 'Telling another circle member, in their Telegram, when a person arrives at, leaves or passes by the circle’s places, when that person’s phone stops reporting and when it is back, and their name when they press SOS; and answering questions about the person there', 'The consent of the person the message is about, given for each circle and withdrawable at any time (DPDP Act s.6; GDPR Art. 6(1)(a)) — for people in the EEA, the UK and Switzerland, also their explicit consent to the transfer to Telegram (GDPR Art. 49(1)(a), section 7); for the person who connects Telegram, their consent (DPDP Act s.6) and performing our contract with them (GDPR Art. 6(1)(b))'],
+            ['Safety and emergencies', 'SOS, crash and fall alerts, Care alerts when a phone stops reporting, the Wellbeing check you turn on, re-alerting a circle, emergency-hour calls; a Telegram message that someone in a circle pressed SOS, without their name (section 4.3)', 'Consent; and, in an emergency, a legitimate use to respond to a threat to life or health (DPDP Act s.7); vital interests (GDPR Art. 6(1)(d))'],
             ['Keeping it working and secure', 'Diagnostics, crash reports, abuse prevention, fraud and plan-limit checks', 'Consent given when you accept this policy (DPDP Act); legitimate interests (GDPR Art. 6(1)(f))'],
             ['Billing', 'Plans, trials, renewals, referral rewards, partner codes and paying partners their share', 'Contract; legal obligations (tax and accounting); for paying partners, our legitimate interest in paying them correctly (GDPR Art. 6(1)(f))'],
             ['Improving sign-up', 'Optional usage statistics; anonymous sign-up diagnostics', 'Consent; the diagnostics are anonymous'],
@@ -437,7 +463,7 @@ export default function PrivacyPolicy() {
             ['Place names', 'Place-name reports you send, and checking them', 'Consent (DPDP Act); legitimate interests in accurate place names (GDPR Art. 6(1)(f))'],
             ['Business enquiries', 'Replying to an organisation that contacts us', 'Consent (DPDP Act); legitimate interests and steps before a contract (GDPR Art. 6(1)(b) and (f))'],
             ['Legal compliance', 'Responding to lawful requests, enforcing our Terms, keeping records the law requires', 'Legal obligation; legitimate uses under DPDP Act s.7'],
-            ['After you delete your account', 'The registration record (180 days) and the record of what you agreed to (3 years) the law requires, including any yes or no you gave to someone’s Echo naming you; a one-way fingerprint of your email and verified phone number (12 months) used only so a new account cannot claim a second free trial or referral reward; the store payment records of a plan bought after signing up with a partner’s code (as long as accounting and tax law requires)', 'Legal obligation (Information Technology Rules, 2021; DPDP Act s.6(10)); for the fingerprint, the purpose you accept in this policy (DPDP Act) and our legitimate interest in preventing abuse of free offers (GDPR Art. 6(1)(f))'],
+            ['After you delete your account', 'The registration record (180 days) and the record of what you agreed to (3 years) the law requires, including any yes or no you gave to someone’s Echo or Telegram naming you; a one-way fingerprint of your email and verified phone number (12 months) used only so a new account cannot claim a second free trial or referral reward; the store payment records of a plan bought after signing up with a partner’s code (as long as accounting and tax law requires)', 'Legal obligation (Information Technology Rules, 2021; DPDP Act s.6(10)); for the fingerprint, the purpose you accept in this policy (DPDP Act) and our legitimate interest in preventing abuse of free offers (GDPR Art. 6(1)(f))'],
           ]}
         />
         <p>
@@ -553,7 +579,7 @@ export default function PrivacyPolicy() {
             (at most 24 hours) or you revoke it. Never your history.
           </p>
         </Sub>
-        <Sub title="4.3 People asking through WhatsApp, Alexa or the assistant">
+        <Sub id="telegram-messages" title="4.3 People asking through WhatsApp, Alexa, Telegram or the assistant">
           <p>
             A circle member who links WhatsApp, or asks the in-app assistant, can get your name, last known
             place, how long ago, battery and activity. WhatsApp answers are delivered by Meta. Only members of
@@ -583,6 +609,32 @@ export default function PrivacyPolicy() {
             never names anyone under 18 and says nothing else about them. The person who connected an Echo can also
             be included on their own Echo (on unless they turn it off), so it can say their own arrivals and where
             they are.
+          </p>
+          <p>
+            A circle member&rsquo;s <strong>Telegram</strong> gets messages about you only if you said yes, for that
+            circle. When someone in your circles connects Telegram, you see their request in the Loxymity app
+            (Settings → Telegram; in Simple mode, Settings → Who hears about me) and choose for each circle you share
+            with them. You can change or take back your answer there at any time, and the person who connected it is
+            never told you said no. With a yes, their Telegram gets a message when you arrive at, leave or pass by that
+            circle&rsquo;s places; when your phone stops reporting and when it reports again (never where you are);
+            your name if you press SOS in that circle (never where you are); and answers to &ldquo;where is…?&rdquo; or
+            &ldquo;has … reached…?&rdquo; with a nearby landmark or an area and how long ago — never a street, your
+            battery, your speed, your circle or a pin on a map. Without a yes, if you press SOS, a message that says
+            only that someone in that circle pressed SOS may go to their Telegram — and only in a circle with at least
+            three other adults, and only if you are an adult. Nothing is sent about you while you use ghost mode or
+            Private location, have paused sharing or hide your location from that circle, and with Private location on
+            you cannot be asked. With approximate location on, messages about the circle&rsquo;s own places still go,
+            and answers give only your area. Nothing about anyone under 18 is sent to Telegram.
+          </p>
+          <p>
+            Telegram is run by Telegram Messenger Inc., a company outside India and the EU that is not our processor.
+            It delivers these messages and keeps them in that person&rsquo;s chat, under its own terms and privacy
+            policy, until that person deletes them — even if you later say no. When you say no, we delete what we sent
+            about you in the last 48 hours; older messages can be deleted only by that person, because Telegram lets
+            us delete our own messages only for 48 hours. Their chats can be opened on every device signed in to their
+            Telegram account. The messages are not end-to-end encrypted. We ask Telegram to stop them being forwarded
+            or saved from the chat, but anyone who can see the screen can still read or photograph them. Telegram
+            messages are in English.
           </p>
         </Sub>
         <Sub title="4.4 Your profile photo">
@@ -656,7 +708,7 @@ export default function PrivacyPolicy() {
             ['Apple (MapKit and iOS) and Google Play services', 'Maps on iPhone; turning coordinates into place names on your phone', 'Map viewport; the coordinates being named'],
             ['BigDataCloud', 'Place names for assistant answers (fallback)', 'Coordinates'],
             ['OpenWeather, WeatherAPI', 'Weather on the map', 'A location'],
-            ['Groq', 'Understanding questions asked to the assistant; comparing place-name reports', 'Only the text of a question; for place reports, place names, types and public map information — never who reported it'],
+            ['Groq', 'Understanding questions asked to the assistant and to our Telegram bot; comparing place-name reports', 'Only the text of a question; for place reports, place names, types and public map information — never who reported it'],
             ['OpenStreetMap (Overpass servers) and Wikidata (Wikimedia Foundation)', 'Checking place-name reports against public map data', 'The name and approximate area of the place being checked — nothing about you'],
             ['GitHub (Microsoft)', 'Running our scheduled maintenance and backup jobs; storing our backups', 'A copy of our database while a backup is made; stored backups are encrypted first, so GitHub cannot read them'],
             ['Neon (Databricks), Frankfurt, Germany', 'A copy of our database used to analyse how the Service works and to test changes safely', 'Account and service data, with passwords, sign-in tokens and other secrets removed or scrambled'],
@@ -664,6 +716,7 @@ export default function PrivacyPolicy() {
             ['Meta (WhatsApp Business Platform)', 'WhatsApp verification and questions, if you link WhatsApp', 'Your phone number, your messages and our replies'],
             ['Amazon (Alexa)', 'Spoken Loxymity alerts and answers on an Echo, if a circle member connects one', 'What the Echo is given to say (a name, a place or area, the kind of event), the questions asked, and the names of the people who said yes (so Alexa can recognise them); Amazon processes voice recordings under its own privacy notice and decides how long they are kept'],
             ['Amazon Web Services (Virginia and Oregon, USA; Ireland)', 'Passing Alexa’s messages about an Echo’s Loxymity alert device to us', 'Those device messages and the Amazon account identifier in them — never your location'],
+            ['Telegram Messenger Inc. (Telegram Bot Platform) — an independent company and not our processor; its representative in the EU is EDPO, Brussels', 'Delivering our messages to the Telegram of a person who connects it; passing us what people send our bot (questions, and a phone number shared to verify it)', 'The messages we send to someone’s Telegram and our replies there — names, the circle’s place names and its name, times, that someone pressed SOS or that a phone stopped reporting, and answers with a nearby landmark or an area; never a street, a position, a battery level or anything about anyone under 18 — and an “Open in Loxymity” link'],
             ['adsb.lol, adsbdb, FlightAware', 'Flight tracking', 'Flight numbers; FlightAware pages you open receive your IP address'],
             ['RevenueCat, Apple App Store, Google Play', 'Purchases and subscription status', 'Your account ID and purchase records — never your location'],
             ['Razorpay', 'Payments for plans bought on loxymity.com, when we offer them', 'Your name, email address, phone number, the plan and the payment — never your location'],
@@ -671,6 +724,12 @@ export default function PrivacyPolicy() {
             ['Government alert feeds (NDMA SACHET, US National Weather Service)', 'Official hazard alerts', 'Nothing about you; we match alerts to your circle on our own servers'],
           ]}
         />
+        <p>
+          Telegram is not one of our processors. Messages we send to someone&rsquo;s Telegram are delivered and kept by
+          Telegram, which decides itself how it stores and uses them under its own terms and privacy policy; we do
+          not control that. This is why we send them only to the person who connected Telegram, and never name anyone
+          there who has not said yes (section 4.3).
+        </p>
       </Section>
 
       <Section title="7. International transfers">
@@ -684,6 +743,19 @@ export default function PrivacyPolicy() {
           Government of India restricts. For people in the EEA, UK and Switzerland, we rely on the
           safeguards our providers offer, such as the European Commission&rsquo;s Standard Contractual
           Clauses and the UK addendum included in their data processing terms, where those apply.
+        </p>
+        <p id="telegram-transfers" className="scroll-mt-24">
+          <strong>Telegram is different.</strong> When someone in your circles connects Telegram and you say yes, the
+          messages about you (section 4.3) go to Telegram Messenger Inc., a company outside India and the EU that
+          decides itself where it keeps them. We have no Standard Contractual Clauses or other data-protection contract
+          with Telegram, and no adequacy decision covers it. For people in the EEA, the UK and Switzerland we
+          therefore send messages about you to Telegram only with your explicit consent to this transfer (GDPR Art.
+          49(1)(a)), which you give with your yes for a circle — and the person who connects Telegram gives theirs when
+          they connect it. The risks: the law where Telegram keeps the messages may protect them less than the law
+          where you live; you may not be able to enforce your rights against Telegram, or have an authority enforce
+          them for you; authorities there may be able to ask Telegram for them; and Telegram keeps them in the
+          recipient&rsquo;s chat until the recipient deletes them, even after you take back your yes. You can say no,
+          or take back a yes, at any time (Settings → Telegram).
         </p>
       </Section>
 
@@ -700,8 +772,13 @@ export default function PrivacyPolicy() {
             ['WhatsApp messages', 'Content 30 days; the record that a message was handled, 90 days.'],
             ['Saved WhatsApp questions', 'Until you delete your account or ask us to delete them.'],
             ['Your Alexa connection', 'Until you disconnect it, or Amazon tells us the skill was turned off; the “Loxymity alert” device is then removed from the Alexa app. Your Alexa settings (the terms you accepted, quiet hours, time zone): until you delete your account.'],
-            ['Your yes or no to someone’s Echo naming you', 'Until you change it, either of you leaves that circle, or 30 days after their last Echo was disconnected. The record of each yes, no and withdrawal: 3 years, also after either account is deleted, as proof of consent.'],
+            ['Your yes or no to someone’s Echo or Telegram naming you', 'Until you change it, either of you leaves that circle, or 30 days after their last Echo was disconnected (for Telegram, 30 days after they disconnected it). The record of each yes, no and withdrawal: 3 years, also after either account is deleted, as proof of consent.'],
             ['What an Echo was given to say', '1 day. A short record that a message was sent, without its words: 30 days.'],
+            ['Your Telegram connection', 'Until you disconnect it, block our bot or delete your account; then erased within a day. Restoring an account within its 7 days does not reconnect Telegram.'],
+            ['Your messages to our Telegram bot', 'The words: 30 days. The record that a message was handled: 90 days. If you have not connected Telegram: only a daily count of such messages, never who sent them or what they said.'],
+            ['What we sent to a Telegram', 'The words: 1 day. A short record that a message was sent, without its words: 30 days.'],
+            ['Phone verification through Telegram', 'Deleted within 24 hours; the verified number itself is kept with your account (section 2.1).'],
+            ['Messages in a Telegram chat', 'Kept by Telegram in the recipient’s chat until the recipient deletes them. When you say no, disconnect Telegram or delete your account, we delete what we sent in the last 48 hours — Telegram lets us delete our own messages only for 48 hours.'],
             ['Call recordings', 'Recording is switched off. Recordings made before 30 October 2026 are deleted 28 days after their call, including after an account is deleted. Calls involving anyone under 18 were never recorded.'],
             ['A child’s history on any phone that keeps a copy (including a parent’s) and in backups', '48 hours.'],
             ['Reports and the copy of a reported message', 'As long as needed to deal with the report and any related safety or legal matter.'],
@@ -744,14 +821,15 @@ export default function PrivacyPolicy() {
             <strong>Adults have 7 days to change their mind.</strong> Straight away you are signed out on
             every device and you disappear from your circles — from their map and member lists — your
             share links stop working and your notifications stop; anything your phones still send is
-            discarded. Messages and past place alerts you already shared stay visible to them until the
-            deletion runs. To keep your account, sign in within the 7 days and tap Restore. You can also choose to delete it immediately. <strong>Accounts of anyone under 18 are deleted
+            discarded. Your Telegram connection ends at once, and we delete what we sent to your Telegram in the
+            last 48 hours (restoring the account does not reconnect it). Messages and past place alerts you already
+            shared stay visible to them until the deletion runs. To keep your account, sign in within the 7 days and tap Restore. You can also choose to delete it immediately. <strong>Accounts of anyone under 18 are deleted
             straight away.</strong>
           </p>
           <p>
             When the deletion runs — normally within a day of the date we gave you — we remove your
             profile, photo, location data, drives, places, messages, diagnostic logs, Vault backup,
-            WhatsApp and Alexa records and the Apple sign-in link. Circles you own pass to another adult
+            WhatsApp, Alexa and Telegram records and the Apple sign-in link. Circles you own pass to another adult
             member, or are deleted if no other adult is left; direct-message threads are removed for both
             people.
           </p>
@@ -837,6 +915,10 @@ export default function PrivacyPolicy() {
           <li>a circle is never handed to a child when the last adult leaves or deletes their account — it is deleted instead;</li>
           <li>children see no plans, offers or referral rewards, get no billing notifications, and no usage statistics are collected from them;</li>
           <li>children cannot send fall and crash samples or turn on the Wellbeing check;</li>
+          <li>
+            children cannot connect Telegram, and nothing naming a child is ever sent to anyone&rsquo;s Telegram — a
+            child&rsquo;s SOS is never sent there at all;
+          </li>
           <li>a child cannot block the parent or guardian who consented for them, but can report anything to us.</li>
         </List>
         <p>
@@ -875,6 +957,11 @@ export default function PrivacyPolicy() {
             <li>
               Turn off Help improve fall and crash detection (everything you shared is deleted) and the Wellbeing
               check.
+            </li>
+            <li>
+              Say yes or no, for each circle, to someone&rsquo;s Echo or Telegram hearing about you, and change it at
+              any time (Settings → Alexa, Settings → Telegram; in Simple mode, Settings → Who hears about me).
+              Disconnect your own Telegram in Settings → Telegram, or send /stop to our bot.
             </li>
             <li>Change or withdraw phone permissions (location, motion, contacts, calendar, Bluetooth, notifications) in your phone&rsquo;s settings.</li>
             <li>Edit your name, photo and phone number; shorten or delete the history kept on your phone.</li>

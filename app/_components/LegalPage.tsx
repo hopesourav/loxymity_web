@@ -14,10 +14,12 @@ import { SiteNav } from './SiteNav';
  * and asks every user to accept them again whenever `TERMS_VERSION` / `PRIVACY_VERSION` changes.
  * The `version` shown here must match those constants.
  */
-export function LegalPage({ title, version, effective, intro, children }: {
+export function LegalPage({ title, version, effective, notice, intro, children }: {
   title: string;
   version: string;
   effective: string;
+  /** A dated note for an addition published without a new version (see TELEGRAM_UPDATED). */
+  notice?: React.ReactNode;
   intro?: React.ReactNode;
   children: React.ReactNode;
 }) {
@@ -31,6 +33,7 @@ export function LegalPage({ title, version, effective, intro, children }: {
           <p className="text-dark-muted text-sm">
             Version {version} · Effective {effective}
           </p>
+          {notice && <p className="text-dark-muted text-sm mt-1">{notice}</p>}
           <p className="text-dark-muted text-sm mt-1">
             AMSEK RESEARCH LABS LLP (&ldquo;Loxymity&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, &ldquo;our&rdquo;)
           </p>
@@ -136,5 +139,26 @@ export const LEGAL_EFFECTIVE: string = '16 November 2026';
 if (LEGAL_EFFECTIVE === 'SET-ON-RELEASE' && process.env.LEGAL_PREVIEW !== '1') {
   throw new Error(
     'LEGAL_EFFECTIVE is unset: set it (app/_components/LegalPage.tsx) to the day the app release carrying TERMS_VERSION / PRIVACY_VERSION 2026-11-16 ships.',
+  );
+}
+
+/**
+ * Telegram (app repo plan ~/.claude/plans/plan-to-add-telegram-hashed-brook.md rev 3, section 9) is added
+ * to /privacy and /terms WITHOUT a new LEGAL_VERSION, like Alexa (ed8ae7f, 2026-12-23): the feature is
+ * opt-in, the in-app consent sheet is the notice, the person who connects Telegram accepts the separate
+ * terms version `telegram-2027-01` when linking, and each person written about says yes per circle
+ * (`telegram-consent-2027-01`) — so nobody is asked to accept the whole policy again. Both pages carry a
+ * dated "Updated" note under the version line instead, and the published text is archived (owner step).
+ *
+ * Publish order (plan section 4, step S1): this text goes live BEFORE the Telegram webhook exists, and only
+ * after the owner signs it off. TELEGRAM_UPDATED is the day it is published: set it when merging. Until then
+ * a Cloudflare Pages build refuses to run (as LEGAL_EFFECTIVE does), so this text cannot reach loxymity.com
+ * by accident. Preview locally with LEGAL_PREVIEW=1 npm run build.
+ */
+export const TELEGRAM_UPDATED: string = 'SET-ON-PUBLISH';
+
+if (TELEGRAM_UPDATED === 'SET-ON-PUBLISH' && process.env.LEGAL_PREVIEW !== '1') {
+  throw new Error(
+    'TELEGRAM_UPDATED is unset: set it (app/_components/LegalPage.tsx) to the day the Telegram privacy and terms text is published (plan step S1).',
   );
 }
