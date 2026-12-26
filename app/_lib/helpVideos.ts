@@ -47,7 +47,7 @@ export const HELP_VIDEO_GROUPS: { title: string; videos: HelpVideo[] }[] = [
     { key: 'schedule', id: '9i9jhGsiJ8c', title: 'The Schedule: plan where someone should be', seconds: 106 },
   ] },
   { title: 'Safety', videos: [
-    { key: 'sos', id: '1bm9zzDsujc', title: 'How SOS works: send one, and answer one', seconds: 109 },
+    { key: 'sos', id: 'alVxkV2HrT8', title: 'How SOS works: send one, and answer one', seconds: 146 },
     { key: 'safetyAlerts', id: 'J4ndDi1bVFU', title: 'Crash check, fall detection, low battery and official warnings', seconds: 109 },
   ] },
   { title: 'Sharing and privacy', videos: [
