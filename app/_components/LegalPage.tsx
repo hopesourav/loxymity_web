@@ -162,3 +162,26 @@ if (TELEGRAM_UPDATED === 'SET-ON-PUBLISH' && process.env.LEGAL_PREVIEW !== '1') 
     'TELEGRAM_UPDATED is unset: set it (app/_components/LegalPage.tsx) to the day the Telegram privacy and terms text is published (plan step S1).',
   );
 }
+
+/**
+ * Our WhatsApp number's front door (app repo plan ~/.claude/plans/come-up-with-a-temporal-pnueli.md, migration
+ * 0630) is added to /privacy WITHOUT a new LEGAL_VERSION, like Telegram and Alexa: it changes how we count and
+ * block numbers that write to us, not what an account holder agreed to, so the page carries a dated "Updated"
+ * note under the version line instead. The owner signed the wording off on 2026-12-28 (sign-off pack in
+ * ~/Desktop/Loxymity/Loxymity-Legal-Archive/2026-12-27-whatsapp-front-door/).
+ *
+ * Two steps (the plan's D1), because one sentence is only true once the switch is on:
+ *   step A  everything except the "no AI, no files" sentence — published BEFORE
+ *           system_flags.whatsapp_front_door_enabled is switched on;
+ *   step B  that one sentence in section 2.5 — published right AFTER the switch.
+ * WHATSAPP_UPDATED is the day step A is published: set it in the commit that publishes it (step B leaves it
+ * alone). Until then a Cloudflare Pages build refuses to run (as TELEGRAM_UPDATED does), so this text cannot
+ * reach loxymity.com by accident. Preview locally with LEGAL_PREVIEW=1 npm run build.
+ */
+export const WHATSAPP_UPDATED: string = 'SET-ON-PUBLISH';
+
+if (WHATSAPP_UPDATED === 'SET-ON-PUBLISH' && process.env.LEGAL_PREVIEW !== '1') {
+  throw new Error(
+    'WHATSAPP_UPDATED is unset: set it (app/_components/LegalPage.tsx) to the day the WhatsApp privacy text is published (step A of the WhatsApp front door).',
+  );
+}

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { LegalPage, Section, Sub, List, Callout, Table, LEGAL_VERSION, LEGAL_EFFECTIVE, TELEGRAM_UPDATED } from '../_components/LegalPage';
+import { LegalPage, Section, Sub, List, Callout, Table, LEGAL_VERSION, LEGAL_EFFECTIVE, TELEGRAM_UPDATED, WHATSAPP_UPDATED } from '../_components/LegalPage';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy — Loxymity',
@@ -20,6 +20,12 @@ export default function PrivacyPolicy() {
           {LEGAL_VERSION} still applies, and you are not asked to accept it again: Telegram is optional, and nothing
           that names you goes to someone else&rsquo;s Telegram unless you say yes. Also added the same day: how long
           sign-in records are kept (sections 2.1 and 8).
+          <span className="block mt-1">
+            Updated {WHATSAPP_UPDATED}: our WhatsApp number (sections{' '}
+            <a href="#whatsapp" className="text-primary hover:underline">2.5</a>, 6, 8 and 11) — the counts we keep
+            to stop floods of messages, and the numbers we block. Version {LEGAL_VERSION} still applies, and you are
+            not asked to accept it again.
+          </span>
         </>
       }
       intro={
@@ -275,9 +281,15 @@ export default function PrivacyPolicy() {
 
         <Sub title="2.5 WhatsApp, Alexa, Telegram and the assistant (optional)">
           <List>
-            <li>
+            <li id="whatsapp" className="scroll-mt-24">
               <strong>WhatsApp:</strong> your phone number, the messages you send to our WhatsApp number,
-              and our replies.
+              and our replies. This applies to anyone who writes to our WhatsApp number, with or without a Loxymity
+              account. To keep the number working for everyone, we also keep, for each number that writes to us, how
+              many messages, replies and files it sent in the last hours — against a one-way scrambled code of the
+              number, not the number itself — for 48 hours. A number that sends far more messages than people
+              normally do is muted automatically for a day: we tell it once, in WhatsApp, and we do not keep what it
+              sends while it is muted. We also keep a list of numbers we have blocked for abusing the line (section
+              8), and ask Meta to stop delivering their messages.
             </li>
             <li id="alexa">
               <strong>Alexa:</strong> if you connect an Amazon Echo (adults only): the identifiers Amazon gives
@@ -712,12 +724,12 @@ export default function PrivacyPolicy() {
             ['Apple (MapKit and iOS) and Google Play services', 'Maps on iPhone; turning coordinates into place names on your phone', 'Map viewport; the coordinates being named'],
             ['BigDataCloud', 'Place names for assistant answers (fallback)', 'Coordinates'],
             ['OpenWeather, WeatherAPI', 'Weather on the map', 'A location'],
-            ['Groq', 'Understanding questions asked to the assistant and to our Telegram bot; comparing place-name reports', 'Only the text of a question; for place reports, place names, types and public map information — never who reported it'],
+            ['Groq', 'Understanding questions asked to the assistant (in the app and in WhatsApp) and to our Telegram bot; comparing place-name reports', 'Only the text of a question; for place reports, place names, types and public map information — never who reported it'],
             ['OpenStreetMap (Overpass servers) and Wikidata (Wikimedia Foundation)', 'Checking place-name reports against public map data', 'The name and approximate area of the place being checked — nothing about you'],
             ['GitHub (Microsoft)', 'Running our scheduled maintenance and backup jobs; storing our backups', 'A copy of our database while a backup is made; stored backups are encrypted first, so GitHub cannot read them'],
             ['Neon (Databricks), Frankfurt, Germany', 'A copy of our database used to analyse how the Service works and to test changes safely', 'Account and service data, with passwords, sign-in tokens and other secrets removed or scrambled'],
             ['Google (ML Kit) and Apple (Translation)', 'Translating official alerts, on your phone', 'Nothing — the text is translated on your phone; it downloads the language pack from Google or Apple'],
-            ['Meta (WhatsApp Business Platform)', 'WhatsApp verification and questions, if you link WhatsApp', 'Your phone number, your messages and our replies'],
+            ['Meta (WhatsApp Business Platform)', 'WhatsApp verification and questions; whatever anyone sends our WhatsApp number; blocking numbers that abuse it', 'Your phone number, your messages and our replies; for a number we block, that number'],
             ['Amazon (Alexa)', 'Spoken Loxymity alerts and answers on an Echo, if a circle member connects one', 'What the Echo is given to say (a name, a place or area, the kind of event), the questions asked, and the names of the people who said yes (so Alexa can recognise them); Amazon processes voice recordings under its own privacy notice and decides how long they are kept'],
             ['Amazon Web Services (Virginia and Oregon, USA; Ireland)', 'Passing Alexa’s messages about an Echo’s Loxymity alert device to us', 'Those device messages and the Amazon account identifier in them — never your location'],
             ['Telegram Messenger Inc. (Telegram Bot Platform) — an independent company and not our processor; its representative in the EU is EDPO, Brussels', 'Delivering our messages to the Telegram of a person who connects it; passing us what people send our bot (questions, and a phone number shared to verify it)', 'The messages we send to someone’s Telegram and our replies there — names, the circle’s place names and its name, times, that someone pressed SOS or that a phone stopped reporting, and answers with a nearby landmark or an area; never a street, a position, a battery level or anything about anyone under 18 — and an “Open in Loxymity” link'],
@@ -773,7 +785,9 @@ export default function PrivacyPolicy() {
             ['Circle messages', '90 days.'],
             ['Direct messages', 'Until the account of either person is deleted.'],
             ['Assistant conversations in the app', '30 days.'],
-            ['WhatsApp messages', 'Content 30 days; the record that a message was handled, 90 days.'],
+            ['WhatsApp messages', 'Content 30 days; the record that a message was handled, 90 days. A message we do not answer because its number is blocked, muted or over a limit is counted but not kept.'],
+            ['Message counts per WhatsApp number', 'Per number, against a one-way scrambled code of it: 48 hours after the number’s last message. Totals per hour with no number in them: 14 days.'],
+            ['WhatsApp numbers we block for abuse', 'The number, the date, the reason we noted and which administrator blocked it: 12 months, then deleted. It is not part of any account, so it is not removed when an account is deleted.'],
             ['Saved WhatsApp questions', 'Until you delete your account or ask us to delete them.'],
             ['Your Alexa connection', 'Until you disconnect it, or Amazon tells us the skill was turned off; the “Loxymity alert” device is then removed from the Alexa app. Your Alexa settings (the terms you accepted, quiet hours, time zone): until you delete your account.'],
             ['Your yes or no to someone’s Echo or Telegram naming you', 'Until you change it, either of you leaves that circle, or 30 days after their last Echo was disconnected (for Telegram, 30 days after they disconnected it). The record of each yes, no and withdrawal: 3 years, also after either account is deleted, as proof of consent.'],
@@ -982,6 +996,12 @@ export default function PrivacyPolicy() {
             identity. We reply within 30 days, and resolve grievances within the time the law allows.
             Withdrawing consent does not affect what was done before, and some features cannot work without
             the data they need.
+          </p>
+          <p>
+            If you wrote to our WhatsApp number without a Loxymity account, email{' '}
+            <a href="mailto:privacy@loxymity.com">privacy@loxymity.com</a> with that number to ask what we hold
+            under it, to have it erased, or to ask us to lift a block. We may ask you to confirm the number by
+            sending us a word we give you from it.
           </p>
         </Sub>
         <Sub title="India (DPDP Act)">
