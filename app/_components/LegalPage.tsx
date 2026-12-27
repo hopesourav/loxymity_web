@@ -178,7 +178,7 @@ if (TELEGRAM_UPDATED === 'SET-ON-PUBLISH' && process.env.LEGAL_PREVIEW !== '1') 
  * alone). Until then a Cloudflare Pages build refuses to run (as TELEGRAM_UPDATED does), so this text cannot
  * reach loxymity.com by accident. Preview locally with LEGAL_PREVIEW=1 npm run build.
  */
-export const WHATSAPP_UPDATED: string = 'SET-ON-PUBLISH';
+export const WHATSAPP_UPDATED: string = '28 December 2026';
 
 if (WHATSAPP_UPDATED === 'SET-ON-PUBLISH' && process.env.LEGAL_PREVIEW !== '1') {
   throw new Error(
