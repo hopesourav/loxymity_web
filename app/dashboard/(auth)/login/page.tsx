@@ -6,6 +6,7 @@ import { LogoFull } from '../../../_components/Logo';
 import { supabase } from '../../_lib/client';
 import { captureNext, takeNext } from '../../_lib/nextPath';
 import { IconEye, IconEyeOff } from '../../_components/Icons';
+import { ENDED_QUERY } from '../../_lib/sessionProbe';
 
 export default function LoginPage() {
   const [email, setEmail]       = useState('');
@@ -15,6 +16,11 @@ export default function LoginPage() {
   const [loading, setLoading]   = useState(false);
   const [checking, setChecking] = useState(true);
   const [signupHref, setSignupHref] = useState('/dashboard/signup/');
+  // R2.9: the dashboard signed this tab out because its sign-in ended elsewhere (sessionProbe.ts).
+  const [ended, setEnded] = useState(false);
+  useEffect(() => {
+    setEnded(new URLSearchParams(window.location.search).get(ENDED_QUERY) === '1');
+  }, []);
 
   // Restore existing session; ?next= (dashboard paths only) survives the Google round trip.
   useEffect(() => {
@@ -113,6 +119,12 @@ export default function LoginPage() {
             </div>
           </div>
 
+          {ended && !error && (
+            <p className="text-sm text-dark-muted bg-dark-surface rounded-lg px-3 py-2">
+              You were signed out here because this sign-in ended — for example your phone took over your account, your
+              password was changed, or the account was deleted. Sign in again to continue.
+            </p>
+          )}
           {error && (
             <p className="text-sm text-brand-danger bg-brand-danger/10 rounded-lg px-3 py-2">
               {error}

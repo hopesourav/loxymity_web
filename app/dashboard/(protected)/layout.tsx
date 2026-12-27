@@ -14,6 +14,7 @@ import type {
 import { hasDashboardAccess } from '../../_lib/tiers';
 import { mergeLatestWithApprox, makeLiveRowFilter } from '../_lib/approxLocations';
 import { activeSos, isActiveSos, SOS_ACTIVE_WINDOW_MS } from '../_lib/sosActive';
+import { ENDED_QUERY, SESSION_PROBE_GAP_MS, sessionEnded } from '../_lib/sessionProbe';
 import Sidebar from '../_components/Sidebar';
 import SOSBanner from '../_components/SOSBanner';
 import { IconMenu } from '../_components/Icons';
@@ -52,9 +53,19 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   /** C1: the "I'm watching" lease for the open circle's positions (see startLease). */
   const leaseRef = useRef<{ timer: ReturnType<typeof setInterval> | null; onVis: (() => void) | null }>({ timer: null, onVis: null });
 
+  /** A sign-in ended elsewhere (sessionProbe.ts): leave this tab signed out, locally, and say why. */
+  const endedElsewhere = useCallback(async () => {
+    leaveChannels();
+    await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+    router.replace(`/dashboard/login/?${ENDED_QUERY}=1`);
+  }, [router]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const loadDashboard = useCallback(async () => {
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) { router.replace('/dashboard/login/'); return; }
+    // R2.9 (PRV-3): is this sign-in still alive? One Auth call; only session_not_found / user_not_found act.
+    const { error: userErr } = await supabase.auth.getUser();
+    if (sessionEnded(userErr as { code?: string } | null)) { await endedElsewhere(); return; }
 
     const { data: profile, error: profileErr } = await supabase
       .from('profiles')
@@ -325,6 +336,27 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     loadDashboard();
     return () => { subSeq.current += 1; leaveChannels(); cancelRosterReload(); };
   }, [loadDashboard]);
+
+  // R2.9: the tab back in view (or focused) asks again — at most once a minute.
+  useEffect(() => {
+    let last = Date.now();
+    let busy = false;
+    const check = () => {
+      if (document.visibilityState !== 'visible' || busy || Date.now() - last < SESSION_PROBE_GAP_MS) return;
+      busy = true;
+      last = Date.now();
+      void supabase.auth.getUser()
+        .then(({ error }) => (sessionEnded(error as { code?: string } | null) ? endedElsewhere() : undefined))
+        .catch(() => {})
+        .finally(() => { busy = false; });
+    };
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('focus', check);
+    return () => {
+      document.removeEventListener('visibilitychange', check);
+      window.removeEventListener('focus', check);
+    };
+  }, [endedElsewhere]);
 
   // An SOS nobody resolved stops being active after 24 h: drop it from the banner on time.
   useEffect(() => {
