@@ -18,7 +18,8 @@ export default function PrivacyPolicy() {
           Updated {TELEGRAM_UPDATED}: Telegram (sections 2.1,{' '}
           <a href="#telegram" className="text-primary hover:underline">2.5</a>, 3, 4.3, 6, 7, 8, 10 and 11). Version{' '}
           {LEGAL_VERSION} still applies, and you are not asked to accept it again: Telegram is optional, and nothing
-          that names you goes to someone else&rsquo;s Telegram unless you say yes.
+          that names you goes to someone else&rsquo;s Telegram unless you say yes. Also added the same day: how long
+          sign-in records are kept (sections 2.1 and 8).
         </>
       }
       intro={
@@ -93,7 +94,9 @@ export default function PrivacyPolicy() {
               <strong>Account:</strong> name, email address, password (stored only as a secure hash by
               our authentication provider), and profile photo. If you sign in with Apple or Google, the
               name, email (or Apple private-relay address) and account identifier they provide; for
-              Apple, a token we use only to revoke the link when you delete your account.
+              Apple, a token we use only to revoke the link when you delete your account. Our authentication
+              provider also records each sign-in, sign-out, password reset and email change, with your email
+              address and sometimes your IP address (&ldquo;sign-in records&rdquo;, kept 90 days — section 8).
             </li>
             <li>
               <strong>Phone number:</strong> optional, verified through WhatsApp or Telegram, and required for a
@@ -786,6 +789,7 @@ export default function PrivacyPolicy() {
             ['Call records, SOS alerts and responses, safety and place events, the viewing record, schedules you keep', 'While your account exists. Schedule checks: 30 days, or as long as the person’s plan keeps location history (up to 180 days). Flights: 30 days.'],
             ['Offline-relay sightings', '7 days (undelivered relay packets: 1 day).'],
             ['Notification records', '30 days.'],
+            ['Sign-in records (each sign-in, sign-out, password reset and email change, with your email address and sometimes your IP address)', '90 days, and deleted with your account. Kept longer only if we are lawfully asked to preserve an account (see below).'],
             ['Phone-off records (section 2.3)', '90 days.'],
             ['Plan alerts (section 2.3)', '90 days.'],
             ['Your Home, your usual night place and a circle’s Home', 'Until it is changed or removed. Your Home in a circle is also deleted when you leave that circle; a circle’s Home when the circle is deleted. Deleted with your account.'],
