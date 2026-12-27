@@ -296,8 +296,9 @@ export default function PrivacyPolicy() {
               we never keep the phone number you share with our bot in our Telegram records (it is saved to your
               account only, section 2.1). If someone in your circles connects Telegram, we keep your own yes or no for
               each circle you share with them, with a record of each yes, no and withdrawal. If someone writes to our
-              bot without a Loxymity account connected, we keep only a daily count of such messages — not who they
-              are or what they wrote. While you verify your phone number through our bot, we keep your Telegram user
+              bot without a Loxymity account connected, we keep only a daily count of such messages and, so we reply
+              at most once a day, a one-way scrambled code of that chat for 24 hours — not who they are or what they
+              wrote. While you verify your phone number through our bot, we keep your Telegram user
               ID only to match the number to you, and delete it within 24 hours. Questions you send our bot are understood with the help of our language-model
               provider, Groq (section 6), which receives only the text of the question.
             </li>
@@ -775,7 +776,7 @@ export default function PrivacyPolicy() {
             ['Your yes or no to someone’s Echo or Telegram naming you', 'Until you change it, either of you leaves that circle, or 30 days after their last Echo was disconnected (for Telegram, 30 days after they disconnected it). The record of each yes, no and withdrawal: 3 years, also after either account is deleted, as proof of consent.'],
             ['What an Echo was given to say', '1 day. A short record that a message was sent, without its words: 30 days.'],
             ['Your Telegram connection', 'Until you disconnect it, block our bot or delete your account; then erased within a day. Restoring an account within its 7 days does not reconnect Telegram.'],
-            ['Your messages to our Telegram bot', 'The words: 30 days. The record that a message was handled: 90 days. If you have not connected Telegram: only a daily count of such messages, never who sent them or what they said.'],
+            ['Your messages to our Telegram bot', 'The words: 30 days. The record that a message was handled: 90 days. If you have not connected Telegram: only a daily count of such messages and a one-way scrambled code of the chat for 24 hours, never who sent them or what they said.'],
             ['What we sent to a Telegram', 'The words: 1 day. A short record that a message was sent, without its words: 30 days.'],
             ['Phone verification through Telegram', 'Deleted within 24 hours; the verified number itself is kept with your account (section 2.1).'],
             ['Messages in a Telegram chat', 'Kept by Telegram in the recipient’s chat until the recipient deletes them. When you say no, disconnect Telegram or delete your account, we delete what we sent in the last 48 hours — Telegram lets us delete our own messages only for 48 hours.'],
