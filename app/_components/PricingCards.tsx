@@ -256,7 +256,7 @@ export default function PricingCards() {
               Temporary circles can&apos;t be put on a plan and are free for everyone. Only adults can buy a plan.
             </li>
             <li>
-              Monthly allowances (Street View, assistant questions, video minutes) reset each month and never bill
+              Monthly allowances (Gold&apos;s call minutes, video minutes, Street View, assistant questions) reset each month and never bill
               you extra — the feature simply pauses until the next month.
             </li>
           </ul>

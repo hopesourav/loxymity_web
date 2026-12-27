@@ -116,7 +116,10 @@ export type PlanCard = {
  * free ones last up to 24 hours, a plan allows one of up to 30 days (live 2026-11-02:
  * temp_circle_rules_enabled is off, so the count is 5; if scripts/temp_circles/rules-on.sql runs it
  * becomes 2 — change this copy with it) — Street View 5/10/30/60 a month, assistant questions
- * 10/100/300/300 a month, voice calls none/unlimited/unlimited/unlimited, video minutes 0/0/60/100).
+ * 10/100/300/300 a month, voice calls none/500 minutes/unlimited/unlimited (Gold capped since migration
+ * 0546), video minutes 0/0/60/100). Call minutes are SHARED by the circle and a call counts once — the
+ * caller's share; unanswered rings and the SOS hour count nothing (0619, call_pool_once_enabled on
+ * 2026-12-27). If that switch goes off, both ends count again and "shared … a month" overstates up to 2×.
  *
  * Flights: NOT advertised as capped (E2E 2026-11-02, D-10) — the server counts them but never
  * refuses (no metering_enforced.flightsTracked), so the 20/40 figures promised a limit nobody hit.
@@ -156,7 +159,7 @@ export const PLAN_CARDS: PlanCard[] = [
       'Up to 10 people per circle',
       '30 days of history',
       '10 places with alerts',
-      'Unlimited voice calls',
+      '500 shared call minutes a month',
     ],
   },
   {
@@ -202,8 +205,8 @@ export const COMPARE_ROWS: { label: string; payer?: boolean; values: [CompareCel
     values: ['1 · up to 24 hours', '5 · one up to 30 days', '5 · one up to 30 days', '5 · one up to 30 days'],
   },
   { label: 'Live map, SOS, crash check, chat & share links', values: [true, true, true, true] },
-  { label: 'Voice calls', values: ['Answer only', 'Unlimited', 'Unlimited', 'Unlimited'] },
-  { label: 'Video calls', values: [false, false, '60 min a month', '100 min a month'] },
+  { label: 'Voice calls', values: ['Answer only', '500 min a month, shared', 'Unlimited', 'Unlimited'] },
+  { label: 'Video calls', values: [false, false, '60 min a month, shared', '100 min a month, shared'] },
   { label: 'Driving reports & road smoothness', values: [false, false, true, true] },
   { label: 'Street View', values: ['5 a month', '10 a month', '30 a month', '60 a month'] },
   { label: 'Questions to Loxy, the assistant', values: ['10 a month', '100 a month', '300 a month', '300 a month'] },
