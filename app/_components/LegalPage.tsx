@@ -155,7 +155,7 @@ if (LEGAL_EFFECTIVE === 'SET-ON-RELEASE' && process.env.LEGAL_PREVIEW !== '1') {
  * a Cloudflare Pages build refuses to run (as LEGAL_EFFECTIVE does), so this text cannot reach loxymity.com
  * by accident. Preview locally with LEGAL_PREVIEW=1 npm run build.
  */
-export const TELEGRAM_UPDATED: string = 'SET-ON-PUBLISH';
+export const TELEGRAM_UPDATED: string = '27 December 2026';
 
 if (TELEGRAM_UPDATED === 'SET-ON-PUBLISH' && process.env.LEGAL_PREVIEW !== '1') {
   throw new Error(

@@ -45,9 +45,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     })),
     { url: `${BASE}/business/`, lastModified: '2026-12-20', changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${BASE}/privacy/`, lastModified: '2026-12-20', changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${BASE}/terms/`, lastModified: '2026-11-16', changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${BASE}/delete-account/`, lastModified: '2026-12-16', changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${BASE}/privacy/`, lastModified: '2026-12-27', changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${BASE}/terms/`, lastModified: '2026-12-27', changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${BASE}/delete-account/`, lastModified: '2026-12-27', changeFrequency: 'yearly', priority: 0.3 },
     { url: `${BASE}/places/suggest/`, lastModified: '2026-11-16', changeFrequency: 'yearly', priority: 0.3 },
   ];
 }
