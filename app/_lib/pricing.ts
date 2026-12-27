@@ -112,7 +112,7 @@ export type PlanCard = {
 /**
  * What each plan adds over the one below it. Mirrors the app's paywall (`app/(main)/circle-plan.tsx`
  * PLAN_CARDS), Plans & billing (`membership.tsx`) and the live `tier_limits` values (members
- * 5/10/15/15, history 2/30/90/180 days, places 2/10/50/100, temporary circles 1/5/5/5 at a time —
+ * 5/10/15/25 (Infinite 25 since migration 0546), history 2/30/90/180 days, places 2/10/50/100, temporary circles 1/5/5/5 at a time —
  * free ones last up to 24 hours, a plan allows one of up to 30 days (live 2026-11-02:
  * temp_circle_rules_enabled is off, so the count is 5; if scripts/temp_circles/rules-on.sql runs it
  * becomes 2 — change this copy with it) — Street View 5/10/30/60 a month, assistant questions
@@ -180,7 +180,7 @@ export const PLAN_CARDS: PlanCard[] = [
     name: 'Infinite',
     tagline: 'Everything in Platinum, plus privacy control',
     features: [
-      'Up to 15 people per circle',
+      'Up to 25 people per circle',
       '180 days of history',
       '100 places with alerts',
       'Ghost mode & Privacy Shield',
@@ -197,7 +197,7 @@ export type CompareCell = string | boolean;
  * `payer` rows come with the plan for the person who pays, not for every member (D-2/D-6).
  */
 export const COMPARE_ROWS: { label: string; payer?: boolean; values: [CompareCell, CompareCell, CompareCell, CompareCell] }[] = [
-  { label: 'People in each circle', values: ['5', '10', '15', '15'] },
+  { label: 'People in each circle', values: ['5', '10', '15', '25'] },
   { label: 'Location history', values: ['2 days', '30 days', '90 days', '180 days'] },
   { label: 'Places with arrival & leave alerts', payer: true, values: ['2', '10', '50', '100'] },
   {
