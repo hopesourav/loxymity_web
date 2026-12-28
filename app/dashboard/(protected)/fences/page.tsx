@@ -33,9 +33,13 @@ function placeErrorMessage(e: { code?: string; message?: string }, mode: DrawerM
       ? `Your plan allows ${n} active ${n === 1 ? 'place' : 'places'} across all your circles. Pause or delete one, or upgrade.`
       : 'You have reached your plan\'s limit of active places across all your circles. Pause or delete one, or upgrade.';
   }
+  // 0654 (SEC-22): a place's centre and circle are fixed — the server's own words.
+  if ((e as { hint?: string }).hint === 'place_centre_fixed') {
+    return 'A place\'s centre can\'t be moved. Delete it and add a new one.';
+  }
   if (e.code === '42501') {
     return mode === 'create'
-      ? 'Only active members of this circle can add places.'
+      ? 'Only the circle\'s owners and admins, and the person paying for it, can add places.'
       : 'Only active members of this circle can change its places.';
   }
   return msg || 'Could not save. Check your connection and try again.';
@@ -141,7 +145,8 @@ export default function FencesPage() {
     const map = mapObjRef.current;
     if (!map) return;
     if (clickListenerRef.current) map.off('click', clickListenerRef.current);
-    if (!drawer) return;
+    // 0654: only a NEW place takes its centre from the map; an existing place's centre is fixed.
+    if (!drawer || drawer.mode !== 'create') return;
     const handler = (e: any) => { setFormLat(e.latlng.lat); setFormLng(e.latlng.lng); };
     map.on('click', handler);
     clickListenerRef.current = handler;
@@ -296,7 +301,10 @@ export default function FencesPage() {
               />
             </div>
 
-            {/* Address search */}
+            {/* Address search — a new place only (0654: an existing place's centre is fixed) */}
+            {drawer?.mode === 'edit' ? (
+              <p className="mb-3 text-xs text-dark-muted">The centre of a place cannot be moved. To use a different spot, delete this place and add a new one.</p>
+            ) : (
             <div className="mb-3 relative">
               <label className="block text-xs text-dark-muted mb-1">Location</label>
               <div className="relative">
@@ -327,6 +335,7 @@ export default function FencesPage() {
                 </ul>
               )}
             </div>
+            )}
 
             {formLat !== null && (
               <p className="text-xs text-dark-muted mb-3">{formLat.toFixed(5)}, {formLng!.toFixed(5)}</p>
