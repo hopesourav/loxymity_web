@@ -5,8 +5,15 @@
  *
  * Read through admin_reports_list and decided through admin_report_act — both SECURITY DEFINER and
  * refused unless is_current_user_admin() (an aal2 session). The decision is kept in a private side
- * table the reporter cannot read. Recording "removed" or "blocked" changes nothing else: removing
- * someone from a circle or blocking stays a manual step (the note on the page says where).
+ * table the reporter cannot read.
+ *
+ * Migration 0645 (COM-02) adds levers that CARRY a decision out, behind the server switch
+ * moderation_actions_enabled: admin_report_remove_from_circle (the reported person out of one circle —
+ * never an owner, a guardian whose child is there, or a minor out of their family circle),
+ * admin_report_hide_message (the reported message deleted for everyone; the report keeps its text) and
+ * admin_report_moderation (what the levers can do for one report). A decided report tells the reporter
+ * once ("Your report" — never naming the person). Blocking and suspending an account stay manual.
+ * A server without 0645 answers PGRST202 for the levers; the page then says so and works as before.
  *
  * Reports quote people's messages and can name children: everything is rendered as React text
  * (never HTML, never auto-linked), nothing is logged to the console, nothing is sent anywhere else.
@@ -15,7 +22,30 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAdmin } from '../_lib/adminContext';
 
 type Status = 'open' | 'reviewing' | 'actioned' | 'dismissed';
-type Action = 'reviewing' | 'dismiss' | 'warn' | 'remove_from_circle' | 'block' | 'escalate';
+type Action = 'reviewing' | 'dismiss' | 'warn' | 'remove_from_circle' | 'block' | 'escalate' | 'hide_message';
+
+/** One circle the reported person may be removed from (0645 admin_report_moderation). */
+type LeverCircle = {
+  id: string;
+  name: string | null;
+  report_circle: boolean;
+  role: string | null;
+  status: string | null;
+  /** null = removable; else why not (same codes the remove lever answers). */
+  refusal: string | null;
+};
+
+/** What the levers can do for one report (0645 admin_report_moderation). */
+type Moderation = {
+  enabled: boolean;
+  message: { kind: 'circle' | 'direct'; present: boolean } | null;
+  circles: LeverCircle[];
+  actions: { action: 'remove_from_circle' | 'hide_message'; circle_id: string | null; message_kind: string | null; acted_by: string | null; acted_at: string }[];
+  reporter_told_at: string | null;
+};
+
+/** A lever's answer: { ok: true, … } or { ok: false, error: <code> }. */
+type LeverResult = { ok: boolean; error?: string; status?: string; circle_id?: string };
 
 /**
  * What the server found when an end-to-end encrypted message was reported (0497): the reporter's
@@ -85,12 +115,31 @@ const DECISION_LABEL: Record<Action, string> = {
   reviewing: 'Marked reviewing',
   dismiss: 'Dismissed',
   warn: 'Recorded: warned',
-  remove_from_circle: 'Recorded: removed from the circle',
+  remove_from_circle: 'Removed from a circle',
   block: 'Recorded: blocked',
   escalate: 'Escalated',
+  hide_message: 'Message hidden',
+};
+
+/** The levers' refusal codes (0645), in words. */
+const LEVER_ERROR: Record<string, string> = {
+  off: 'The server switch moderation_actions_enabled is off, so nothing was changed. Record the decision instead.',
+  no_person: 'The reported account no longer exists.',
+  no_message: 'This report is not about a message.',
+  message_gone: 'The message is no longer there (deleted by its sender, removed already, or past the 90-day chat limit).',
+  not_member: 'They are no longer in that circle.',
+  is_owner: 'They own that circle. An owner cannot be removed here; the circle\'s other owners can change roles in the app.',
+  guardian_of_child: 'They are the guardian of a child in that circle. Removing them would leave the child without their guardian — handle it by hand.',
+  minor_family_circle: 'They are under 18 and this is their family circle. Do not remove a child from their guardian — handle it by hand.',
+  not_shared: 'The reporter is not in that circle with them.',
+  no_shared_circle: 'They share no circle with the reporter, so there is nothing to remove them from. Block or ban by hand.',
+  choose_circle: 'They share more than one circle with the reporter — choose one below.',
 };
 
 function errorText(message: string): string {
+  if (/PGRST202|Could not find the function/.test(message)) {
+    return 'This server does not have the moderation levers yet (migration 0645). Record the decision instead.';
+  }
   if (/not_admin/.test(message)) {
     return 'Not allowed: this session is not a verified admin. Sign out and sign in again with your authenticator code.';
   }
@@ -196,6 +245,114 @@ function ReportBody({ r, me }: { r: Report; me: string }) {
   );
 }
 
+/**
+ * The 0645 levers for one report: hide the reported message, remove the reported person from a circle.
+ * Loaded on demand (one admin_report_moderation call). Every change is confirmed first and reloads the list.
+ */
+function Levers({ r, note, busy, onDone }: {
+  r: Report;
+  note: string;
+  busy: boolean;
+  onDone: (error: string) => Promise<void>;
+}) {
+  const { supabase } = useAdmin();
+  const [m, setM] = useState<Moderation | null>(null);
+  const [state, setState] = useState<'idle' | 'loading' | 'missing' | 'error'>('idle');
+  const [msg, setMsg] = useState('');
+
+  async function load() {
+    setState('loading');
+    setMsg('');
+    const { data, error } = await supabase.rpc('admin_report_moderation', { p_report_id: r.id });
+    if (error) {
+      setState(/PGRST202|Could not find the function/.test(error.message) ? 'missing' : 'error');
+      setMsg(errorText(error.message));
+      return;
+    }
+    setM(data as Moderation);
+    setState('idle');
+  }
+
+  async function run(fn: 'admin_report_hide_message' | 'admin_report_remove_from_circle', args: Record<string, unknown>, ask: string) {
+    if (!window.confirm(ask)) return;
+    const { data, error } = await supabase.rpc(fn, { p_report_id: r.id, p_notes: note || null, ...args });
+    const res = (data ?? null) as LeverResult | null;
+    await onDone(error ? errorText(error.message) : res && !res.ok ? LEVER_ERROR[res.error ?? ''] ?? res.error ?? 'Not done.' : '');
+    await load();
+  }
+
+  if (!m) {
+    return (
+      <div className="space-y-1">
+        <button
+          onClick={load}
+          disabled={busy || state === 'loading'}
+          className="px-3 py-1.5 text-xs font-semibold rounded-xl border transition-colors hover:opacity-80 disabled:opacity-40 bg-dark-bg text-dark-text border-dark-border"
+        >
+          {state === 'loading' ? 'Loading…' : 'Carry it out…'}
+        </button>
+        {msg && <p className="text-xs text-dark-muted">{msg}</p>}
+      </div>
+    );
+  }
+
+  const done = m.actions.map((a) => (a.action === 'hide_message' ? 'message hidden' : 'removed from a circle'));
+  return (
+    <div className="bg-dark-bg border border-dark-border rounded-xl px-3 py-3 space-y-2 text-sm">
+      {!m.enabled && (
+        <p className="text-brand-warning text-xs">
+          The server switch moderation_actions_enabled is off: these buttons answer “off” and change nothing.
+        </p>
+      )}
+      {m.message && (
+        m.message.present ? (
+          <button
+            onClick={() => run('admin_report_hide_message', {},
+              'Delete this message for everyone in the chat? It cannot be undone. The report keeps its text.')}
+            disabled={busy}
+            className="px-3 py-1.5 text-xs font-semibold rounded-xl border transition-colors hover:opacity-80 disabled:opacity-40 bg-brand-danger/10 text-brand-danger border-brand-danger/25"
+          >
+            Hide the message (delete it for everyone)
+          </button>
+        ) : (
+          <p className="text-xs text-dark-muted">The reported message is no longer there.</p>
+        )
+      )}
+      {m.circles.length === 0 ? (
+        <p className="text-xs text-dark-muted">{LEVER_ERROR.no_shared_circle}</p>
+      ) : (
+        <div className="space-y-1.5">
+          {m.circles.map((c) => (
+            <div key={c.id} className="flex flex-wrap items-center gap-2">
+              {c.refusal === null ? (
+                <button
+                  onClick={() => run('admin_report_remove_from_circle', { p_circle_id: c.id },
+                    `Remove ${r.reported_name ?? 'them'} from “${c.name ?? 'this circle'}”? They lose the circle at once; the circle's members see they left.`)}
+                  disabled={busy}
+                  className="px-3 py-1.5 text-xs font-semibold rounded-xl border transition-colors hover:opacity-80 disabled:opacity-40 bg-brand-warning/10 text-brand-warning border-brand-warning/25"
+                >
+                  Remove from “{c.name ?? 'circle'}”{c.report_circle ? ' (where it happened)' : ''}
+                </button>
+              ) : (
+                <p className="text-xs text-dark-muted">
+                  “{c.name ?? 'circle'}”: {LEVER_ERROR[c.refusal] ?? c.refusal}
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+      <p className="text-xs text-dark-muted">
+        {done.length > 0 ? `Done: ${done.join(', ')}. ` : ''}
+        {m.reporter_told_at
+          ? `The reporter was told ${new Date(m.reporter_told_at).toLocaleString()}.`
+          : 'The reporter is told once, when the report is decided (switch on).'}
+      </p>
+      {msg && <p className="text-xs text-dark-muted">{msg}</p>}
+    </div>
+  );
+}
+
 export default function ReportsPage() {
   const { supabase, userId } = useAdmin();
   const [reports, setReports] = useState<Report[]>([]);
@@ -264,6 +421,15 @@ export default function ReportsPage() {
     setBusyId(null);
   }
 
+  /** After a lever: reload the list; keep its refusal (or error) visible. */
+  async function leverDone(r: Report, message: string) {
+    setBusyId(r.id);
+    if (!message) setNotes((n) => { const next = { ...n }; delete next[r.id]; return next; });
+    await loadData();
+    if (message) setError(message);
+    setBusyId(null);
+  }
+
   const todo = reports
     .filter((r) => TODO.includes(r.status))
     .sort((a, b) => new Date(a.due_at).getTime() - new Date(b.due_at).getTime()); // overdue first
@@ -292,10 +458,13 @@ export default function ReportsPage() {
       </div>
 
       <div className="bg-dark-surface border border-dark-border rounded-2xl px-5 py-4 text-sm text-dark-muted space-y-1.5">
-        <p className="text-dark-text font-semibold">Recording a decision does not carry it out.</p>
+        <p className="text-dark-text font-semibold">Recording a decision does not carry it out — “Carry it out…” does.</p>
         <p>
-          <span className="text-dark-text">Remove from a circle:</span> there is no console button. The circle&apos;s
-          owner or an admin does it in the app — open the circle, tap the person, Remove from Circle.
+          <span className="text-dark-text">Remove from a circle / hide the message:</span> open “Carry it out…” on the
+          report. The server does it (switch <span className="font-mono text-xs">moderation_actions_enabled</span>) and
+          records the decision. Never an owner, a guardian whose child is in that circle, or a child out of their
+          family circle. A hidden message is deleted for everyone; the report keeps its text. When a report is decided
+          (dismissed or acted on), the reporter gets one quiet “Your report” notice that never names the person.
         </p>
         <p>
           <span className="text-dark-text">Block:</span> a block is between two people — the reporter blocks them
@@ -388,6 +557,9 @@ export default function ReportsPage() {
                       </button>
                     ))}
                   </div>
+
+                  <Levers r={r} note={(notes[r.id] ?? '').trim().slice(0, 2000)} busy={busyId !== null}
+                    onDone={(message) => leverDone(r, message)} />
                 </div>
               );
             })}
@@ -441,6 +613,8 @@ export default function ReportsPage() {
                   >
                     {busyId === r.id ? 'Saving…' : 'Reopen (mark reviewing)'}
                   </button>
+                  <Levers r={r} note={(notes[r.id] ?? '').trim().slice(0, 2000)} busy={busyId !== null}
+                    onDone={(message) => leverDone(r, message)} />
                 </div>
               </details>
             ))}
