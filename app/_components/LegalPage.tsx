@@ -185,3 +185,11 @@ if (WHATSAPP_UPDATED === 'SET-ON-PUBLISH' && process.env.LEGAL_PREVIEW !== '1') 
     'WHATSAPP_UPDATED is unset: set it (app/_components/LegalPage.tsx) to the day the WhatsApp privacy text is published (step A of the WhatsApp front door).',
   );
 }
+
+/**
+ * Someone who says they are under 13 (app repo migration 0648, `system_flags.under13_fast_delete_enabled`): section
+ * 10 of /privacy says we keep that they said so and delete the account within a day — added WITHOUT a new
+ * LEGAL_VERSION (it deletes sooner and keeps one fact, never the date of birth). Owner sign-off 2026-12-29: the
+ * wording drafted in the app repo's docs/PRIVACY_DECLARATIONS.md "Under-13 answer"; published BEFORE the switch.
+ */
+export const UNDER13_UPDATED: string = '29 December 2026';

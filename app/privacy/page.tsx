@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { LegalPage, Section, Sub, List, Callout, Table, LEGAL_VERSION, LEGAL_EFFECTIVE, TELEGRAM_UPDATED, WHATSAPP_UPDATED } from '../_components/LegalPage';
+import { LegalPage, Section, Sub, List, Callout, Table, LEGAL_VERSION, LEGAL_EFFECTIVE, TELEGRAM_UPDATED, WHATSAPP_UPDATED, UNDER13_UPDATED } from '../_components/LegalPage';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy — Loxymity',
@@ -25,6 +25,11 @@ export default function PrivacyPolicy() {
             <a href="#whatsapp" className="text-primary hover:underline">2.5</a>, 6, 8 and 11) — the counts we keep
             to stop floods of messages, and the numbers we block. Version {LEGAL_VERSION} still applies, and you are
             not asked to accept it again.
+          </span>
+          <span className="block mt-1">
+            Updated {UNDER13_UPDATED}: someone who says they are under 13 (section 10) — we keep that they said so,
+            and delete the account within a day. Version {LEGAL_VERSION} still applies, and you are not asked to accept
+            it again.
           </span>
         </>
       }
@@ -918,8 +923,9 @@ export default function PrivacyPolicy() {
       <Section title="10. Children">
         <p>
           Under the DPDP Act anyone under 18 is a child. We ask everyone&rsquo;s month and year of birth
-          at sign-up and keep only whether they are an adult. <strong>Children under 13 cannot use
-          Loxymity.</strong> A child aged 13 to 17 can use it only after a parent or lawful guardian — an
+          at sign-up and keep only whether they are an adult — and, for someone under 13, that they said so,
+          so that we can delete the account within a day. <strong>Children under 13 cannot use
+          Loxymity.</strong> An account whose user says they are under 13 is deleted within a day. A child aged 13 to 17 can use it only after a parent or lawful guardian — an
           adult with a verified phone number on their own account — invites them with a child invite and
           confirms they are the child&rsquo;s parent or guardian; we record that confirmation as the
           parent&rsquo;s consent. Without it, a child who is not in any circle is not tracked and their
