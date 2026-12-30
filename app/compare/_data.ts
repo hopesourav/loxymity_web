@@ -1033,15 +1033,14 @@ export const COMPARISONS: Comparison[] = [
 /**
  * "More in Loxymity" — shown on every comparison page, the hub and /switch/ (owner, 2026-12-30:
  * highlight the integrations and the features the comparisons don't cover). Loxymity facts only —
- * nothing here says what another app lacks. Availability said plainly: Alexa is pilot-only
- * (`alexa_skill_pilot_only` on — accounts made after 21 Dec 2026 cannot connect, so it is labelled "Coming soon" for switchers), Telegram not open yet (`telegram_pilot_only` on, sending off).
- * When either opens to everyone, drop its label here and in public/llms.txt.
+ * nothing here says what another app lacks. Alexa and Telegram are shown without a label (owner,
+ * 2026-12-31: "they are already incorporated"; the Alexa pilot was switched off that day).
  */
 export type Extra = { title: string; text: string; href?: string; tag?: string };
 export const ALSO_IN_LOXYMITY: Extra[] = [
   { title: 'Ask in WhatsApp', text: 'Link your number and ask “where is Ma?” in plain words. It answers only about people who share with you.', href: '/features/whatsapp-location/' },
-  { title: 'Your Echo speaks up', tag: 'Coming soon', text: 'Your Echo will say when family get home and answer “where is Papa?” — only about people who say yes.' },
-  { title: 'Alerts in Telegram', tag: 'Coming soon', text: 'SOS, Care and place alerts in Telegram, alongside the app.' },
+  { title: 'Your Echo speaks up', text: 'Alexa says when family get home and answers “where is Papa?” — only about people who say yes.', href: '/help/alexa/' },
+  { title: 'Alerts in Telegram', text: 'SOS, Care and place alerts in Telegram, alongside the app.' },
   { title: 'Care alerts', text: 'Told when someone’s battery runs low, their phone stops updating or it seems to have switched off — free.', href: '/features/care-alerts/' },
   { title: 'On your Lock Screen', text: 'Follow a trip, a LIVE session or an SOS from the Lock Screen, free.' },
   { title: 'Trips and flights', text: 'Trips home with a live arrival time, flights on the family map, and live links for people without the app.', href: '/features/trip-sharing/' },

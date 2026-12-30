@@ -34,7 +34,7 @@ const IN_SHORT = [
   'The SOS, crash check (on Android while the app is open), Bluetooth relay between nearby Loxymity phones, chat, share links, Simple mode and Private location (end-to-end encrypted location, for adults) are free on every plan; plans add people, history, places, calls and driving reports.',
   'No ads on any plan, and your location is never sold.',
   'Replay the family’s days as a timeline: up to 180 days back with Infinite.',
-  'Ask “where is Ma?” in WhatsApp, get Care alerts when a phone goes quiet, and follow trips and an SOS from the Lock Screen. Alexa and Telegram are coming soon.',
+  'Ask “where is Ma?” in WhatsApp, get Care alerts when a phone goes quiet, and follow trips and an SOS from the Lock Screen. Your Echo can tell you when family get home, and alerts can come to Telegram too.',
   'Switching is simple: invite the family with a link or QR code, run both apps side by side for a week, then cancel the old subscription.',
 ];
 
@@ -68,8 +68,8 @@ const REASONS: { title: string; text: string }[] = [
     text: 'Care alerts tell the family when someone’s battery runs low, their phone stops updating or it seems to have switched off — with Call and “It’s OK…” on the quiet-phone alerts. Free on every plan.',
   },
   {
-    title: 'Ask from WhatsApp — Alexa and Telegram coming soon',
-    text: 'Link your number and ask “where is Papa?” in WhatsApp, in plain words. Soon your Echo will say when family get home, and Telegram will carry your alerts.',
+    title: 'Ask from WhatsApp, Alexa and Telegram',
+    text: 'Link your number and ask “where is Papa?” in WhatsApp, in plain words. Your Echo says when family get home, and Telegram carries your SOS, Care and place alerts.',
   },
 ];
 
