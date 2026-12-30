@@ -1,0 +1,80 @@
+# Monthly reminder to re-check the facts about other apps on loxymity.com (/compare/, /switch/,
+# llms.txt). Opens one issue on the 28th of each month; if last month's is still open, it comments
+# there instead of opening another. Nothing is changed on the site by this workflow.
+#
+# Why: comparative-advertising rules (ASCI ch. IV, CAP 3.33–3.44, Lanham Act / FTC) require the
+# comparisons to stay true. Competitors change prices, plans and even owners (Familo became
+# Familonet in 2026), and each page states the date it was checked.
+#
+# Manual run: Actions → "Monthly re-check of comparison pages" → Run workflow. "dry_run" (on by
+# default for manual runs) only prints what it would do.
+name: Monthly re-check of comparison pages
+
+on:
+  schedule:
+    - cron: '47 3 28 * *' # 28th of each month, 03:47 UTC (09:17 IST)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only print what would happen'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open this month's re-check issue (or nudge the open one)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DRY_RUN: ${{ inputs.dry_run == true }}
+        run: |
+          set -euo pipefail
+          month="$(date -u +'%B %Y')"
+          title="Re-check comparison pages — ${month}"
+          open_no="$(gh issue list --state open --search 'in:title "Re-check comparison pages"' --json number --jq '.[0].number // empty')"
+
+          cat > body.md <<'EOF'
+          Monthly re-check of the facts about other apps on loxymity.com. Prices, plans and owners change, and every comparison page shows the date it was checked — those dates must stay true.
+
+          **Pages**
+          - https://loxymity.com/compare/ — the situations table and questions
+          - https://loxymity.com/switch/ — each app's paid plans (`PAID_PLANS`)
+          - The comparisons: life360, apple-find-my, google-family-link, google-maps-location-sharing, whatsapp-live-location, isharing, familo, geozilla, find-my-kids, famisafe, snap-map
+          - `public/llms.txt` — "How it compares"
+
+          **For each app**, from its own website and its App Store and Google Play listings (US and India):
+          - [ ] Prices and billing periods (store in-app purchase lists change often)
+          - [ ] What the free version and each paid plan include: history, places, SOS, crash detection, driving
+          - [ ] Ads ("Contains ads"), Google Play data safety, and any privacy-policy wording the page quotes
+          - [ ] Seller / company name, minimum iOS version, languages, ratings
+          - [ ] Anything where the other app is now the better choice — say so on its page
+
+          **Then**
+          - [ ] Update `app/compare/_data.ts` (the only place that describes other apps) and move `checked` / `checkedIso` on each page re-checked, plus `COMPARE_CHECKED`, `SWITCH_CHECKED` and the sitemap dates
+          - [ ] Update `public/llms.txt` to match
+          - [ ] Re-check Loxymity's own claims on these pages against what has shipped
+          - [ ] Have every changed claim reviewed against its source before publishing
+          - [ ] Publish (push `main`), confirm on loxymity.com, close this issue
+
+          Note: life360.com refuses automated reads — check its plans page in a browser.
+
+          **Prompt for Claude Code**
+          > Do the monthly re-check of the comparison pages on loxymity.com (loxymity_web: app/compare/_data.ts, app/switch/page.tsx, public/llms.txt). Re-verify every fact about other apps against their own pages and store listings, fix what changed, move the checked dates, have an independent reviewer check the changes against the sources, then publish and close this issue.
+          EOF
+
+          if [ -n "${open_no}" ]; then
+            echo "Re-check issue #${open_no} is still open: commenting instead of opening another."
+            if [ "${DRY_RUN}" = "true" ]; then echo "(dry run — no comment posted)"; exit 0; fi
+            gh issue comment "${open_no}" --body "Another month has passed (${month}) and this re-check is still open. The comparison pages show their checked dates — please re-check and update them."
+          else
+            echo "Opening: ${title}"
+            if [ "${DRY_RUN}" = "true" ]; then echo "(dry run — no issue opened)"; cat body.md; exit 0; fi
+            gh issue create --title "${title}" --body-file body.md
+          fi
