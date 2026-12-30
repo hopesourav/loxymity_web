@@ -19,4 +19,8 @@ export const TELEGRAM_CONSENT_WORDING = 'telegram-consent-2027-01';
  *   - /help/ shows no Telegram group and its FAQ markup carries none;
  *   - /help/telegram/ exists (pilot families can be sent the link) but is noindex and linked from nowhere.
  */
-export const TELEGRAM_HELP_LIVE = false;
+export const TELEGRAM_HELP_LIVE = true; // S5 done 2026-12-31: telegram_pilot_only switched off (owner)
+
+/** Phone verification with Telegram — mirrors the server switch `telegram_phone_verify_enabled` (OFF on
+ *  2026-12-31; the app hides "Use Telegram instead" while it is off). Set true when the owner turns it on. */
+export const TELEGRAM_VERIFY_LIVE = false;

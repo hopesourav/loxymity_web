@@ -3,7 +3,7 @@ import { JsonLd } from '../../_components/JsonLd';
 import { SiteFooter } from '../../_components/SiteFooter';
 import { SiteNav } from '../../_components/SiteNav';
 import { breadcrumbTrail, faqPage, pageMeta } from '../../_lib/seo';
-import { TELEGRAM_HELP_LIVE } from '../../_lib/telegram';
+import { TELEGRAM_HELP_LIVE, TELEGRAM_VERIFY_LIVE } from '../../_lib/telegram';
 
 /**
  * loxymity.com/help/telegram/ — Loxymity on Telegram: set-up and answers (written 2026-12-27).
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   ...(TELEGRAM_HELP_LIVE ? {} : { robots: { index: false, follow: false } }),
 };
 
-const UPDATED = '27 December 2026';
+const UPDATED = '31 December 2026';
 
 type Item = { id: string; q: string; text: string; more?: { href: string; label: string } };
 type Group = { id: string; title: string; items: Item[] };
@@ -68,7 +68,7 @@ const STEPS: { title: string; text: string }[] = [
   },
 ];
 
-const GROUPS: Group[] = [
+const ALL_GROUPS: Group[] = [
   {
     id: 'about',
     title: 'What it does',
@@ -235,6 +235,8 @@ const GROUPS: Group[] = [
   },
 ];
 
+/** The verification answers show only while Telegram verification is switched on (TELEGRAM_VERIFY_LIVE). */
+const GROUPS = ALL_GROUPS.filter((g) => TELEGRAM_VERIFY_LIVE || g.id !== 'verify');
 const ALL_ITEMS = GROUPS.flatMap((g) => g.items);
 
 export default function TelegramHelpPage() {

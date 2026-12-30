@@ -17,8 +17,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${BASE}/`, lastModified: '2026-12-30', changeFrequency: 'weekly', priority: 1 },
     { url: `${BASE}/pricing/`, lastModified: '2026-12-30', changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/help/`, lastModified: '2026-12-30', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/help/`, lastModified: '2026-12-31', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/help/alexa/`, lastModified: '2026-12-24', changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${BASE}/help/telegram/`, lastModified: '2026-12-31', changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE}/about/`, lastModified: '2026-12-20', changeFrequency: 'yearly', priority: 0.6 },
     { url: `${BASE}/features/`, lastModified: '2026-12-30', changeFrequency: 'monthly', priority: 0.8 },
     // Who it's for, and how it compares (competitive AEO pass, 2026-12-20). Comparison pages carry
