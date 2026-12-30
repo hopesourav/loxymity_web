@@ -61,7 +61,8 @@ jobs:
           - [ ] Update `public/llms.txt` to match
           - [ ] Re-check Loxymity's own claims on these pages against what has shipped
           - [ ] Have every changed claim reviewed against its source before publishing
-          - [ ] Publish (push `main`), confirm on loxymity.com, close this issue
+          - [ ] Publish (push `main`), confirm on loxymity.com
+          - [ ] Tell Bing about the changed pages: `node scripts/indexnow.mjs --since <today's date>`, then close this issue
 
           Note: life360.com refuses automated reads — check its plans page in a browser.
 
