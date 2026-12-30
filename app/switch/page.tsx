@@ -4,7 +4,7 @@ import { SiteNav } from '../_components/SiteNav';
 import { StoreButtons } from '../_components/StoreButtons';
 import { PLAN_CARDS, PLAN_TIERS, TRIAL, formatPrice, planPrice, type Currency, type PlanId } from '../_lib/pricing';
 import { APP_ID, SITE_URL, WEBSITE_ID, breadcrumb, faqPage, pageMeta } from '../_lib/seo';
-import { COMPARE_DISCLAIMER, PAID_PLANS, SWITCH_CHECKED, SWITCH_CHECKED_ISO, SWITCH_FAQ, SWITCH_STAY } from '../compare/_data';
+import { COMPARE_DISCLAIMER, FREE_ROWS, PAID_PLANS, SWITCH_CHECKED, SWITCH_CHECKED_ISO, SWITCH_FAQ, SWITCH_STAY } from '../compare/_data';
 
 /**
  * /switch/ — for people who already use, and often pay for, another family locator (2026-12-30).
@@ -33,10 +33,10 @@ const pa = (tier: PlanId, c: Currency) => formatPrice(planPrice(tier, 1, 'annual
 
 const IN_SHORT = [
   'Loxymity is free to start. One person pays for a plan and everyone in the circle gets it — never per person, per child or per device.',
-  'SOS, crash check (on Android only while the app is open), chat, share links, Simple mode and Private location (end-to-end encrypted location) are free on every plan; plans add people, history, places, calls and driving reports.',
+  'The SOS, crash check (on Android while the app is open), Bluetooth relay between nearby Loxymity phones, chat, share links, Simple mode and Private location (end-to-end encrypted location, for adults) are free on every plan; plans add people, history, places, calls and driving reports.',
   'No ads on any plan, and your location is never sold.',
   `Plans are billed monthly or yearly — Gold ${p('gold', 'USD')} a month in the US or ${p('gold', 'INR')} in India — never weekly.`,
-  'Loxymity has no emergency dispatch, roadside help, item trackers or accounts for children under 13: if you pay for those, stay where you are.',
+  'Switching is simple: invite the family with a link or QR code, run both apps side by side for a week, then cancel the old subscription.',
 ];
 
 const REASONS: { title: string; text: string }[] = [
@@ -128,15 +128,19 @@ export default function SwitchPage() {
           </nav>
           <p className="eyebrow mt-8">Switch</p>
           <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-dark-text md:text-6xl">
-            Paying for a family locator? What changes if you switch
+            Paying for a family locator? Here’s what Loxymity gives you
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-dark-muted">
-            If your family pays for Life360, iSharing, GeoZilla, Familo or Find My Kids today, moving to Loxymity
-            changes what you pay for. Every Loxymity plan covers the whole circle; the SOS, crash check and Simple mode
-            are free on every plan; nobody sees ads; and your location is never sold. What Loxymity does not have —
-            emergency dispatch, roadside help, item trackers, accounts for young children — is listed below too, so you
-            can tell whether switching fits your family.
+            If your family pays for Life360, iSharing, GeoZilla, Familo or Find My Kids today, Loxymity changes what your
+            money buys. One plan covers the whole circle, billed monthly or yearly — never weekly. The SOS, the Bluetooth
+            relay between nearby Loxymity phones, Simple mode and end-to-end encrypted location (Private location, for
+            adults) are free on every plan. Nobody sees ads, and your location is never sold. Try it next to the app you use
+            now, and invite the family in a few minutes.
           </p>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <StoreButtons />
+            <p className="text-sm text-dark-muted">Free to start · iPhone and Android</p>
+          </div>
           <section aria-labelledby="in-short" className="mt-8 rounded-3xl border border-white/[0.07] bg-dark-surface/60 p-6">
             <h2 id="in-short" className="text-sm font-semibold uppercase tracking-wider text-dark-text">In short</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-dark-muted">
@@ -159,6 +163,31 @@ export default function SwitchPage() {
                 </div>
               ))}
             </div>
+          </section>
+
+          <section aria-labelledby="free">
+            <h2 id="free" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">Free with Loxymity</h2>
+            <p className="mt-4 leading-relaxed text-dark-muted">On every plan, the free one included:</p>
+            <div className="mt-6 overflow-x-auto rounded-3xl border border-white/[0.07]">
+              <table className="w-full min-w-[600px] text-left text-sm">
+                <caption className="sr-only">What Loxymity includes free, and how some other apps handle it</caption>
+                <thead>
+                  <tr className="border-b border-white/[0.07] bg-white/[0.02]">
+                    <th scope="col" className="w-[38%] px-5 py-3 font-semibold text-primary-soft">Free in Loxymity</th>
+                    <th scope="col" className="px-5 py-3 font-semibold text-dark-text">Elsewhere</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/[0.06]">
+                  {FREE_ROWS.map((r) => (
+                    <tr key={r.us} className="align-top">
+                      <th scope="row" className="px-5 py-4 font-medium text-dark-text"><span aria-hidden="true" className="mr-2 text-primary-soft">✓</span>{r.us}</th>
+                      <td className="px-5 py-4 leading-relaxed text-dark-muted">{r.them}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 text-xs text-dark-muted">Other apps checked {SWITCH_CHECKED}, on their own pages and store listings; sources on each comparison page.</p>
           </section>
 
           <section aria-labelledby="plans">
@@ -242,13 +271,6 @@ export default function SwitchPage() {
             <p className="mt-3 text-xs text-dark-muted">Checked {SWITCH_CHECKED}, on each app’s own pages and store listings; sources on each comparison page. Prices change — check the app before you decide.</p>
           </section>
 
-          <section aria-labelledby="stay">
-            <h2 id="stay" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">When to stay where you are</h2>
-            <ul className="mt-6 list-disc space-y-2 pl-5 leading-relaxed text-dark-muted">
-              {SWITCH_STAY.map((s) => <li key={s}>{s}</li>)}
-            </ul>
-          </section>
-
           <section aria-labelledby="how">
             <h2 id="how" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">How to switch, in four steps</h2>
             <ol className="mt-6 space-y-5">
@@ -262,6 +284,17 @@ export default function SwitchPage() {
                 </li>
               ))}
             </ol>
+          </section>
+
+          <section aria-labelledby="stay">
+            <h2 id="stay" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">Is Loxymity right for you?</h2>
+            <p className="mt-4 leading-relaxed text-dark-muted">
+              Loxymity is made for families who want everyone on one private map, safety free for all, and no ads. It is not
+              the right fit if:
+            </p>
+            <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-dark-muted">
+              {SWITCH_STAY.map((s) => <li key={s}>{s}</li>)}
+            </ul>
           </section>
 
           <section aria-labelledby="faq">

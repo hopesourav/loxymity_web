@@ -31,6 +31,9 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
   if (!c) notFound();
   const path = `/compare/${c.slug}/`;
   const forPages = c.forPages.map((s) => USE_CASE_BY_SLUG[s]).filter(Boolean);
+  // Rows where Loxymity is plainly ahead come first, tagged; the rest keep their order (marketing pass).
+  const edge = new Set(c.edgeRows ?? []);
+  const rows = [...c.rows.filter((r) => edge.has(r.label)), ...c.rows.filter((r) => !edge.has(r.label))];
 
   return (
     <div className="min-h-screen bg-dark-bg">
@@ -42,6 +45,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
             url: `${SITE_URL}${path}`,
             name: c.h1,
             description: c.description,
+            ...(c.verdict ? { abstract: c.verdict } : {}),
             dateModified: c.checkedIso,
             lastReviewed: c.checkedIso,
             isPartOf: { '@id': WEBSITE_ID },
@@ -71,10 +75,20 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
           </nav>
           <p className="eyebrow mt-8">{c.eyebrow}</p>
           <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-dark-text md:text-6xl">{c.h1}</h1>
+          {c.verdict && (
+            <p className="mt-6 rounded-2xl border border-primary/30 bg-primary/10 px-5 py-4 text-base font-medium leading-relaxed text-dark-text md:text-lg">
+              <span className="font-semibold text-primary-soft">Our verdict: </span>
+              {c.verdict}
+            </p>
+          )}
           <p className="mt-6 text-lg leading-relaxed text-dark-muted">{c.lead}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <StoreButtons />
+            <p className="text-sm text-dark-muted">Free to start · iPhone and Android · no ads</p>
+          </div>
           {c.keyFacts && c.keyFacts.length > 0 && (
             <section aria-labelledby="in-short" className="mt-8 rounded-3xl border border-white/[0.07] bg-dark-surface/60 p-6">
-              <h2 id="in-short" className="text-sm font-semibold uppercase tracking-wider text-dark-text">In short</h2>
+              <h2 id="in-short" className="text-sm font-semibold uppercase tracking-wider text-dark-text">At a glance</h2>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-dark-muted">
                 {c.keyFacts.map((f) => <li key={f}>{f}</li>)}
               </ul>
@@ -86,6 +100,23 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
 
       <main className="px-6 pb-20">
         <div className="mx-auto max-w-4xl space-y-16">
+        {c.advantages && c.advantages.length > 0 && (
+          <section aria-labelledby="why">
+            <h2 id="why" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">Why families choose Loxymity over {c.name}</h2>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {c.advantages.map((a) => (
+                <div key={a.title} className="card-premium rounded-3xl p-6">
+                  <h3 className="font-semibold text-dark-text">
+                    <span aria-hidden="true" className="mr-2 text-primary-soft">✓</span>
+                    {a.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-dark-muted">{a.text}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         <section aria-labelledby="table">
           <h2 id="table" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">Side by side</h2>
           <div className="mt-6 overflow-x-auto rounded-3xl border border-white/[0.07]">
@@ -99,10 +130,15 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/[0.06]">
-                {c.rows.map((r) => (
-                  <tr key={r.label} className="align-top">
+                {rows.map((r) => (
+                  <tr key={r.label} className={`align-top ${edge.has(r.label) ? 'bg-primary/[0.04]' : ''}`}>
                     <th scope="row" className="px-5 py-4 font-medium text-dark-text">{r.label}</th>
-                    <td className="px-5 py-4 leading-relaxed text-dark-muted">{r.us}</td>
+                    <td className="px-5 py-4 leading-relaxed text-dark-muted">
+                      {edge.has(r.label) && (
+                        <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-primary-soft">✓ Loxymity advantage</span>
+                      )}
+                      {r.us}
+                    </td>
                     <td className="px-5 py-4 leading-relaxed text-dark-muted">{r.them}</td>
                   </tr>
                 ))}
@@ -111,46 +147,55 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        <section aria-labelledby="choose" className="grid gap-5 md:grid-cols-2">
-          <h2 id="choose" className="sr-only">Which to choose</h2>
-          <div className="card-premium rounded-3xl p-6">
-            <h3 className="font-semibold text-dark-text">Choose Loxymity if</h3>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-dark-muted">
-              {c.pickUs.map((p) => <li key={p}>{p}</li>)}
-            </ul>
-          </div>
-          <div className="rounded-3xl border border-white/[0.07] p-6">
-            <h3 className="font-semibold text-dark-text">Choose {c.name} if</h3>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-dark-muted">
-              {c.pickThem.map((p) => <li key={p}>{p}</li>)}
-            </ul>
-          </div>
+        <section aria-labelledby="choose" className="card-premium rounded-3xl p-6 md:p-8">
+          <h2 id="choose" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">Choose Loxymity if</h2>
+          <ul className="mt-5 grid gap-3 text-sm leading-relaxed text-dark-muted md:grid-cols-2">
+            {c.pickUs.map((p) => (
+              <li key={p} className="flex gap-3">
+                <span aria-hidden="true" className="text-primary-soft">✓</span>
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6"><StoreButtons /></div>
         </section>
 
         {c.switching && (
           <section aria-labelledby="switching">
-            <h2 id="switching" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">Switching from {c.name}</h2>
+            <h2 id="switching" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">Switching from {c.name} to Loxymity</h2>
             <p className="mt-4 leading-relaxed text-dark-muted">{c.switching.intro}</p>
-            <div className="mt-6 grid gap-5 md:grid-cols-2">
+            <div className="mt-6 grid gap-5 md:grid-cols-[3fr_2fr]">
               <div className="card-premium rounded-3xl p-6">
                 <h3 className="font-semibold text-dark-text">What you gain</h3>
-                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-dark-muted">
-                  {c.switching.gain.map((p) => <li key={p}>{p}</li>)}
+                <ul className="mt-4 space-y-2 text-sm leading-relaxed text-dark-muted">
+                  {c.switching.gain.map((p) => (
+                    <li key={p} className="flex gap-3">
+                      <span aria-hidden="true" className="text-primary-soft">✓</span>
+                      <span>{p}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
               <div className="rounded-3xl border border-white/[0.07] p-6">
-                <h3 className="font-semibold text-dark-text">What you would give up</h3>
+                <h3 className="font-semibold text-dark-text">Good to know before you switch</h3>
                 <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-dark-muted">
                   {c.switching.giveUp.map((p) => <li key={p}>{p}</li>)}
                 </ul>
               </div>
             </div>
             <p className="mt-4 text-sm text-dark-muted">
-              Moving the family over, and cancelling the old subscription the right way:{' '}
+              Moving the family over takes a few minutes:{' '}
               <a href="/switch/" className="font-semibold text-primary-soft hover:underline">how to switch →</a>
             </p>
           </section>
         )}
+
+        <section aria-labelledby="them" className="rounded-3xl border border-white/[0.07] p-6">
+          <h2 id="them" className="text-base font-semibold text-dark-text">{c.name} may suit you better if</h2>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-dark-muted">
+            {c.pickThem.map((p) => <li key={p}>{p}</li>)}
+          </ul>
+        </section>
 
         <section aria-labelledby="faq">
           <h2 id="faq" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">Questions</h2>

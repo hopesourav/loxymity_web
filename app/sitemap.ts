@@ -34,7 +34,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/switch/`, lastModified: '2026-12-30', changeFrequency: 'monthly', priority: 0.8 },
     ...COMPARISONS.map((c) => ({
       url: `${BASE}/compare/${c.slug}/`,
-      lastModified: c.checkedIso,
+      // Marketing pass 2026-12-30 rewrote every comparison page; facts keep their own checked date.
+      lastModified: c.checkedIso > '2026-12-30' ? c.checkedIso : '2026-12-30',
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),

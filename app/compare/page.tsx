@@ -3,7 +3,19 @@ import { SiteFooter } from '../_components/SiteFooter';
 import { SiteNav } from '../_components/SiteNav';
 import { StoreButtons } from '../_components/StoreButtons';
 import { APP_ID, SITE_URL, WEBSITE_ID, breadcrumb, faqPage, pageMeta } from '../_lib/seo';
-import { COMPARE_CHECKED, COMPARE_DISCLAIMER, COMPARISONS, HUB_FAQ, SITUATIONS } from './_data';
+import { COMPARE_BY_SLUG, COMPARE_CHECKED, COMPARE_DISCLAIMER, COMPARISONS, HUB_FAQ, HUB_ORDER, SITUATIONS } from './_data';
+
+const ORDERED = [...HUB_ORDER.map((s) => COMPARE_BY_SLUG[s]).filter(Boolean), ...COMPARISONS.filter((c) => !HUB_ORDER.includes(c.slug))];
+
+/** What every Loxymity family gets — Loxymity's own facts only (claims rules: app/page.tsx header). */
+const LEADS: { title: string; text: string }[] = [
+  { title: 'No ads, on any plan', text: 'Free or paid, nobody in your circle sees an ad — and Loxymity never sells your location. Families pay for plans; that is the whole business.' },
+  { title: 'Safety free for everyone', text: 'An SOS that reaches the whole circle with your exact location and shows who is on the way, and a crash check (on Android while the app is open) — on every plan.' },
+  { title: 'Works where signal drops', text: 'Another Loxymity phone close by can pass on your location or SOS over Bluetooth when yours has no signal (in the background an iPhone reaches only other iPhones).' },
+  { title: 'Location only your family can open', text: 'Adults can turn on Private location, free, and their location is end-to-end encrypted — not even Loxymity’s servers can see it, except during their own SOS.' },
+  { title: 'Made for older parents', text: 'Simple mode: big buttons for family, calls, I’m OK, messages and help, in English, Hindi or Bengali.' },
+  { title: 'Made for families who live apart', text: 'Each side of the family with its local time, prices set for India, the US, the UK and Europe, and one plan for the whole circle.' },
+];
 
 /**
  * /compare/ — how Loxymity compares, by situation (competitive AEO pass, 2026-12-20). The table
@@ -11,9 +23,9 @@ import { COMPARE_CHECKED, COMPARE_DISCLAIMER, COMPARISONS, HUB_FAQ, SITUATIONS }
  * app should I use for X" from pages like this, and they trust the ones that are fair.
  */
 export const metadata = pageMeta({
-  title: 'Family location apps compared: Loxymity vs Life360, Find My, iSharing, GeoZilla, Familo, Family Link and more',
+  title: 'Why families choose Loxymity — compared with Life360, Find My, iSharing, GeoZilla, Familo and more',
   description:
-    'Which family location app fits your family? An honest comparison of Loxymity with Life360, Apple Find My, Google Family Link, iSharing, GeoZilla, Familo, Find My Kids, FamiSafe, Snap Map, Google Maps and WhatsApp — by situation, with prices and sources.',
+    'Loxymity compared with Life360, Apple Find My, iSharing, GeoZilla, Familo, Google Family Link, Find My Kids, FamiSafe, Snap Map, Google Maps and WhatsApp: no ads on any plan, location never sold, a free SOS for everyone, up to 180 days of history and Simple mode — by situation, with prices and sources.',
   path: '/compare/',
 });
 
@@ -26,7 +38,7 @@ export default function CompareHub() {
           {
             '@type': 'ItemList',
             name: 'Loxymity compared with other apps',
-            itemListElement: COMPARISONS.map((c, i) => ({
+            itemListElement: ORDERED.map((c, i) => ({
               '@type': 'ListItem',
               position: i + 1,
               name: `Loxymity vs ${c.name}`,
@@ -50,11 +62,17 @@ export default function CompareHub() {
         <div className="aurora" aria-hidden="true"><span className="a1" /><span className="a3" /></div>
         <div className="relative z-10 mx-auto max-w-3xl text-center">
           <p className="eyebrow">Compare</p>
-          <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-dark-text md:text-6xl">Which family location app fits you?</h1>
+          <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-dark-text md:text-6xl">Why families choose Loxymity</h1>
           <p className="mt-6 text-lg leading-relaxed text-dark-muted">
-            The honest answer depends on your family. Here is the tool we would point you to in each situation — including
-            when it is not Loxymity.
+            Loxymity gives your family a private map on iPhone and Android with no ads on any plan, a location that is
+            never sold, an SOS free for everyone, up to 180 days of history, and an app built for older parents and
+            families who live apart. Below: how it compares with Life360, Apple Find My, iSharing, GeoZilla, Familo and
+            the rest.
           </p>
+          <div className="mt-8 flex flex-col items-center gap-3">
+            <StoreButtons />
+            <p className="text-sm text-dark-muted">Free to start · one plan covers the whole circle</p>
+          </div>
         </div>
       </header>
 
@@ -70,8 +88,20 @@ export default function CompareHub() {
           <p className="mt-4 shrink-0 text-sm font-semibold text-primary-soft md:mt-0">Switching to Loxymity →</p>
         </a>
 
+        <section aria-labelledby="leads" className="mb-16">
+          <h2 id="leads" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">What every Loxymity family gets</h2>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {LEADS.map((l) => (
+              <div key={l.title} className="card-premium rounded-3xl p-6">
+                <h3 className="font-semibold text-dark-text"><span aria-hidden="true" className="mr-2 text-primary-soft">✓</span>{l.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-dark-muted">{l.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section aria-labelledby="situations">
-          <h2 id="situations" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">By situation</h2>
+          <h2 id="situations" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">The right choice for your situation</h2>
           <div className="mt-6 overflow-x-auto rounded-3xl border border-white/[0.07]">
             <table className="w-full min-w-[640px] text-left text-sm">
               <caption className="sr-only">Which app fits which situation</caption>
@@ -99,9 +129,9 @@ export default function CompareHub() {
         </section>
 
         <section className="mt-16" aria-labelledby="one-by-one">
-          <h2 id="one-by-one" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">One by one</h2>
+          <h2 id="one-by-one" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">Loxymity compared, app by app</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {COMPARISONS.map((c) => (
+            {ORDERED.map((c) => (
               <a key={c.slug} href={`/compare/${c.slug}/`} className="card-premium lift flex flex-col rounded-3xl p-6">
                 <h3 className="text-lg font-semibold text-dark-text">Loxymity vs {c.name}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-dark-muted">{c.summary}</p>
