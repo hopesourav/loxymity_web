@@ -275,7 +275,11 @@ function Levers({ r, note, busy, onDone }: {
 
   async function run(fn: 'admin_report_hide_message' | 'admin_report_remove_from_circle', args: Record<string, unknown>, ask: string) {
     if (!window.confirm(ask)) return;
-    const { data, error } = await supabase.rpc(fn, { p_report_id: r.id, p_notes: note || null, ...args });
+    const payload = { p_report_id: r.id, p_notes: note || null, ...args };
+    // Each function by its literal name: the app repo's knowledge graph maps a website RPC only that way.
+    const { data, error } = fn === 'admin_report_hide_message'
+      ? await supabase.rpc('admin_report_hide_message', payload)
+      : await supabase.rpc('admin_report_remove_from_circle', payload);
     const res = (data ?? null) as LeverResult | null;
     await onDone(error ? errorText(error.message) : res && !res.ok ? LEVER_ERROR[res.error ?? ''] ?? res.error ?? 'Not done.' : '');
     await load();
