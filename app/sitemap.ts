@@ -15,18 +15,18 @@ const BASE = 'https://loxymity.com';
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: `${BASE}/`, lastModified: '2026-12-20', changeFrequency: 'weekly', priority: 1 },
-    { url: `${BASE}/pricing/`, lastModified: '2026-12-20', changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/help/`, lastModified: '2026-12-24', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/`, lastModified: '2026-12-30', changeFrequency: 'weekly', priority: 1 },
+    { url: `${BASE}/pricing/`, lastModified: '2026-12-30', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/help/`, lastModified: '2026-12-30', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/help/alexa/`, lastModified: '2026-12-24', changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE}/about/`, lastModified: '2026-12-20', changeFrequency: 'yearly', priority: 0.6 },
-    { url: `${BASE}/features/`, lastModified: '2026-12-20', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/features/`, lastModified: '2026-12-30', changeFrequency: 'monthly', priority: 0.8 },
     // Who it's for, and how it compares (competitive AEO pass, 2026-12-20). Comparison pages carry
     // their own checked date: re-check the other product's pages, then move the date with the content.
     { url: `${BASE}/for/`, lastModified: '2026-12-20', changeFrequency: 'monthly', priority: 0.8 },
     ...USE_CASES.map((u) => ({
       url: `${BASE}/for/${u.slug}/`,
-      lastModified: '2026-12-20',
+      lastModified: u.slug === 'ageing-parents' ? '2026-12-30' : '2026-12-20',
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
@@ -42,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Feature pages: one date for all while they change together; give a page its own when it changes alone.
     ...FEATURES.map((f) => ({
       url: `${BASE}/features/${f.slug}/`,
-      lastModified: '2026-12-20',
+      lastModified: f.slug === 'care-alerts' ? '2026-12-30' : '2026-12-20',
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),

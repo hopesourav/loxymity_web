@@ -12,7 +12,7 @@ import { FEATURES } from './_data';
 export const metadata = pageMeta({
   title: 'Loxymity features — live map, place alerts, SOS, crash check and more',
   description:
-    'Everything Loxymity does: a private live map, arrival and leave alerts, an SOS the whole circle gets, crash check, a no-signal relay, driving reports, WhatsApp answers, trips, flights, official alerts, Simple mode and end-to-end encrypted Private location.',
+    'Everything Loxymity does: a private live map, arrival and leave alerts, an SOS the whole circle gets, crash check, Care alerts when a phone goes quiet, a no-signal relay, driving reports, WhatsApp answers, trips, flights, official alerts, Simple mode and end-to-end encrypted Private location.',
   path: '/features/',
 });
 
@@ -20,7 +20,6 @@ const ALSO = [
   'Day timeline & replay',
   'Family schedule: on time or late',
   'Temporary circles that end on their own',
-  'Low-battery alerts',
   'Private location: end-to-end encrypted, if you turn it on',
   'Simple mode: big buttons, in English, Hindi or Bengali',
   'Each area’s local time when family lives far apart',
@@ -64,7 +63,7 @@ export default function FeaturesPage() {
       </header>
 
       <main className="mx-auto max-w-6xl px-6 pb-20">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
             <a key={f.slug} href={`/features/${f.slug}/`} className="card-premium lift flex flex-col rounded-3xl p-6">
               <h2 className="text-lg font-semibold text-dark-text">{f.name}</h2>

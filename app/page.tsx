@@ -225,7 +225,7 @@ export default function Home() {
                 'Street View on any pin',
                 'Temporary circles that end on their own',
                 'Share links for people without the app',
-                'Low-battery alerts',
+                'Care alerts when a phone goes quiet',
                 'Loxy, the in-app assistant',
                 'Vault backup only you can open',
                 'App Lock with Face ID or fingerprint',

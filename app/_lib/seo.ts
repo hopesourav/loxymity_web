@@ -71,6 +71,7 @@ const FEATURES = [
   'Live, private family map',
   'Arrival and leave alerts for saved places',
   'SOS alert to the whole circle',
+  'Care alerts when a phone runs low, stops updating or seems to have switched off',
   'Crash check with an "Are you OK?" countdown',
   'Location and SOS relayed by nearby phones when there is no signal',
   'Driving reports with time in traffic kept apart',

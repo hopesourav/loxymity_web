@@ -3,9 +3,10 @@ import { JsonLd } from '../../_components/JsonLd';
 import { SiteFooter } from '../../_components/SiteFooter';
 import { SiteNav } from '../../_components/SiteNav';
 import { StoreButtons } from '../../_components/StoreButtons';
+import { AlsoInLoxymity } from '../../_components/AlsoInLoxymity';
 import { APP_ID, SITE_URL, WEBSITE_ID, breadcrumbTrail, faqPage, pageMeta } from '../../_lib/seo';
 import { USE_CASE_BY_SLUG } from '../../for/_data';
-import { COMPARISONS, COMPARE_BY_SLUG, COMPARE_DISCLAIMER } from '../_data';
+import { ALSO_IN_LOXYMITY, COMPARISONS, COMPARE_BY_SLUG, COMPARE_DISCLAIMER } from '../_data';
 
 /**
  * /compare/<slug>/ — Loxymity next to one other product, built from `../_data.ts` (where every fact
@@ -160,6 +161,8 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
           <div className="mt-6"><StoreButtons /></div>
         </section>
 
+        <AlsoInLoxymity items={ALSO_IN_LOXYMITY} intro="Whichever app you come from, here is more of what Loxymity does." />
+
         {c.switching && (
           <section aria-labelledby="switching">
             <h2 id="switching" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">Switching from {c.name} to Loxymity</h2>
@@ -226,7 +229,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
         <section aria-labelledby="sources" className="rounded-3xl border border-white/[0.07] bg-dark-surface/60 p-6">
           <h2 id="sources" className="text-lg font-semibold text-dark-text">Sources</h2>
           <p className="mt-2 text-sm leading-relaxed text-dark-muted">
-            Checked {c.checked}. Prices and features change; check {c.name}’s own pages before you decide.
+            Checked {c.checked}. Features change; check {c.name}’s own pages before you decide.
           </p>
           <ul className="mt-4 space-y-2 text-sm">
             {c.sources.map((s) => (

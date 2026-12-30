@@ -2,9 +2,10 @@ import { JsonLd } from '../_components/JsonLd';
 import { SiteFooter } from '../_components/SiteFooter';
 import { SiteNav } from '../_components/SiteNav';
 import { StoreButtons } from '../_components/StoreButtons';
-import { PLAN_CARDS, PLAN_TIERS, TRIAL, formatPrice, planPrice, type Currency, type PlanId } from '../_lib/pricing';
+import { AlsoInLoxymity } from '../_components/AlsoInLoxymity';
+import { PLAN_CARDS, PLAN_TIERS, TRIAL, type PlanId } from '../_lib/pricing';
 import { APP_ID, SITE_URL, WEBSITE_ID, breadcrumb, faqPage, pageMeta } from '../_lib/seo';
-import { COMPARE_DISCLAIMER, FREE_ROWS, PAID_PLANS, SWITCH_CHECKED, SWITCH_CHECKED_ISO, SWITCH_FAQ, SWITCH_STAY } from '../compare/_data';
+import { ALSO_IN_LOXYMITY, COMPARE_DISCLAIMER, FREE_ROWS, PAID_PLANS, SWITCH_CHECKED, SWITCH_CHECKED_ISO, SWITCH_FAQ, SWITCH_STAY } from '../compare/_data';
 
 /**
  * /switch/ — for people who already use, and often pay for, another family locator (2026-12-30).
@@ -16,9 +17,8 @@ import { COMPARE_DISCLAIMER, FREE_ROWS, PAID_PLANS, SWITCH_CHECKED, SWITCH_CHECK
  * that describes other products), when to stay where you are, and how to move without losing a day.
  *
  * Rules (as for /compare/): facts about other apps only from `PAID_PLANS` and the comparison pages,
- * with their checked dates; Loxymity prices only from the catalogue (`_lib/pricing.ts`); never call
- * Loxymity "cheaper" — prices are listed side by side and the reader judges (plans are not alike);
- * say plainly what a switcher gives up.
+ * with their checked dates; NO PRICES, ours or theirs (owner, 2026-12-30: they change and go stale —
+ * /pricing/ has Loxymity's); never call Loxymity "cheaper"; say plainly what a switcher gives up.
  */
 export const metadata = pageMeta({
   title: 'Switching to Loxymity from Life360, iSharing, GeoZilla, Familo or Find My Kids',
@@ -28,14 +28,13 @@ export const metadata = pageMeta({
 });
 
 const TIER_NAME: Record<PlanId, string> = { gold: 'Gold', platinum: 'Platinum', infinite: 'Infinite' };
-const p = (tier: PlanId, c: Currency) => formatPrice(planPrice(tier, 1, 'monthly', c), c);
-const pa = (tier: PlanId, c: Currency) => formatPrice(planPrice(tier, 1, 'annual', c), c);
 
 const IN_SHORT = [
   'Loxymity is free to start. One person pays for a plan and everyone in the circle gets it — never per person, per child or per device.',
   'The SOS, crash check (on Android while the app is open), Bluetooth relay between nearby Loxymity phones, chat, share links, Simple mode and Private location (end-to-end encrypted location, for adults) are free on every plan; plans add people, history, places, calls and driving reports.',
   'No ads on any plan, and your location is never sold.',
-  `Plans are billed monthly or yearly — Gold ${p('gold', 'USD')} a month in the US or ${p('gold', 'INR')} in India — never weekly.`,
+  'Replay the family’s days as a timeline: up to 180 days back with Infinite.',
+  'Ask “where is Ma?” in WhatsApp, get Care alerts when a phone goes quiet, and follow trips and an SOS from the Lock Screen. Alexa and Telegram are coming soon.',
   'Switching is simple: invite the family with a link or QR code, run both apps side by side for a week, then cancel the old subscription.',
 ];
 
@@ -46,7 +45,7 @@ const REASONS: { title: string; text: string }[] = [
   },
   {
     title: 'Safety is never behind the paywall',
-    text: 'An SOS that alerts the whole circle with your exact location, a crash check that asks “Are you OK?” first (on Android only while the app is open), a Bluetooth relay through other Loxymity phones when yours has no signal (in the background an iPhone reaches only other iPhones), and Simple mode for older parents — all free, on every plan.',
+    text: 'An SOS that alerts the whole circle with your exact location, a crash check that asks “Are you OK?” first (on Android only while the app is open), a Bluetooth relay through other Loxymity phones when yours has no signal (in the background an iPhone reaches only other iPhones), Care alerts when someone’s phone runs low or goes quiet, and Simple mode for older parents — all free, on every plan.',
   },
   {
     title: 'No ads, and your location is never sold',
@@ -57,12 +56,20 @@ const REASONS: { title: string; text: string }[] = [
     text: 'Turn on Private location (free, for adults) and only the phones of the people in your circles can open your location — not even Loxymity’s servers. During your own SOS your exact location goes to your circle and to Loxymity.',
   },
   {
-    title: 'History you can replay',
+    title: 'Up to 180 days to replay',
     text: 'The day as a timeline you can replay: 2 days free, 30 with Gold, 90 with Platinum and 180 with Infinite.',
   },
   {
     title: 'Made for families who live apart',
-    text: 'When a circle is split between places 500 km or more apart, Loxymity shows each area with its local time. Prices are set for India, the US, the UK and Europe, and Simple mode speaks Hindi and Bengali.',
+    text: 'When a circle is split between places 500 km or more apart, Loxymity shows each area with its local time, and Simple mode speaks Hindi and Bengali.',
+  },
+  {
+    title: 'Told when a phone goes quiet',
+    text: 'Care alerts tell the family when someone’s battery runs low, their phone stops updating or it seems to have switched off — with Call and “It’s OK…” on the quiet-phone alerts. Free on every plan.',
+  },
+  {
+    title: 'Ask from WhatsApp — Alexa and Telegram coming soon',
+    text: 'Link your number and ask “where is Papa?” in WhatsApp, in plain words. Soon your Echo will say when family get home, and Telegram will carry your alerts.',
   },
 ];
 
@@ -131,11 +138,10 @@ export default function SwitchPage() {
             Paying for a family locator? Here’s what Loxymity gives you
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-dark-muted">
-            If your family pays for Life360, iSharing, GeoZilla, Familo or Find My Kids today, Loxymity changes what your
-            money buys. One plan covers the whole circle, billed monthly or yearly — never weekly. The SOS, the Bluetooth
-            relay between nearby Loxymity phones, Simple mode and end-to-end encrypted location (Private location, for
-            adults) are free on every plan. Nobody sees ads, and your location is never sold. Try it next to the app you use
-            now, and invite the family in a few minutes.
+            If your family uses Life360, iSharing, GeoZilla, Familo or Find My Kids today, here is what Loxymity gives your
+            family. One plan covers the whole circle. The SOS, Care alerts, the Bluetooth relay between nearby Loxymity
+            phones, Simple mode and end-to-end encrypted location (Private location, for adults) are free on every plan, and
+            you can ask where someone is from WhatsApp. Nobody sees ads, and your location is never sold. Try it next to the app you use now, and invite the family in a few minutes.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <StoreButtons />
@@ -193,18 +199,15 @@ export default function SwitchPage() {
           <section aria-labelledby="plans">
             <h2 id="plans" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">What a Loxymity plan gets you</h2>
             <p className="mt-4 leading-relaxed text-dark-muted">
-              Prices for one circle. Yearly plans cost less; a plan can cover up to 3 circles.{' '}
-              <a href="/pricing/" className="font-semibold text-primary-soft hover:underline">All prices and currencies →</a>
+              One plan covers everyone in the circle, and a plan can cover up to 3 circles.{' '}
+              <a href="/pricing/" className="font-semibold text-primary-soft hover:underline">See every plan →</a>
             </p>
             <div className="mt-6 overflow-x-auto rounded-3xl border border-white/[0.07]">
-              <table className="w-full min-w-[640px] text-left text-sm">
-                <caption className="sr-only">Loxymity plans, prices and what each includes</caption>
+              <table className="w-full min-w-[480px] text-left text-sm">
+                <caption className="sr-only">Loxymity plans and what each includes</caption>
                 <thead>
                   <tr className="border-b border-white/[0.07] bg-white/[0.02]">
-                    <th scope="col" className="px-5 py-3 font-semibold text-dark-text">Plan</th>
-                    <th scope="col" className="px-5 py-3 font-semibold text-dark-text">US</th>
-                    <th scope="col" className="px-5 py-3 font-semibold text-dark-text">India</th>
-                    <th scope="col" className="px-5 py-3 font-semibold text-dark-text">UK</th>
+                    <th scope="col" className="w-[22%] px-5 py-3 font-semibold text-dark-text">Plan</th>
                     <th scope="col" className="px-5 py-3 font-semibold text-dark-text">What it includes</th>
                   </tr>
                 </thead>
@@ -212,17 +215,6 @@ export default function SwitchPage() {
                   {PLAN_CARDS.map((c) => (
                     <tr key={c.name} className="align-top">
                       <th scope="row" className="px-5 py-4 font-semibold text-dark-text">{c.name}</th>
-                      {c.id === null ? (
-                        <td colSpan={3} className="px-5 py-4 text-dark-muted">Free</td>
-                      ) : (
-                        (['USD', 'INR', 'GBP'] as Currency[]).map((cur) => (
-                          <td key={cur} className="whitespace-nowrap px-5 py-4 text-dark-muted">
-                            {p(c.id as PlanId, cur)} a month
-                            <br />
-                            <span className="text-xs">or {pa(c.id as PlanId, cur)} a year</span>
-                          </td>
-                        ))
-                      )}
                       <td className="px-5 py-4 leading-relaxed text-dark-muted">{c.features.join(' · ')}</td>
                     </tr>
                   ))}
@@ -230,27 +222,25 @@ export default function SwitchPage() {
               </table>
             </div>
             <p className="mt-3 text-xs text-dark-muted">
-              On every plan, free: SOS to the whole circle, crash check, Bluetooth relay when there is no signal, chat, share
-              links, Simple mode, Private location, hiding from one circle, and trips and SOS on the lock screen. No ads on
+              On every plan, free: SOS to the whole circle, crash check, Care alerts, Bluetooth relay when there is no signal,
+              chat, share links, Simple mode, Private location, hiding from one circle, and trips and SOS on the lock screen. No ads on
               any plan. {PLAN_TIERS.map((t) => TIER_NAME[t]).join(', ')} are bought in the app through the App Store or
               Google Play.
             </p>
           </section>
 
           <section aria-labelledby="today">
-            <h2 id="today" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">What you pay for today</h2>
+            <h2 id="today" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">Moving from the app you use today</h2>
             <p className="mt-4 leading-relaxed text-dark-muted">
-              What each app’s paid plan is for, in its own words. Plans differ, so compare what you actually use — not
-              just the price.
+              What each app’s paid plan adds, in its own words — and what Loxymity gives your family instead.
             </p>
             <div className="mt-6 overflow-x-auto rounded-3xl border border-white/[0.07]">
-              <table className="w-full min-w-[720px] text-left text-sm">
+              <table className="w-full min-w-[640px] text-left text-sm">
                 <caption className="sr-only">Other family locators’ paid plans, and what Loxymity offers instead</caption>
                 <thead>
                   <tr className="border-b border-white/[0.07] bg-white/[0.02]">
-                    <th scope="col" className="w-[16%] px-5 py-3 font-semibold text-dark-text">App</th>
-                    <th scope="col" className="w-[26%] px-5 py-3 font-semibold text-dark-text">Its paid plans (US)</th>
-                    <th scope="col" className="w-[29%] px-5 py-3 font-semibold text-dark-text">What paying adds</th>
+                    <th scope="col" className="w-[18%] px-5 py-3 font-semibold text-dark-text">App</th>
+                    <th scope="col" className="w-[36%] px-5 py-3 font-semibold text-dark-text">What paying adds</th>
                     <th scope="col" className="px-5 py-3 font-semibold text-primary-soft">With Loxymity</th>
                   </tr>
                 </thead>
@@ -260,7 +250,6 @@ export default function SwitchPage() {
                       <th scope="row" className="px-5 py-4 font-medium text-dark-text">
                         {a.slug ? <a href={`/compare/${a.slug}/`} className="hover:underline">{a.name}</a> : a.name}
                       </th>
-                      <td className="px-5 py-4 leading-relaxed text-dark-muted">{a.prices}</td>
                       <td className="px-5 py-4 leading-relaxed text-dark-muted">{a.adds}</td>
                       <td className="px-5 py-4 leading-relaxed text-dark-muted">{a.withUs}</td>
                     </tr>
@@ -268,8 +257,10 @@ export default function SwitchPage() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-xs text-dark-muted">Checked {SWITCH_CHECKED}, on each app’s own pages and store listings; sources on each comparison page. Prices change — check the app before you decide.</p>
+            <p className="mt-3 text-xs text-dark-muted">Checked {SWITCH_CHECKED}, on each app’s own pages and store listings; sources on each comparison page.</p>
           </section>
+
+          <AlsoInLoxymity items={ALSO_IN_LOXYMITY} intro="Beyond the plan: the integrations and features that come with Loxymity." />
 
           <section aria-labelledby="how">
             <h2 id="how" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">How to switch, in four steps</h2>

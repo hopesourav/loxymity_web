@@ -63,12 +63,12 @@ export const USE_CASES: UseCase[] = [
     summary: 'Big buttons for them, peace of mind for you: Simple mode, an SOS the whole family gets, alerts when they get home.',
     metaTitle: 'An app to keep an eye on ageing parents, with big simple buttons — Loxymity',
     description:
-      'Look after older parents without asking them to learn a new app. Simple mode gives them big, simple buttons (also in Hindi and Bengali); you get arrival alerts, low-battery alerts and their SOS with their exact location. iPhone and Android, free to start.',
+      'Look after older parents without asking them to learn a new app. Simple mode gives them big, simple buttons (also in Hindi and Bengali); you get arrival alerts, Care alerts when their phone runs low or goes quiet, and their SOS with their exact location. iPhone and Android, free to start.',
     eyebrow: 'For families looking after older parents',
     h1: 'Keep an eye on ageing parents, gently',
     lead:
-      'Loxymity lets you know your parents are safe without making them learn a new app. On their phone, Simple mode replaces the map with big buttons — My family, Call, I’m OK, Messages and Get help — in English, Hindi or Bengali. On yours, you see where they are, get an alert when they reach home, and get their SOS with their exact location. It works on iPhone and Android in the same family circle, and Simple mode and SOS are free on every plan.',
-    plan: 'Simple mode, SOS and low-battery alerts free on every plan',
+      'Loxymity lets you know your parents are safe without making them learn a new app. On their phone, Simple mode replaces the map with big buttons — My family, Call, I’m OK, Messages and Get help — in English, Hindi or Bengali. On yours, you see where they are, get an alert when they reach home, hear if their phone runs low or goes quiet, and get their SOS with their exact location. It works on iPhone and Android in the same family circle, and Simple mode and SOS are free on every plan.',
+    plan: 'Simple mode, SOS and Care alerts free on every plan',
     details: [
       {
         t: 'Big buttons, nothing to learn',
@@ -92,7 +92,7 @@ export const USE_CASES: UseCase[] = [
       },
       {
         t: 'Early signs to check on them',
-        d: 'A low-battery alert before their phone dies. In a car, a crash check asks “Are you OK?” and alerts the family if nobody answers (on Android, only while Loxymity is open). It does not detect falls.',
+        d: 'Care alerts tell you when their battery runs low, when their phone has not updated for a while, or when it seems to have switched off; those last two come with Call and “It’s OK…”. In a car, a crash check asks “Are you OK?” and alerts the family if nobody answers (on Android, only while Loxymity is open). It does not detect falls.',
       },
     ],
     steps: [

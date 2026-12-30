@@ -38,7 +38,7 @@ export const metadata = pageMeta({
   path: '/help/',
 });
 
-const UPDATED = '26 December 2026';
+const UPDATED = '30 December 2026';
 
 /** `video`: the how-to video that shows it (app/_lib/helpVideos.ts), linked under the answer. */
 type Item = { id: string; q: string; text: string; more?: { href: string; label: string }; video?: HelpVideoKey };
@@ -196,7 +196,7 @@ const GROUPS: Group[] = [
         id: 'old-location',
         video: 'notUpdating',
         q: 'Why does someone’s location look old?',
-        text: 'Their phone has not reported in. That happens when it is switched off, has no signal, is in battery saver, or its maker limits apps running in the background — or when they have paused sharing. The map shows when each position was last updated, so check that time before relying on a pin.',
+        text: 'Their phone has not reported in. That happens when it is switched off, has no signal, is in battery saver, or its maker limits apps running in the background — or when they have paused sharing. The map shows when each position was last updated, so check that time before relying on a pin. If a phone stays quiet, Care alerts tell the people in its owner’s main circle.',
       },
       {
         id: 'accuracy',
@@ -289,7 +289,7 @@ const GROUPS: Group[] = [
         id: 'low-battery',
         video: 'safetyAlerts',
         q: 'Will I know if someone’s battery is running out?',
-        text: 'Yes. When someone’s battery runs low, their circle gets a low-battery alert, so you know their location may stop updating soon.',
+        text: 'Yes. When someone’s battery runs low, their circle gets an alert — with a recent version of Loxymity, a quiet Care alert to the people in their main circle — so you know their location may stop updating soon. Care alerts also tell them if the phone stops updating or seems to have switched off.',
       },
     ],
   },

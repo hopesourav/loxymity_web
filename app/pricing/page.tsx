@@ -66,7 +66,7 @@ const FAQ: { q: string; text: string }[] = [
   },
   {
     q: 'What stays free on every plan?',
-    text: `The live map, SOS, crash check, chat and share links are free for everyone, as are ${FREE_CIRCLES} circles of up to 5 people with 2 places and 2 days of history. Answering a voice call is always free, and calls about an SOS are free for the hour after it is sent.`,
+    text: `The live map, SOS, crash check, Care alerts, chat and share links are free for everyone, as are ${FREE_CIRCLES} circles of up to 5 people with 2 places and 2 days of history. Answering a voice call is always free, and calls about an SOS are free for the hour after it is sent.`,
   },
 ];
 

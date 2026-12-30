@@ -2,8 +2,9 @@ import { JsonLd } from '../_components/JsonLd';
 import { SiteFooter } from '../_components/SiteFooter';
 import { SiteNav } from '../_components/SiteNav';
 import { StoreButtons } from '../_components/StoreButtons';
+import { AlsoInLoxymity } from '../_components/AlsoInLoxymity';
 import { APP_ID, SITE_URL, WEBSITE_ID, breadcrumb, faqPage, pageMeta } from '../_lib/seo';
-import { COMPARE_BY_SLUG, COMPARE_CHECKED, COMPARE_DISCLAIMER, COMPARISONS, HUB_FAQ, HUB_ORDER, SITUATIONS } from './_data';
+import { ALSO_IN_LOXYMITY, COMPARE_BY_SLUG, COMPARE_CHECKED, COMPARE_DISCLAIMER, COMPARISONS, HUB_FAQ, HUB_ORDER, SITUATIONS } from './_data';
 
 const ORDERED = [...HUB_ORDER.map((s) => COMPARE_BY_SLUG[s]).filter(Boolean), ...COMPARISONS.filter((c) => !HUB_ORDER.includes(c.slug))];
 
@@ -13,8 +14,8 @@ const LEADS: { title: string; text: string }[] = [
   { title: 'Safety free for everyone', text: 'An SOS that reaches the whole circle with your exact location and shows who is on the way, and a crash check (on Android while the app is open) — on every plan.' },
   { title: 'Works where signal drops', text: 'Another Loxymity phone close by can pass on your location or SOS over Bluetooth when yours has no signal (in the background an iPhone reaches only other iPhones).' },
   { title: 'Location only your family can open', text: 'Adults can turn on Private location, free, and their location is end-to-end encrypted — not even Loxymity’s servers can see it, except during their own SOS.' },
-  { title: 'Made for older parents', text: 'Simple mode: big buttons for family, calls, I’m OK, messages and help, in English, Hindi or Bengali.' },
-  { title: 'Made for families who live apart', text: 'Each side of the family with its local time, prices set for India, the US, the UK and Europe, and one plan for the whole circle.' },
+  { title: 'Made for older parents', text: 'Simple mode: big buttons for family, calls, I’m OK, messages and help, in English, Hindi or Bengali — and Care alerts when their phone runs low, goes quiet or seems to have switched off.' },
+  { title: 'Made for families who live apart', text: 'Each side of the family with its local time, places named the way you know them, and one plan for the whole circle.' },
 ];
 
 /**
@@ -25,7 +26,7 @@ const LEADS: { title: string; text: string }[] = [
 export const metadata = pageMeta({
   title: 'Why families choose Loxymity — compared with Life360, Find My, iSharing, GeoZilla, Familo and more',
   description:
-    'Loxymity compared with Life360, Apple Find My, iSharing, GeoZilla, Familo, Google Family Link, Find My Kids, FamiSafe, Snap Map, Google Maps and WhatsApp: no ads on any plan, location never sold, a free SOS for everyone, up to 180 days of history and Simple mode — by situation, with prices and sources.',
+    'Loxymity compared with Life360, Apple Find My, iSharing, GeoZilla, Familo, Google Family Link, Find My Kids, FamiSafe, Snap Map, Google Maps and WhatsApp: no ads on any plan, location never sold, a free SOS and Care alerts for everyone, history kept on your phone, Simple mode and answers in WhatsApp — by situation, with sources.',
   path: '/compare/',
 });
 
@@ -99,6 +100,10 @@ export default function CompareHub() {
             ))}
           </div>
         </section>
+
+        <div className="mb-16">
+          <AlsoInLoxymity items={ALSO_IN_LOXYMITY} intro="Beyond the map: the integrations and features that come with Loxymity." />
+        </div>
 
         <section aria-labelledby="situations">
           <h2 id="situations" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">The right choice for your situation</h2>

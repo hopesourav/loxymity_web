@@ -220,6 +220,58 @@ export const FEATURES: Feature[] = [
     ],
   },
   {
+    slug: 'care-alerts',
+    name: 'Care alerts',
+    summary: 'Know when someone’s phone has gone quiet, seems to have switched off, or is running low — before you start to worry.',
+    metaTitle: 'Care alerts: know when a family member’s phone goes quiet or switches off — Loxymity',
+    description:
+      'Loxymity tells your family when someone’s battery runs low, their phone stops updating, or it seems to have switched off — with Call and “It’s OK…” when a phone goes quiet, and a note when it is back. Free on every plan, on iPhone and Android.',
+    eyebrow: 'Safety',
+    h1: 'Know when a phone goes quiet',
+    lead:
+      'A phone that stops updating is when families start to worry. Care alerts tell the people in someone’s main circle when their battery is running low, when their phone has not updated for a while, or when it seems to have switched off — and send a quiet note when it is back. A “haven’t heard” or “switched off” alert comes with Call and “It’s OK…”, so one person can check and everyone else stops worrying. Care alerts are free on every plan, never say where the person is, and — apart from an open SOS — never tell anyone about someone who has paused sharing or turned on Ghost mode.',
+    plan: 'Free on every plan',
+    steps: [
+      { t: 'Choose your main circle', d: 'Settings → Main circle. Your Care alerts go there, and once you choose it, your SOS too. Until you choose, Care alerts go to your only permanent circle, or the one you joined first.' },
+      { t: 'Keep Care alerts on', d: 'They are on for everyone by default, under Settings → Notifications → Care alerts.' },
+      { t: 'Answer with one tap', d: 'Call them, or tap “It’s OK…” — “I spoke to them” or “No signal until…” — and the follow-ups stop for everyone told, who see what you chose.' },
+    ],
+    details: [
+      { t: 'Low battery', d: 'A quiet heads-up when their battery runs low, once each time it drops, so someone can remind them to charge.' },
+      {
+        t: '“Haven’t heard from Ma’s phone”',
+        d: 'If a phone stops updating, Loxymity first reminds its owner, after about an hour, then tells the circle after about an hour and a half, and follows up if it stays quiet. An alert that falls between 10 pm and 7 am waits for the morning in your time zone.',
+      },
+      { t: '“Seems to have switched off”', d: 'When a phone whose battery was nearly empty stops updating for about half an hour, the circle is told — even at night — that it seems to have switched off, and that they’ll see them again once it is charged.' },
+      { t: 'Back again', d: 'When the phone reports again, everyone who was told it had gone quiet gets a quiet note that it is back.' },
+      { t: 'An SOS that goes quiet', d: 'If someone’s SOS is open and their phone stops updating for 15 minutes, everyone in that SOS’s circle is told, at any hour.' },
+      { t: 'Going somewhere without signal?', d: 'Set “I’ll be offline until…” in Settings → Location sharing, for up to 72 hours, and your main circle is not told until then.' },
+    ],
+    limits: [
+      'Care alerts cannot tell why a phone went quiet — switched off, no signal, or the app closed — and say so.',
+      'They are never sent about someone who has paused sharing, turned on Ghost mode, hidden their location from their main circle, or shares only while the app is open, nor while a flight they added in Loxymity is scheduled or in the air.',
+      'An open SOS is the exception: if the phone of someone whose SOS is open stops updating for 15 minutes, everyone in that SOS’s circle is told.',
+      'The person being looked after needs a recent version of Loxymity on their phone.',
+      'Care alerts go to family, not a call centre. For someone who needs an answer day and night, add a monitored medical alert service.',
+    ],
+    faq: [
+      {
+        q: 'How will I know if my mother’s phone has died?',
+        text: 'With Care alerts on, Loxymity tells her main circle when her battery is running low, when her phone has not updated for about an hour and a half, or when it seems to have switched off with an almost empty battery — and again when it is back. Tap Call, or “It’s OK…” once you have spoken to her.',
+      },
+      {
+        q: 'Will my family be alerted if I switch my phone off for a flight?',
+        text: 'Not if you tell them first: set “I’ll be offline until…” in Settings → Location sharing. While a flight you have added in Loxymity is scheduled or in the air, nobody is told your phone went quiet either.',
+      },
+      {
+        q: 'Who gets Care alerts about me?',
+        text: 'The people in your main circle who can see your location, if they have Care alerts on. Choose your main circle in Settings → Main circle. Nobody is told while you have paused sharing or turned on Ghost mode — except that while your own SOS is open, everyone in that SOS’s circle is told if your phone stops updating for 15 minutes.',
+      },
+    ],
+    related: ['sos', 'live-location-sharing', 'place-alerts'],
+    help: [{ href: '/help/#old-location', label: 'Why does someone’s location look old?' }],
+  },
+  {
     slug: 'offline-location-sharing',
     name: 'No-signal relay',
     summary: 'Out of coverage? Nearby Loxymity phones carry your location — or your SOS — until one is online.',
