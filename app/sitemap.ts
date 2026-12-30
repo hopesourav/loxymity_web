@@ -30,7 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
-    { url: `${BASE}/compare/`, lastModified: '2026-12-20', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/compare/`, lastModified: '2026-12-30', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/switch/`, lastModified: '2026-12-30', changeFrequency: 'monthly', priority: 0.8 },
     ...COMPARISONS.map((c) => ({
       url: `${BASE}/compare/${c.slug}/`,
       lastModified: c.checkedIso,

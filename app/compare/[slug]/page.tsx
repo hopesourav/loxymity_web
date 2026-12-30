@@ -43,8 +43,14 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
             name: c.h1,
             description: c.description,
             dateModified: c.checkedIso,
+            lastReviewed: c.checkedIso,
             isPartOf: { '@id': WEBSITE_ID },
             about: { '@id': APP_ID },
+            mentions: {
+              '@type': 'SoftwareApplication',
+              name: c.name,
+              ...(c.officialUrl ? { url: c.officialUrl, sameAs: c.officialUrl } : {}),
+            },
           },
           faqPage(c.faq),
         ]}
@@ -66,6 +72,14 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
           <p className="eyebrow mt-8">{c.eyebrow}</p>
           <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-dark-text md:text-6xl">{c.h1}</h1>
           <p className="mt-6 text-lg leading-relaxed text-dark-muted">{c.lead}</p>
+          {c.keyFacts && c.keyFacts.length > 0 && (
+            <section aria-labelledby="in-short" className="mt-8 rounded-3xl border border-white/[0.07] bg-dark-surface/60 p-6">
+              <h2 id="in-short" className="text-sm font-semibold uppercase tracking-wider text-dark-text">In short</h2>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-dark-muted">
+                {c.keyFacts.map((f) => <li key={f}>{f}</li>)}
+              </ul>
+            </section>
+          )}
           <p className="mt-6 text-xs text-dark-muted">Checked {c.checked} — sources at the end.</p>
         </div>
       </header>
@@ -112,6 +126,31 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
             </ul>
           </div>
         </section>
+
+        {c.switching && (
+          <section aria-labelledby="switching">
+            <h2 id="switching" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">Switching from {c.name}</h2>
+            <p className="mt-4 leading-relaxed text-dark-muted">{c.switching.intro}</p>
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
+              <div className="card-premium rounded-3xl p-6">
+                <h3 className="font-semibold text-dark-text">What you gain</h3>
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-dark-muted">
+                  {c.switching.gain.map((p) => <li key={p}>{p}</li>)}
+                </ul>
+              </div>
+              <div className="rounded-3xl border border-white/[0.07] p-6">
+                <h3 className="font-semibold text-dark-text">What you would give up</h3>
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-dark-muted">
+                  {c.switching.giveUp.map((p) => <li key={p}>{p}</li>)}
+                </ul>
+              </div>
+            </div>
+            <p className="mt-4 text-sm text-dark-muted">
+              Moving the family over, and cancelling the old subscription the right way:{' '}
+              <a href="/switch/" className="font-semibold text-primary-soft hover:underline">how to switch →</a>
+            </p>
+          </section>
+        )}
 
         <section aria-labelledby="faq">
           <h2 id="faq" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">Questions</h2>

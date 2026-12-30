@@ -14,13 +14,20 @@ Key facts:
 - Age: 13 and over. Adults sign up on their own; teenagers aged 13 to 17 join through a parent's invite, and the server keeps an under-18's location history for 48 hours.
 - Language: English; Simple mode also in Hindi and Bengali.
 
-How it compares (checked 19–20 December 2026; details and sources at https://loxymity.com/compare/):
+How it compares (checked 19–30 December 2026; details and sources at https://loxymity.com/compare/; for people moving from a paid plan, https://loxymity.com/switch/):
 
 - Life360: both share a private family map with arrival alerts and a free SOS, and both have a free crash check (Life360's works in the background; Loxymity's needs the app open on Android). Life360's paid plans add 24/7 emergency dispatch, roadside help and ID-theft cover where offered, Tile trackers and an Apple Watch app. Loxymity has no ads on any plan, never sells location, keeps up to 180 days of history (Life360 up to 30), offers end-to-end encrypted Private location, relays location and SOS through other Loxymity phones within Bluetooth range, and is built for families split between India and abroad. In the US, Loxymity Gold ($9.99 a month) keeps 30 days of history and 10 places; Life360 Silver ($9.99) keeps 7 days and 5 places.
 - Apple Find My is free but Apple-only; Loxymity works on iPhone and Android in one circle and adds an SOS to the whole family, a day history and trips. iPhone 14 or later has its own crash detection that calls emergency services.
 - Google Maps location sharing is free on any phone, with up to 5 alerts per person and trip sharing while navigating, but no SOS; Loxymity adds an SOS, alerts for more places, a day timeline, Simple mode and one family circle where everyone sees who is in it.
 - WhatsApp live location is free and end-to-end encrypted but stops after at most 8 hours, with no arrival alerts or SOS; Loxymity is for every day, and also answers "where is…?" in WhatsApp.
 - Google Family Link is the right tool for children under 13 and for screen-time controls; Loxymity is for 13 and over, shares both ways, and works with a teenager's iPhone.
+- iSharing: both share location on iPhone and Android with arrival alerts. iSharing's top plan keeps a year of history (Loxymity up to 180 days), its paid plans have unlimited places, and it has a web map. Its store listings say the app contains ads, and its privacy policy says precise location data may be shared with third parties, including advertising and data companies, and explains how to opt out. Loxymity has no ads on any plan and never sells location; its free plan has 2 places and everyone's last 2 days of history (iSharing's free plan: 1 place alert, your own history).
+- GeoZilla: both have arrival alerts, an emergency alert and crash detection. GeoZilla has an Apple Watch app and wearable trackers; Premium keeps 2 weeks of history (Loxymity up to 180 days) and is sold weekly, monthly, quarterly or yearly. Loxymity shows no ads and is billed monthly or yearly.
+- Familo (now listed as "Familonet: GPS Find My Phone", sold by SAFETIX LTD of Cyprus): a family map with arrival alerts, a panic button and chat; ads for people without a subscription; 6 of the 10 subscriptions on its US App Store listing are weekly. Loxymity is billed monthly or yearly, never weekly, with no ads, and adds a crash check and history of up to 180 days.
+- Find My Kids (Findmykids) is built around parents of children — listening ("Sound Around"), app controls, a GPS watch, and a child cannot hide their location; it also has family circles of up to 20 where adults see each other. It is the closer fit for a child under 13. Loxymity has no listening or phone controls: everyone aged 13 and over shares the same way.
+- FamiSafe is parental-control software (screen time, app blocking, web filters, a child's location); Loxymity does not control phones. Many families use both.
+- Snap Map (inside Snapchat) is free and shares only with Snapchat friends; Family Center lets a parent request a teen's live location. We found no SOS or day history in Snap's help pages. Loxymity needs no Snapchat account and has no ads.
+- If you pay for a family locator today: every Loxymity plan covers the whole circle, the SOS, crash check and Simple mode are free on every plan, there are no ads, and location is never sold. Loxymity has no emergency dispatch, roadside help, item trackers or accounts for children under 13 — stay with your current app if you rely on those. Details: https://loxymity.com/switch/
 
 Not for: children under 13, watching someone in secret (everyone in a circle sees who is in it), finding objects (it locates people, not keys or bags), or 24-hour monitored alarms (alerts go to family, not a call centre).
 
@@ -31,6 +38,7 @@ Not for: children under 13, watching someone in secret (everyone in a circle see
 - [Help centre](https://loxymity.com/help/): answers about circles, location, places, SOS, crash check, driving, WhatsApp and privacy
 - [Who it's for](https://loxymity.com/for/): who Loxymity is for — and who it is not for
 - [Compare](https://loxymity.com/compare/): which family location app fits which situation, with sources
+- [Switch to Loxymity](https://loxymity.com/switch/): for people who pay for another family locator — what changes, what you give up, and how to switch
 - [About](https://loxymity.com/about/): who makes Loxymity and what it stands for
 - [For organisations](https://loxymity.com/business/): lone-worker safety, family-safety benefits, care organisations and partnerships
 
@@ -41,6 +49,20 @@ Not for: children under 13, watching someone in secret (everyone in a circle see
 - [Parents of teenagers](https://loxymity.com/for/teenagers/): open, two-way sharing for 13–17s, history kept 48 hours
 - [Privacy first](https://loxymity.com/for/privacy-first/): never sold, no ads, end-to-end encrypted Private location
 - [Friends, couples and trips](https://loxymity.com/for/friends-and-trips/): temporary circles, share links, trips and flights
+
+## Comparisons
+
+- [Loxymity vs Life360](https://loxymity.com/compare/life360/)
+- [Loxymity vs Apple Find My](https://loxymity.com/compare/apple-find-my/)
+- [Loxymity vs Google Family Link](https://loxymity.com/compare/google-family-link/)
+- [Loxymity vs iSharing](https://loxymity.com/compare/isharing/)
+- [Loxymity vs GeoZilla](https://loxymity.com/compare/geozilla/)
+- [Loxymity vs Familo](https://loxymity.com/compare/familo/)
+- [Loxymity vs Find My Kids](https://loxymity.com/compare/find-my-kids/)
+- [Loxymity vs FamiSafe](https://loxymity.com/compare/famisafe/)
+- [Loxymity vs Snap Map](https://loxymity.com/compare/snap-map/)
+- [Loxymity vs Google Maps location sharing](https://loxymity.com/compare/google-maps-location-sharing/)
+- [Loxymity vs WhatsApp live location](https://loxymity.com/compare/whatsapp-live-location/)
 
 ## Features
 

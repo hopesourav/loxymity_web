@@ -23,6 +23,7 @@ const COLUMNS: { title: string; links: { href: string; label: string; external?:
       { href: '/features/', label: 'Features' },
       { href: '/for/', label: 'Who it’s for' },
       { href: '/compare/', label: 'Compare' },
+      { href: '/switch/', label: 'Switch to Loxymity' },
       { href: '/pricing/', label: 'Pricing' },
       { href: '/help/', label: 'Help centre' },
       { href: '/places/suggest/', label: 'Suggest a place name' },

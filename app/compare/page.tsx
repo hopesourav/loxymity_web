@@ -2,7 +2,7 @@ import { JsonLd } from '../_components/JsonLd';
 import { SiteFooter } from '../_components/SiteFooter';
 import { SiteNav } from '../_components/SiteNav';
 import { StoreButtons } from '../_components/StoreButtons';
-import { SITE_URL, breadcrumb, faqPage, pageMeta } from '../_lib/seo';
+import { APP_ID, SITE_URL, WEBSITE_ID, breadcrumb, faqPage, pageMeta } from '../_lib/seo';
 import { COMPARE_CHECKED, COMPARE_DISCLAIMER, COMPARISONS, HUB_FAQ, SITUATIONS } from './_data';
 
 /**
@@ -11,9 +11,9 @@ import { COMPARE_CHECKED, COMPARE_DISCLAIMER, COMPARISONS, HUB_FAQ, SITUATIONS }
  * app should I use for X" from pages like this, and they trust the ones that are fair.
  */
 export const metadata = pageMeta({
-  title: 'Family location apps compared: Loxymity, Life360, Find My, Google, WhatsApp, Family Link',
+  title: 'Family location apps compared: Loxymity vs Life360, Find My, iSharing, GeoZilla, Familo, Family Link and more',
   description:
-    'Which family location app fits your family? An honest comparison of Loxymity with Life360, Apple Find My, Google’s location sharing, WhatsApp live location and Google Family Link — by situation, with prices and sources.',
+    'Which family location app fits your family? An honest comparison of Loxymity with Life360, Apple Find My, Google Family Link, iSharing, GeoZilla, Familo, Find My Kids, FamiSafe, Snap Map, Google Maps and WhatsApp — by situation, with prices and sources.',
   path: '/compare/',
 });
 
@@ -34,6 +34,14 @@ export default function CompareHub() {
             })),
           },
           faqPage(HUB_FAQ),
+          {
+            '@type': 'WebPage',
+            url: `${SITE_URL}/compare/`,
+            name: 'Family location apps compared',
+            dateModified: '2026-12-30',
+            isPartOf: { '@id': WEBSITE_ID },
+            about: { '@id': APP_ID },
+          },
         ]}
       />
       <SiteNav />
@@ -51,6 +59,17 @@ export default function CompareHub() {
       </header>
 
       <main className="mx-auto max-w-5xl px-6 pb-20">
+        <a href="/switch/" className="card-premium lift mb-12 block rounded-3xl p-6 md:flex md:items-center md:justify-between md:gap-6">
+          <div>
+            <p className="font-semibold text-dark-text">Already paying for a family locator?</p>
+            <p className="mt-1 text-sm leading-relaxed text-dark-muted">
+              What changes if you move from Life360, iSharing, GeoZilla, Familo or Find My Kids — what you gain, what you
+              would give up, and how to switch without losing a day.
+            </p>
+          </div>
+          <p className="mt-4 shrink-0 text-sm font-semibold text-primary-soft md:mt-0">Switching to Loxymity →</p>
+        </a>
+
         <section aria-labelledby="situations">
           <h2 id="situations" className="text-2xl font-semibold tracking-tight text-dark-text md:text-3xl">By situation</h2>
           <div className="mt-6 overflow-x-auto rounded-3xl border border-white/[0.07]">
