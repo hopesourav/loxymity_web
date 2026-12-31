@@ -1,0 +1,111 @@
+/**
+ * The partner portal's client — the one place the website talks to Neon.
+ *
+ * The portal is a Neon Function (app repo: neon/partner-portal/) in its own project, so partner
+ * dashboards and the counting of partner-link views never reach the Supabase box the app depends on.
+ *
+ * Set NEXT_PUBLIC_PARTNER_PORTAL_URL in the Cloudflare Pages build (and .env.local for `next dev`).
+ * With it unset every call here is a no-op: the landing page simply counts nothing and the dashboard
+ * says it is not available. Nothing else on the site depends on it.
+ */
+export const PORTAL_URL = (process.env.NEXT_PUBLIC_PARTNER_PORTAL_URL ?? '').replace(/\/+$/, '');
+export const portalReady = (): boolean => PORTAL_URL.length > 0;
+
+export type VisitKind = 'view' | 'store_tap';
+
+/**
+ * Counts one page view or one store tap against a partner code. Fire and forget: it never blocks a
+ * tap, never throws, and sends nothing but the code and which of the two it was — no cookie, no id.
+ * A view is counted once per browser session, so a refresh does not inflate it.
+ */
+export function pingVisit(code: string, kind: VisitKind): void {
+  if (!portalReady() || !code) return;
+  try {
+    if (kind === 'view') {
+      const key = `lox_p_seen_${code}`;
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+    }
+    void fetch(`${PORTAL_URL}/visit`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ code, kind }),
+      keepalive: true,
+      cache: 'no-store',
+    }).catch(() => {});
+  } catch {
+    /* private mode, no storage, no network: counting is never worth an error on the page */
+  }
+}
+
+export type PortalAnswer<T> = { ok: true; data: T } | { ok: false; status: number; error: string };
+
+async function call<T>(path: string, init: RequestInit): Promise<PortalAnswer<T>> {
+  if (!portalReady()) return { ok: false, status: 0, error: 'The dashboard is not set up yet.' };
+  let res: Response;
+  try {
+    res = await fetch(`${PORTAL_URL}${path}`, { cache: 'no-store', ...init });
+  } catch {
+    return { ok: false, status: 0, error: 'Could not reach the dashboard. Check your connection.' };
+  }
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) return { ok: false, status: res.status, error: String(body?.error ?? 'Something went wrong.') };
+  return { ok: true, data: body as T };
+}
+
+export const portalGet = <T,>(path: string, token?: string): Promise<PortalAnswer<T>> =>
+  call<T>(path, { method: 'GET', headers: token ? { authorization: `Bearer ${token}` } : {} });
+
+export const portalPost = <T,>(path: string, body: unknown, token?: string): Promise<PortalAnswer<T>> =>
+  call<T>(path, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) },
+    body: JSON.stringify(body),
+  });
+
+// ── what the dashboard draws ───────────────────────────────────────────────────────────────────
+export type Funnel = {
+  from: string | null;
+  totals: Record<string, number>;
+  sources: Record<string, number>;
+  refusals: Record<string, number>;
+  links: Array<{ code: string; label: string | null; status: string; views: number; store_taps: number;
+                 signup: number; first_payment: number; renewal: number; refund: number; refused: number }>;
+  series: Array<{ day: string; views: number; signups: number; first_payment: number }>;
+};
+export type Dashboard = {
+  partner: { id: string; kind: string; label: string } | null;
+  days: number;
+  funnel: Funnel;
+  quarters: Array<{ quarter: string; yearly_first_payments: number }>;
+  statements: Array<{ month: string; status: string; totals: Record<string, unknown>; published_at: string; paid_at: string | null }>;
+  sync_at: string | null;
+};
+
+/** The session a partner's PIN bought, kept per link so two links can be open in one browser. */
+const sessionKey = (token: string) => `lox_partner_session_${token.slice(0, 10)}`;
+export const readSession = (token: string): string | null => {
+  try { return localStorage.getItem(sessionKey(token)); } catch { return null; }
+};
+export const writeSession = (token: string, session: string): void => {
+  try { localStorage.setItem(sessionKey(token), session); } catch { /* private mode: ask for the PIN each time */ }
+};
+export const clearSession = (token: string): void => {
+  try { localStorage.removeItem(sessionKey(token)); } catch { /* nothing to clear */ }
+};
+
+/** "Refused because they already had an account" — never a number without its reason in words. */
+export const REFUSAL_WORDS: Record<string, string> = {
+  already_referred: 'already used another code',
+  not_eligible: 'under 18, or no age on record',
+  returning_account: 'had an account before',
+  account_too_old: 'signed up more than 14 days ago',
+  already_active: 'already in a circle',
+  already_subscribed: 'had already paid for a plan',
+};
+export const SOURCE_WORDS: Record<string, string> = {
+  typed: 'typed the code',
+  link: 'opened your link',
+  install_referrer: 'installed from Google Play',
+  referral_rpc: 'typed it in the referral box',
+};
