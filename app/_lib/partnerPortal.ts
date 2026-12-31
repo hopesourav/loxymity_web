@@ -43,16 +43,12 @@ async function fetchWithRetry(url: string, init: RequestInit): Promise<{ res: Re
 /**
  * Counts one page view or one store tap against a partner code. Fire and forget: it never blocks a
  * tap, never throws, and sends nothing but the code and which of the two it was — no cookie, no id.
- * A view is counted once per browser session, so a refresh does not inflate it.
+ * Nothing is kept in the visitor's browser (owner decision 2026-12-31: no storage, so no consent question),
+ * so every opening counts — a reload counts again. The dashboard says its numbers are indicative.
  */
 export function pingVisit(code: string, kind: VisitKind): void {
   if (!portalReady() || !code) return;
   try {
-    if (kind === 'view') {
-      const key = `lox_p_seen_${code}`;
-      if (sessionStorage.getItem(key)) return;
-      sessionStorage.setItem(key, '1');
-    }
     void fetchWithRetry(`${PORTAL_URL}/visit`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -61,7 +57,7 @@ export function pingVisit(code: string, kind: VisitKind): void {
       cache: 'no-store',
     }).catch(() => {});
   } catch {
-    /* private mode, no storage, no network: counting is never worth an error on the page */
+    /* no network: counting is never worth an error on the page */
   }
 }
 
@@ -129,7 +125,8 @@ export const clearSession = (token: string): void => {
 /** "Refused because they already had an account" — never a number without its reason in words. */
 export const REFUSAL_WORDS: Record<string, string> = {
   already_referred: 'already used another code',
-  not_eligible: 'under 18, or no age on record',
+  // Never "under 18" to a partner: with a handful of sign-ups it could point at someone they know.
+  not_eligible: 'not eligible',
   returning_account: 'had an account before',
   account_too_old: 'signed up more than 14 days ago',
   already_active: 'already in a circle',

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { LegalPage, Section, Sub, List, Callout, Table, LEGAL_VERSION, LEGAL_EFFECTIVE, TELEGRAM_UPDATED, WHATSAPP_UPDATED, UNDER13_UPDATED } from '../_components/LegalPage';
+import { LegalPage, Section, Sub, List, Callout, Table, LEGAL_VERSION, LEGAL_EFFECTIVE, TELEGRAM_UPDATED, WHATSAPP_UPDATED, UNDER13_UPDATED, PARTNER_LINKS_UPDATED } from '../_components/LegalPage';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy — Loxymity',
@@ -30,6 +30,11 @@ export default function PrivacyPolicy() {
             Updated {UNDER13_UPDATED}: someone who says they are under 13 (section 10) — we keep that they said so,
             and delete the account within a day. Version {LEGAL_VERSION} still applies, and you are not asked to accept
             it again.
+          </span>
+          <span className="block mt-1">
+            Updated {PARTNER_LINKS_UPDATED}: partner links (sections 2.12, 4.8 and 6) — we count visits to a
+            partner&rsquo;s link as daily totals, and keep nothing about the visitor. Version {LEGAL_VERSION} still
+            applies, and you are not asked to accept it again.
           </span>
         </>
       }
@@ -422,6 +427,13 @@ export default function PrivacyPolicy() {
             contact details or location. We keep the payment records as long as accounting and tax law
             requires, which can be after you delete your account (section 8).
           </p>
+          <p>
+            Opening a partner&rsquo;s link on our website (loxymity.com/p/&hellip;) is counted too, and so is a tap
+            on one of its store buttons: we add one to that day&rsquo;s total for the partner&rsquo;s code, and keep
+            nothing else. We set no cookie, we don&rsquo;t store your IP address, and nothing links the count to
+            you. These counts, and the partners&rsquo; dashboards that show them as daily totals, are kept by Neon
+            in Frankfurt, Germany.
+          </p>
         </Sub>
 
         <Sub title="2.13 Fall and crash samples (optional)">
@@ -685,8 +697,9 @@ export default function PrivacyPolicy() {
         </Sub>
         <Sub title="4.8 A partner whose code you used">
           <p>
-            They see how many people used their code and bought a plan, and the amounts — never who you are,
-            your contact details or your location (section 2.12).
+            They see how many people opened their link, used their code and bought a plan, and the amounts,
+            and, when a code couldn&rsquo;t be applied, the reason in general terms (for example, that the
+            account already existed) — never who you are, your contact details or your location (section 2.12).
           </p>
         </Sub>
       </Section>
@@ -732,6 +745,7 @@ export default function PrivacyPolicy() {
             ['Groq', 'Understanding questions asked to the assistant (in the app and in WhatsApp) and to our Telegram bot; comparing place-name reports', 'Only the text of a question; for place reports, place names, types and public map information — never who reported it'],
             ['OpenStreetMap (Overpass servers) and Wikidata (Wikimedia Foundation)', 'Checking place-name reports against public map data', 'The name and approximate area of the place being checked — nothing about you'],
             ['GitHub (Microsoft)', 'Running our scheduled maintenance and backup jobs; storing our backups', 'A copy of our database while a backup is made; stored backups are encrypted first, so GitHub cannot read them'],
+            ['Neon (Databricks), Frankfurt, Germany', 'Counting visits to partners’ links on loxymity.com, and partners’ dashboards', 'The partner’s code and the day; your IP address passes through while the visit is counted and is not stored'],
             ['Neon (Databricks), Frankfurt, Germany', 'A copy of our database used to analyse how the Service works and to test changes safely', 'Account and service data, with passwords, sign-in tokens and other secrets removed or scrambled'],
             ['Google (ML Kit) and Apple (Translation)', 'Translating official alerts, on your phone', 'Nothing — the text is translated on your phone; it downloads the language pack from Google or Apple'],
             ['Meta (WhatsApp Business Platform)', 'WhatsApp verification and questions; whatever anyone sends our WhatsApp number; blocking numbers that abuse it', 'Your phone number, your messages and our replies; for a number we block, that number'],
