@@ -20,6 +20,27 @@ export const portalReady = (): boolean => PORTAL_URL.length > 0;
 export type VisitKind = 'view' | 'store_tap';
 
 /**
+ * Neon evicts an idle function, and the first request after that can be answered 503
+ * "no fn-node available" by the platform, before our code runs (Neon: a 503 is always safe to retry).
+ * Our own code answers 503 too — as JSON, when the portal is switched off — and that is a real answer,
+ * never retried. So: one more try, 1.5 s later, only for a 503 whose body is not ours.
+ */
+export const PLATFORM_RETRY_MS = 1500;
+export const isPlatformBusy = (status: number, body: string): boolean =>
+  status === 503 && !body.trimStart().startsWith('{');
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+async function fetchWithRetry(url: string, init: RequestInit): Promise<{ res: Response; text: string }> {
+  let res = await fetch(url, init);
+  let text = await res.text().catch(() => '');
+  if (isPlatformBusy(res.status, text)) {
+    await wait(PLATFORM_RETRY_MS);
+    res = await fetch(url, init);
+    text = await res.text().catch(() => '');
+  }
+  return { res, text };
+}
+
+/**
  * Counts one page view or one store tap against a partner code. Fire and forget: it never blocks a
  * tap, never throws, and sends nothing but the code and which of the two it was — no cookie, no id.
  * A view is counted once per browser session, so a refresh does not inflate it.
@@ -32,7 +53,7 @@ export function pingVisit(code: string, kind: VisitKind): void {
       if (sessionStorage.getItem(key)) return;
       sessionStorage.setItem(key, '1');
     }
-    void fetch(`${PORTAL_URL}/visit`, {
+    void fetchWithRetry(`${PORTAL_URL}/visit`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ code, kind }),
@@ -49,12 +70,17 @@ export type PortalAnswer<T> = { ok: true; data: T } | { ok: false; status: numbe
 async function call<T>(path: string, init: RequestInit): Promise<PortalAnswer<T>> {
   if (!portalReady()) return { ok: false, status: 0, error: 'The dashboard is not set up yet.' };
   let res: Response;
+  let text: string;
   try {
-    res = await fetch(`${PORTAL_URL}${path}`, { cache: 'no-store', ...init });
+    ({ res, text } = await fetchWithRetry(`${PORTAL_URL}${path}`, { cache: 'no-store', ...init }));
   } catch {
     return { ok: false, status: 0, error: 'Could not reach the dashboard. Check your connection.' };
   }
-  const body = await res.json().catch(() => ({}));
+  if (isPlatformBusy(res.status, text)) {
+    return { ok: false, status: res.status, error: 'The dashboard is waking up. Try again in a few seconds.' };
+  }
+  let body: { error?: unknown } = {};
+  try { body = text ? JSON.parse(text) : {}; } catch { /* not JSON: the generic line below */ }
   if (!res.ok) return { ok: false, status: res.status, error: String(body?.error ?? 'Something went wrong.') };
   return { ok: true, data: body as T };
 }
