@@ -14,26 +14,29 @@ import { APP_STORE_URL, PLAY_URL } from '../_lib/appLinks';
  * A store whose URL is switched off (`_lib/appLinks.ts`) shows a quiet "Coming soon" chip instead of
  * a dead link.
  */
-export function StoreButtons({ className = '', align = 'center', playHref }: {
+export function StoreButtons({ className = '', align = 'center', playHref, onStoreTap }: {
   className?: string;
   align?: 'center' | 'start';
   /** A Play URL carrying `referrer=` (invite / referral pages); defaults to the plain listing. */
   playHref?: string | null;
+  /** Called when a badge is tapped. Only the partner page uses it, to count a store tap. */
+  onStoreTap?: () => void;
 }) {
   return (
     <div
       className={`flex flex-wrap items-center gap-4 ${align === 'start' ? 'justify-center lg:justify-start' : 'justify-center'} ${className}`}
     >
-      <AppStoreBadge />
-      <GooglePlayBadge href={playHref ?? PLAY_URL} />
+      <AppStoreBadge onTap={onStoreTap} />
+      <GooglePlayBadge href={playHref ?? PLAY_URL} onTap={onStoreTap} />
     </div>
   );
 }
 
-function AppStoreBadge() {
+function AppStoreBadge({ onTap }: { onTap?: () => void }) {
   if (!APP_STORE_URL) return <Soon label="App Store" />;
   return (
     <a
+      onClick={onTap}
       href={APP_STORE_URL}
       target="_blank"
       rel="noopener noreferrer"
@@ -45,10 +48,11 @@ function AppStoreBadge() {
   );
 }
 
-function GooglePlayBadge({ href }: { href: string | null }) {
+function GooglePlayBadge({ href, onTap }: { href: string | null; onTap?: () => void }) {
   if (!href) return <Soon label="Google Play" />;
   return (
     <a
+      onClick={onTap}
       href={href}
       target="_blank"
       rel="noopener noreferrer"

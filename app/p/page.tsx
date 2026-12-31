@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { LogoFull } from '../_components/Logo';
 import { StoreButtons } from '../_components/StoreButtons';
 import { DOWNLOAD_URL, PLAY_URL, playUrlWithReferrer } from '../_lib/appLinks';
+import { pingVisit } from '../_lib/partnerPortal';
 
 // Partner code landing page — https://loxymity.com/p/<CODE> (app repo: 0541 server, 0542 switch,
 // src/lib/partnerCode.ts). A creator, an agency or a company shares it; the page never names them.
@@ -36,8 +37,17 @@ export default function PartnerCodePage() {
   const [copy, setCopy] = useState<'idle' | 'done' | 'failed'>('idle');
 
   useEffect(() => {
-    setCode(readCode());
+    const found = readCode();
+    setCode(found);
     setReady(true);
+    if (!found) return;
+    // Counted on the partner portal (Neon), never here and never on the app's own database: the code,
+    // the day and nothing else. One view per browser session, and only once the page has really been
+    // looked at for a moment, so a bot that loads and leaves is not a visit.
+    const timer = setTimeout(() => {
+      if (document.visibilityState === 'visible') pingVisit(found, 'view');
+    }, 1000);
+    return () => clearTimeout(timer);
   }, []);
 
   const play = code ? playUrlWithReferrer('partner', code) : PLAY_URL;
@@ -79,7 +89,7 @@ export default function PartnerCodePage() {
           <p className="text-sm text-dark-muted">This link looks incomplete. Ask the person who shared it for the code.</p>
         )}
 
-        <StoreButtons playHref={play} />
+        <StoreButtons playHref={play} onStoreTap={() => code && pingVisit(code, 'store_tap')} />
         {DOWNLOAD_URL && (
           <a href={DOWNLOAD_URL} className="text-sm font-semibold text-primary-soft hover:underline">Other ways to get the app</a>
         )}
