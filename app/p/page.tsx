@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { LogoFull } from '../_components/Logo';
 import { StoreButtons } from '../_components/StoreButtons';
 import { DOWNLOAD_URL, PLAY_URL, playUrlWithReferrer } from '../_lib/appLinks';
-import { pingVisit } from '../_lib/partnerPortal';
+import { lookUpCountry, pingVisit } from '../_lib/partnerPortal';
 
 // Partner code landing page — https://loxymity.com/p/<CODE> (app repo: 0541 server, 0542 switch,
 // src/lib/partnerCode.ts). A creator, an agency or a company shares it; the page never names them.
@@ -44,6 +44,8 @@ export default function PartnerCodePage() {
     // Counted on the partner portal (Neon), never here and never on the app's own database: the code,
     // the day and nothing else — nothing is stored in the browser, so a reload counts again. Only once the
     // page has really been looked at for a moment, so a bot that loads and leaves is not a visit.
+    // The country is asked once, now, so the view ping and a store tap can both carry it.
+    void lookUpCountry();
     const timer = setTimeout(() => {
       if (document.visibilityState === 'visible') pingVisit(found, 'view');
     }, 1000);

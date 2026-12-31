@@ -16,6 +16,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useAdmin } from '../_lib/adminContext';
 import { portalGet, portalPost, portalReady } from '../../_lib/partnerPortal';
+import { CountryMap } from '../../partner/CountryMap';
 import type { Dashboard } from '../../_lib/partnerPortal';
 
 type Code = { code: string; label: string | null; status: string; active_until: string | null; created_at: string };
@@ -276,6 +277,7 @@ function Numbers({ data, onClose }: { data: Dashboard; onClose: () => void }) {
           </p>
         ))}
       </div>
+      {data.geo && <div className="mt-3"><CountryMap geo={data.geo} /></div>}
     </div>
   );
 }
