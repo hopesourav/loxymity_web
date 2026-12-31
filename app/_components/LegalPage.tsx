@@ -193,3 +193,11 @@ if (WHATSAPP_UPDATED === 'SET-ON-PUBLISH' && process.env.LEGAL_PREVIEW !== '1') 
  * wording drafted in the app repo's docs/PRIVACY_DECLARATIONS.md "Under-13 answer"; published BEFORE the switch.
  */
 export const UNDER13_UPDATED: string = '29 December 2026';
+
+/**
+ * Partner links (app repo migration 0666, the partner portal on Neon): /privacy sections 2.12 and 4.8 and the
+ * processor table say that opening a partner's link is counted per day against the code, that partners see
+ * refusal reasons only in general terms, and that Neon keeps the counts and the partners' dashboards — added
+ * WITHOUT a new LEGAL_VERSION (counts only, nothing about the visitor is stored). Owner sign-off 2026-12-31.
+ */
+export const PARTNER_LINKS_UPDATED: string = '31 December 2026';

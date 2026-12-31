@@ -42,8 +42,8 @@ export default function PartnerCodePage() {
     setReady(true);
     if (!found) return;
     // Counted on the partner portal (Neon), never here and never on the app's own database: the code,
-    // the day and nothing else. One view per browser session, and only once the page has really been
-    // looked at for a moment, so a bot that loads and leaves is not a visit.
+    // the day and nothing else — nothing is stored in the browser, so a reload counts again. Only once the
+    // page has really been looked at for a moment, so a bot that loads and leaves is not a visit.
     const timer = setTimeout(() => {
       if (document.visibilityState === 'visible') pingVisit(found, 'view');
     }, 1000);
