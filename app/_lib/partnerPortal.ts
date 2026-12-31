@@ -46,19 +46,46 @@ async function fetchWithRetry(url: string, init: RequestInit): Promise<{ res: Re
  * Nothing is kept in the visitor's browser (owner decision 2026-12-31: no storage, so no consent question),
  * so every opening counts — a reload counts again. The dashboard says its numbers are indicative.
  */
+/**
+ * The visitor's country, for the partner's map: asked of Cloudflare, which already hosts loxymity.com
+ * (/cdn-cgi/trace on our own address — no other service), read as its two letters (`loc=`), and kept in
+ * memory for this page load only. The trace also shows the visitor their own IP address; it never leaves
+ * this function. Any doubt = no country.
+ */
+let countryAsk: Promise<string | null> | null = null;
+let countryNow: string | null = null;
+const COUNTRY_WAIT_MS = 1500;
+export function readTraceCountry(trace: string): string | null {
+  const m = /^loc=([A-Z]{2})$/m.exec(trace);
+  return m && !['XX', 'T1'].includes(m[1]) ? m[1] : null;
+}
+export function lookUpCountry(): Promise<string | null> {
+  countryAsk ??= fetch('/cdn-cgi/trace', { cache: 'no-store' })
+    .then((r) => (r.ok ? r.text() : ''))
+    .then((t) => (countryNow = readTraceCountry(t)))
+    .catch(() => null);
+  return countryAsk;
+}
+
 export function pingVisit(code: string, kind: VisitKind): void {
   if (!portalReady() || !code) return;
-  try {
-    void fetchWithRetry(`${PORTAL_URL}/visit`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ code, kind }),
-      keepalive: true,
-      cache: 'no-store',
-    }).catch(() => {});
-  } catch {
-    /* no network: counting is never worth an error on the page */
-  }
+  const send = (country: string | null) => {
+    try {
+      void fetchWithRetry(`${PORTAL_URL}/visit`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(country ? { code, kind, country } : { code, kind }),
+        keepalive: true,
+        cache: 'no-store',
+      }).catch(() => {});
+    } catch {
+      /* no network: counting is never worth an error on the page */
+    }
+  };
+  // A store tap leaves the page at once: it takes the country only if it is already known.
+  if (kind === 'store_tap') return send(countryNow);
+  const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), COUNTRY_WAIT_MS));
+  void Promise.race([lookUpCountry(), timeout]).then((c) => send(c ?? null));
 }
 
 export type PortalAnswer<T> = { ok: true; data: T } | { ok: false; status: number; error: string };
@@ -101,10 +128,16 @@ export type Funnel = {
                  signup: number; first_payment: number; renewal: number; refund: number; refused: number }>;
   series: Array<{ day: string; views: number; signups: number; first_payment: number }>;
 };
+export type GeoKind = 'view' | 'store_tap' | 'first_payment';
+export type GeoKindSummary = { countries: Array<{ country: string; n: number }>; other: number; total: number };
+export type GeoSummary = { min: number } & Record<GeoKind, GeoKindSummary>;
+
 export type Dashboard = {
   partner: { id: string; kind: string; label: string } | null;
   days: number;
   funnel: Funnel;
+  /** By country; null while the portal's map is switched off. Small countries arrive already as "other". */
+  geo?: GeoSummary | null;
   quarters: Array<{ quarter: string; yearly_first_payments: number }>;
   statements: Array<{ month: string; status: string; totals: Record<string, unknown>; published_at: string; paid_at: string | null }>;
   sync_at: string | null;

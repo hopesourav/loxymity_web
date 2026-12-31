@@ -25,6 +25,7 @@ import {
   readSession,
   writeSession,
 } from '../_lib/partnerPortal';
+import { CountryMap } from './CountryMap';
 
 const PERIODS: Array<{ days: number; label: string }> = [
   { days: 7, label: '7 days' },
@@ -233,6 +234,8 @@ export default function PartnerDashboardPage() {
                 </p>
               </section>
             )}
+
+            {data?.geo && <CountryMap geo={data.geo} />}
 
             {f.links.length > 1 && (
               <section className="overflow-hidden rounded-2xl border border-white/[0.08]">
