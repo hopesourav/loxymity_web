@@ -4,11 +4,17 @@
  * The portal is a Neon Function (app repo: neon/partner-portal/) in its own project, so partner
  * dashboards and the counting of partner-link views never reach the Supabase box the app depends on.
  *
- * Set NEXT_PUBLIC_PARTNER_PORTAL_URL in the Cloudflare Pages build (and .env.local for `next dev`).
- * With it unset every call here is a no-op: the landing page simply counts nothing and the dashboard
- * says it is not available. Nothing else on the site depends on it.
+ * The address is public (every browser sees it), so it is the default here, like the Supabase URL in
+ * app/_lib and app/dashboard — Cloudflare Pages holds no settings for this site. NEXT_PUBLIC_PARTNER_PORTAL_URL
+ * overrides it (a local `next dev` against `neon dev`); set it to an empty string and every call here is
+ * a no-op: the landing page counts nothing and the dashboard says it is not available. The portal's
+ * own off switch (partner_portal_enabled) needs no deploy: switched off, /visit counts nothing and the
+ * dashboard answers "not available". Nothing else on the site depends on it.
  */
-export const PORTAL_URL = (process.env.NEXT_PUBLIC_PARTNER_PORTAL_URL ?? '').replace(/\/+$/, '');
+export const PORTAL_URL = (
+  process.env.NEXT_PUBLIC_PARTNER_PORTAL_URL ??
+  'https://br-morning-field-bg8a9k3b-partnerportal.compute.c-9.eu-central-1.aws.neon.tech'
+).replace(/\/+$/, '');
 export const portalReady = (): boolean => PORTAL_URL.length > 0;
 
 export type VisitKind = 'view' | 'store_tap';
