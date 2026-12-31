@@ -199,5 +199,7 @@ export const UNDER13_UPDATED: string = '29 December 2026';
  * processor table say that opening a partner's link is counted per day against the code, that partners see
  * refusal reasons only in general terms, and that Neon keeps the counts and the partners' dashboards — added
  * WITHOUT a new LEGAL_VERSION (counts only, nothing about the visitor is stored). Owner sign-off 2026-12-31.
+ * Same day, second sign-off: counts by COUNTRY for the partner map (app repo 0675, a country named only from
+ * five in a period), the visitor's country from Cloudflare (/cdn-cgi/trace), payments by the store's country.
  */
 export const PARTNER_LINKS_UPDATED: string = '31 December 2026';
