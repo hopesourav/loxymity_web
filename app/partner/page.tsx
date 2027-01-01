@@ -26,6 +26,9 @@ import {
   writeSession,
 } from '../_lib/partnerPortal';
 import { CountryMap } from './CountryMap';
+import { DailyChart } from './DailyChart';
+import { REFUSAL_TIPS, rateOf, recentFirstPayments } from './dashboardRules';
+import { ShareCard } from './ShareCard';
 
 const PERIODS: Array<{ days: number; label: string }> = [
   { days: 7, label: '7 days' },
@@ -194,14 +197,18 @@ export default function PartnerDashboardPage() {
 
         {f && (
           <>
+            <ShareCard links={f.links} />
+
             <section aria-label="Your funnel" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               <Stat label="Opened your link" value={f.totals.views} />
-              <Stat label="Went on to the store" value={f.totals.store_taps} />
+              <Stat label="Went on to the store" value={f.totals.store_taps} hint={rateOf(f.totals.store_taps, f.totals.views, 'opens')} />
               <Stat label="Signed up with your code" value={f.totals.signup} />
-              <Stat label="Started a free trial" value={f.totals.trial_start} />
-              <Stat label="First payments" value={f.totals.first_payment} hint="what a Statement counts" />
+              <Stat label="Started a free trial" value={f.totals.trial_start} hint={rateOf(f.totals.trial_start, f.totals.signup, 'sign-ups')} />
+              <Stat label="First payments" value={f.totals.first_payment} hint={firstPaymentHint(f)} />
               <Stat label="Renewals" value={f.totals.renewal} />
             </section>
+
+            <DailyChart funnel={f} />
 
             {(f.totals.refund > 0 || f.totals.cancel > 0) && (
               <p className="text-[13px] text-dark-muted">
@@ -232,6 +239,9 @@ export default function PartnerDashboardPage() {
                   The offer is for people new to Loxymity: 18 or over, never a paying customer, and within
                   14 days of signing up, before they join a circle.
                 </p>
+                {refusals[0] && REFUSAL_TIPS[refusals[0][0]] && (
+                  <p className="mt-2 text-[12px] leading-relaxed text-dark-text">{REFUSAL_TIPS[refusals[0][0]]}</p>
+                )}
               </section>
             )}
 
@@ -324,6 +334,13 @@ export default function PartnerDashboardPage() {
       </div>
     </main>
   );
+}
+
+/** "What a Statement counts", and how many of them can still be refunded (Partner Terms 4.1(f): 45 days). */
+function firstPaymentHint(f: Dashboard['funnel']): string {
+  const recent = Math.min(recentFirstPayments(f.series), f.totals.first_payment ?? 0);
+  if (recent <= 0) return 'what a Statement counts';
+  return `what a Statement counts · ${num(recent)} in the last 45 days can still be refunded`;
 }
 
 function Shell({ children }: { children: React.ReactNode }) {

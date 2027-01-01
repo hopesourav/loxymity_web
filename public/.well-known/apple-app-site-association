@@ -9,7 +9,8 @@
           { "/": "/join/", "?": { "code": "?*" } },
           { "/": "/refer", "?": { "code": "?*" }, "comment": "Referral" },
           { "/": "/refer/", "?": { "code": "?*" } },
-          { "/": "/o/*", "comment": "Open in Loxymity (Telegram buttons): /o/sos, /o/care, /o/telegram. Builds before the Telegram release open at home (+not-found)" }
+          { "/": "/o/*", "comment": "Open in Loxymity (Telegram buttons): /o/sos, /o/care, /o/telegram. Builds before the Telegram release open at home (+not-found)" },
+          { "/": "/p/*", "comment": "Partner code: /p/<CODE>. +native-intent keeps the code and opens home (every build since 0.9.004; the update wall holds iPhones at 0.9.006+)" }
         ]
       }
     ]
