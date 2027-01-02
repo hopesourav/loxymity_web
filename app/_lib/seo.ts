@@ -152,13 +152,13 @@ export function pageMeta({ title, description, path }: { title: string; descript
       url: `${SITE_URL}${path}`,
       siteName: 'Loxymity',
       type: 'website',
-      images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Loxymity. Your people, close — wherever they are.' }],
+      images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Loxymity. Your people, close — wherever they are.' }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: ['/og.png'],
+      images: ['/og.jpg'],
     },
   };
 }
