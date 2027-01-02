@@ -3,16 +3,17 @@
 import { useEffect, useState } from 'react';
 import { LogoFull } from '../_components/Logo';
 import { StoreButtons } from '../_components/StoreButtons';
-import { DOWNLOAD_URL, PLAY_URL, playUrlWithReferrer } from '../_lib/appLinks';
+import { APP_STORE_URL, DOWNLOAD_URL, PLAY_URL, playUrlWithReferrer } from '../_lib/appLinks';
 import { lookUpCountry, pingVisit } from '../_lib/partnerPortal';
 
 // Partner code landing page — https://loxymity.com/p/<CODE> (app repo: 0541 server, 0542 switch,
 // src/lib/partnerCode.ts). A creator, an agency or a company shares it; the page never names them.
 //
-// With the app installed, Android's App Link opens the app, which keeps the code and sends it once
-// sign-up finishes. iPhones open this page (the code is not in the apple-app-site-association yet:
-// older iPhone builds have no /p route), so iPhone users copy the code and type or paste it in the
-// app's code field during setup.
+// With the app installed, the App Link (Android) or Universal Link (iPhone — /p/* in the
+// apple-app-site-association since 2027-01-01; every allowed build, 0.9.004+, routes it) opens the app, which keeps
+// the code and sends it. This page is what people see without the app, or inside an in-app browser that ignores
+// links (YouTube, Instagram): "Already have Loxymity? Open it" uses the app's own scheme for them. New on an iPhone:
+// one tap copies the code and opens the App Store, and the app's "Have a code?" has a Paste button.
 //   • Android without the app: the Play badge carries `referrer=partner=<CODE>`; Play hands it to
 //     the first launch.
 //   • Copy is a TAP (iOS Safari only writes the clipboard from a gesture).
@@ -23,6 +24,15 @@ import { lookUpCountry, pingVisit } from '../_lib/partnerPortal';
 // Never claim real time, instant alerts, encryption, 24/7 monitoring or user numbers here.
 
 const CODE_RE = /^[A-Z0-9]{4,12}$/;
+
+type Platform = 'ios' | 'android' | 'other';
+/** iPadOS reports itself as a Mac; a touch screen tells them apart. */
+function detectPlatform(): Platform {
+  const ua = navigator.userAgent;
+  if (/android/i.test(ua)) return 'android';
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+  return 'other';
+}
 
 function readCode(): string | null {
   const url = new URL(window.location.href);
@@ -35,10 +45,12 @@ export default function PartnerCodePage() {
   const [code, setCode] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [copy, setCopy] = useState<'idle' | 'done' | 'failed'>('idle');
+  const [platform, setPlatform] = useState<Platform>('other');
 
   useEffect(() => {
     const found = readCode();
     setCode(found);
+    setPlatform(detectPlatform());
     setReady(true);
     if (!found) return;
     // Counted on the partner portal (Neon), never here and never on the app's own database: the code,
@@ -60,13 +72,22 @@ export default function PartnerCodePage() {
     navigator.clipboard.writeText(code).then(() => setCopy('done')).catch(() => setCopy('failed'));
   };
 
+  /** iPhone, one tap: copy the code (Safari writes the clipboard only inside a tap), then the App Store. */
+  const onCopyAndGet = () => {
+    if (!code || !APP_STORE_URL) return;
+    pingVisit(code, 'store_tap');
+    const go = () => { window.location.href = APP_STORE_URL as string; };
+    if (!navigator.clipboard) { setCopy('failed'); go(); return; }
+    navigator.clipboard.writeText(code).then(() => setCopy('done'), () => setCopy('failed')).finally(go);
+  };
+
   return (
     <main className="relative flex min-h-screen flex-col items-center justify-center gap-6 overflow-hidden bg-dark-bg px-6 py-16 text-center">
       <div className="aurora" aria-hidden="true"><span className="a1" /><span className="a3" /></div>
       <div className="relative z-10 flex w-full max-w-sm flex-col items-center gap-6">
         <LogoFull className="text-3xl" />
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-dark-text">Your 13th month is on us</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-dark-text">13 months for the price of 12</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-dark-muted">
             Loxymity helps families see where each other is and get help in an emergency. With this code,
             a <strong className="text-dark-text">yearly plan gets its 13th month free</strong>, added automatically.
@@ -91,16 +112,44 @@ export default function PartnerCodePage() {
           <p className="text-sm text-dark-muted">This link looks incomplete. Ask the person who shared it for the code.</p>
         )}
 
-        <StoreButtons playHref={play} onStoreTap={() => code && pingVisit(code, 'store_tap')} />
+        {ready && code && platform === 'ios' && APP_STORE_URL ? (
+          <button
+            type="button"
+            onClick={onCopyAndGet}
+            className="w-full rounded-xl bg-primary-solid py-3 text-sm font-semibold text-white"
+          >
+            Copy code and get the app
+          </button>
+        ) : (
+          <StoreButtons playHref={play} onStoreTap={() => code && pingVisit(code, 'store_tap')} />
+        )}
+        {ready && code && (
+          <a href={`loxymity://p/${code}`} className="text-sm font-semibold text-primary-soft hover:underline">
+            Already have Loxymity? Open it
+          </a>
+        )}
         {DOWNLOAD_URL && (
           <a href={DOWNLOAD_URL} className="text-sm font-semibold text-primary-soft hover:underline">Other ways to get the app</a>
         )}
 
-        <p className="text-[13px] leading-relaxed text-dark-muted">
-          After installing, sign up, then tap <strong className="text-dark-text">Have a referral code?</strong> when you
-          set up your circle and enter {code ? <strong className="text-dark-text">{code}</strong> : 'the code'}.
-          On Android, installing from the button above brings the code with it.
-        </p>
+        <ol className="w-full list-decimal space-y-1.5 pl-5 text-left text-[13px] leading-relaxed text-dark-muted">
+          {platform === 'android' ? (
+            <>
+              <li>Install from the Google Play button — your code comes with it.</li>
+              <li>Sign up. Your code is added for you.</li>
+            </>
+          ) : (
+            <>
+              <li>{platform === 'ios' ? 'Copy the code and get the app.' : 'Get the app on your phone.'}</li>
+              <li>Sign up.</li>
+              <li>
+                When you set up your circle, tap <strong className="text-dark-text">Have a code?</strong> and Paste or
+                type {code ? <strong className="text-dark-text">{code}</strong> : 'the code'}. (On an older version of
+                the app it says <strong className="text-dark-text">Have a referral code?</strong>)
+              </li>
+            </>
+          )}
+        </ol>
 
         <section className="w-full rounded-2xl border border-white/[0.08] px-5 py-4 text-left" aria-labelledby="offer-terms">
           <h2 id="offer-terms" className="text-sm font-semibold text-dark-text">How the offer works</h2>
